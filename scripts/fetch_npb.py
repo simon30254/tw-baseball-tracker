@@ -858,8 +858,11 @@ def main():
             "org": p["org_zh"],
             "position": "P" if p["role"] == "pitcher" else "",
             "role": p["role"],
-            "status": "",
-            "status_note": "",
+            # 日職沒有等價的官方異動 API(旅美那邊走 /transactions),戰力外、
+            # 不續約、育成約這些只能從報導人工確認後寫進 npb_roster.json。
+            # 註記一律帶日期,過期與否看得出來。
+            "status": p.get("status", ""),
+            "status_note": p.get("status_note", ""),
             "bio": {
                 **bios.get(bio_key, {}),
                 "pos_zh": "投手" if p["role"] == "pitcher" else "野手",

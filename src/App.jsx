@@ -577,8 +577,10 @@ function PlayerCard({ player, game, latestDate, fav, onFav, onView }) {
   // 這種時候「未出賽」不是資訊,他現在是什麼身分才是。
   const flagged = Boolean(player.status);
   const cold = !flagged && !played && gapDays(player, latestDate) > 21;
+  // 徽章只放短的身分名稱;傷兵沿用既有的「60日IL」這種短註記,
+  // 休賽季身分的細節(日期)字太長,留給一覽表那一欄。
   const badge = flagged
-    ? { text: player.status_note || player.status, cls: injured ? "badge-il" : "badge-st" }
+    ? { text: injured ? player.status_note || "傷兵" : player.status, cls: injured ? "badge-il" : "badge-st" }
     : played
     ? decisionBadge(game)
     : cold
