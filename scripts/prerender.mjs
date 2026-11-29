@@ -4729,7 +4729,7 @@ function teamPages() {
     const curRows = cur.map((p) =>
       `<tr><td class="fg-name"><a href="${BASE}player/${p.slug}/">${esc(p.name)}</a></td>` +
       `<td class="fg-lv">${esc(LEVEL_LABEL[p.level] || p.level)}</td><td class="fg-lv">${esc((p.bio || {}).pos_zh || (p.role === "pitcher" ? "投手" : "野手"))}</td>` +
-      `<td class="fg-lv">${esc(p.status === "傷兵" ? p.status_note || "傷兵名單" : "現役")}</td></tr>`).join("");
+      `<td class="fg-lv">${esc(p.status ? p.status_note || p.status : "現役")}</td></tr>`).join("");
     const alRows = alum.map(({ p, yrs, farm }) =>
       `<tr><td class="fg-name"><a href="${BASE}player/${p.slug}/">${esc(p.name)}</a></td>` +
       `<td>${span(yrs)}</td><td class="fg-lv">${p.role === "pitcher" ? "投手" : "野手"}</td>` +

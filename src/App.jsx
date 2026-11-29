@@ -573,9 +573,12 @@ function PlayerCard({ player, game, latestDate, fav, onFav, onView }) {
   const played = Boolean(game);
   const hot = played && isHot(game);
   const injured = player.status === "傷兵";
-  const cold = !injured && !played && gapDays(player, latestDate) > 21;
-  const badge = injured
-    ? { text: player.status_note || "傷兵", cls: "badge-il" }
+  // 休賽季的身分狀態(自由球員、讓渡中)跟傷兵一樣要蓋過「未出賽」——
+  // 這種時候「未出賽」不是資訊,他現在是什麼身分才是。
+  const flagged = Boolean(player.status);
+  const cold = !flagged && !played && gapDays(player, latestDate) > 21;
+  const badge = flagged
+    ? { text: player.status_note || player.status, cls: injured ? "badge-il" : "badge-st" }
     : played
     ? decisionBadge(game)
     : cold

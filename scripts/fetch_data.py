@@ -158,6 +158,44 @@ def discover_taiwanese_players():
     return players
 
 
+def offseason_status(player_ids):
+    """休賽季的身分狀態(自由球員、讓渡中)。回傳 {player_id: (status, note)}。
+
+    傷兵狀態讀得到是因為人還在球隊名單上(fetch_roster_status);**被 DFA 或宣告自由
+    球員的人不在任何名單上,那條路看不到他**,官方的 currentTeam 也還停在最後一隊。
+    2026-11-29 的狀況:費爾柴德 11/02 宣告自由球員、站上仍寫「水手」,鄭宗哲 11/27
+    遭老虎 DFA、站上連隊伍都還是紅襪。休賽季這種狀態就是那個人最重要的資訊,
+    不能只靠「最近沒出賽」帶過。
+
+    判斷方式刻意簡單:看那個人**最後一筆**官方異動是什麼。中間被 DFA、之後又被
+    指定下放或交易走的人,最後一筆不是 DFA,就不會被標。
+    """
+    today = datetime.now(timezone.utc).date()
+    start = (today - timedelta(days=150)).isoformat()
+    data = get(f"{API}/transactions?startDate={start}&endDate={today.isoformat()}")
+    if not data:
+        return {}
+    last = {}
+    for t in data.get("transactions", []):
+        pid = (t.get("person") or {}).get("id")
+        if pid not in player_ids or not t.get("date"):
+            continue
+        cur = last.get(pid)
+        if not cur or t["date"] >= cur["date"]:
+            last[pid] = t
+    # typeCode:DFA = Declared Free Agency(宣告自由球員)、DES = Designated for
+    # Assignment(指定讓渡)、REL = Released(釋出)。**DFA 這個代碼不是「指定讓渡」**,
+    # 官方把指定讓渡放在 DES —— 兩個很容易看反。
+    LABEL = {"DFA": ("自由球員", "宣告自由球員"), "REL": ("自由球員", "遭球團釋出"),
+             "DES": ("讓渡中", "遭指定讓渡（DFA）")}
+    out = {}
+    for pid, t in last.items():
+        hit = LABEL.get(t.get("typeCode"))
+        if hit:
+            out[pid] = (hit[0], f"{t['date']} {hit[1]}")
+    return out
+
+
 def fetch_team_info(team_id):
     """取得球隊名稱與所屬母隊 (小聯盟球隊會有 parentOrgName)。"""
     if not team_id:
@@ -459,6 +497,31 @@ def main():
             name_map[k] = {"zh": v["zh"]}
 
     roster = discover_taiwanese_players()
+    offseason = offseason_status(set(roster))
+    # /sports/{id}/players?season= 回報的 currentTeam 會停在那一季的球隊 ——
+    # 球季結束後換隊的人就會一直寫著舊東家(鄭宗哲 10/29 被紅襪交易到老虎,站上卻
+    # 從老虎「改回」紅襪)。/people?hydrate=currentTeam 才是「現在在哪」,拿它覆蓋,
+    # 層級也跟著重新判定(換隊常常同時換層級)。
+    # 自由球員不覆蓋:他本來就沒有球隊,官方欄位停在最後一隊,顯示最後一隊才對。
+    ids = [str(pid) for pid, info in roster.items()
+           if (offseason.get(pid) or ("", ""))[0] != "自由球員"]
+    moved = 0
+    for i in range(0, len(ids), 40):
+        data = get(f"{API}/people?personIds={','.join(ids[i:i + 40])}&hydrate=currentTeam")
+        for person in (data or {}).get("people", []):
+            pid, cur = person.get("id"), (person.get("currentTeam") or {})
+            info = roster.get(pid)
+            if not info or not cur.get("id") or cur["id"] == info["team_id"]:
+                continue
+            t = ((get(f"{API}/teams/{cur['id']}") or {}).get("teams") or [{}])[0]
+            sid = (t.get("sport") or {}).get("id")
+            if sid not in SPORTS:
+                continue
+            info["team_id"], info["sport_id"], info["level"] = cur["id"], sid, SPORTS[sid]
+            moved += 1
+            print(f"  現屬球隊更新:{info['name_en']} → {t.get('name')}（{SPORTS[sid]}）")
+    if moved:
+        print(f"官方 currentTeam 覆蓋 {moved} 位")
     team_cache = {}
     status_cache = {}
     output_players = []
@@ -475,7 +538,8 @@ def main():
             team_cache[tid] = fetch_team_info(tid)
             status_cache[tid] = fetch_roster_status(tid)
         team_info = team_cache[tid]
-        status, status_note = status_cache[tid].get(pid, ("", ""))
+        # 傷兵優先(還在名單上才讀得到);沒有才看休賽季的身分狀態
+        status, status_note = status_cache[tid].get(pid, offseason.get(pid, ("", "")))
 
         is_pitcher = info["position_type"] == "Pitcher"
         season_stats, game_logs, history, career = fetch_player_stats(pid, is_pitcher)

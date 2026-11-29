@@ -615,6 +615,8 @@ a.tl-link:hover .tl-line { color: var(--green); text-decoration: underline; }
 .badge-idle { background: var(--soft); color: var(--ink-3); }
 .badge-il { background: var(--red-soft); color: var(--red); font-weight: 600; }
 .badge-cold { background: var(--amber-soft); color: var(--amber); }
+/* 休賽季身分(自由球員、讓渡中):不是壞消息也不是傷病,用中性的強調色 */
+.badge-st { background: var(--soft); color: var(--ink); font-weight: 600; }
 .card-il { border-left-color: var(--red) !important; }
 .il-dot { font-size: 12px; margin-left: 5px; vertical-align: middle; }
 
