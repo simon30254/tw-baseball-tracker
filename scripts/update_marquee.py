@@ -97,9 +97,10 @@ def short_label(title):
     return t if len(t) <= 12 else t[:11] + "…"
 
 
-def top_posts(auth):
+def post_views(auth, days):
+    """最近 days 天每篇文章的瀏覽數合計 {href: {id,title,views}}。"""
     data = call(auth, f"/wp-json/jetpack/v4/stats-app/sites/{BLOG_ID}/stats/top-posts"
-                      f"?max=60&period=day&num=7")
+                      f"?max=60&period=day&num={days}")
     views = {}
     for day in (data.get("days") or {}).values():
         for p in day.get("postviews") or []:
@@ -108,6 +109,11 @@ def top_posts(auth):
             href = p.get("href") or ""
             v = views.setdefault(href, {"id": p.get("id"), "title": p.get("title") or "", "views": 0})
             v["views"] += int(p.get("views") or 0)
+    return views
+
+
+def top_posts(auth):
+    views = post_views(auth, 7)
     ranked = sorted(views.items(), key=lambda kv: kv[1]["views"], reverse=True)[:40]
     ids = ",".join(str(v["id"]) for _, v in ranked if v["id"])
     cats = {x["id"]: set(x.get("categories") or []) for x in
@@ -129,9 +135,99 @@ def build_items(posts):
     return items + [x for x in PINNED if x[0] not in seen]
 
 
-def update_popular(auth, posts, apply):
+# ---- 側欄「🔥 熱門文章」(sidebar-1 的 block-7) -------------------------------
+# 規則:近 30 天瀏覽數排名,但近 7 天要有 SIDEBAR_MIN_WEEK 次以上、且佔 30 天的
+# SIDEBAR_MIN_SHARE 以上才上榜 —— 避免賽事結束的話題文靠月累計霸榜一整個月
+# (2026-11 亞冠賽:30 天 2,523 次全集中在 11/12–15,之後每天個位數,週/月僅 1.8%;
+#  一直有人看的文章週/月約 15–25%)。
+# 頁尾「本週熱門文章」= 近 7 天排名,並跳過側欄已列的文章,同一頁不重複。
+SIDEBAR_WIDGET = "block-7"
+SIDEBAR_N = 6
+SIDEBAR_MIN_WEEK = 30
+SIDEBAR_MIN_SHARE = 0.12
+
+
+def sidebar_ranking(auth, week_posts):
+    month = post_views(auth, 30)
+    week = {v["id"]: v["views"] for _, v in week_posts}  # week_posts 已濾掉排除分類
+    ranked = sorted(month.values(), key=lambda v: v["views"], reverse=True)
+    ok = lambda v: (week.get(v["id"], 0) >= SIDEBAR_MIN_WEEK
+                    and week.get(v["id"], 0) >= v["views"] * SIDEBAR_MIN_SHARE)
+    return [v["id"] for v in ranked if v["id"] and ok(v)][:SIDEBAR_N]
+
+
+SIDEBAR_CSS = (
+    ".ctp-box{--navy:#1a2f66;margin:0 0 8px}"
+    ".ctp-head{display:flex;align-items:baseline;gap:8px;font-size:17px;font-weight:800;color:var(--navy);"
+    "border-bottom:2px solid var(--navy);padding-bottom:8px;margin-bottom:6px}"
+    ".ctp-sub{font-size:12.5px;font-weight:500;color:#6b7280}"
+    ".ctp-item{display:flex;gap:10px;align-items:center;text-decoration:none;padding:9px 2px;border-bottom:1px solid #eef0f4;min-height:44px}"
+    ".ctp-item:last-child{border-bottom:0}"
+    ".ctp-th{flex:none;position:relative;width:76px;height:54px;border-radius:6px;overflow:hidden;background:#e8ecf4}"
+    ".ctp-th img{width:76px!important;height:54px!important;max-width:none;object-fit:cover;display:block;margin:0}"
+    ".ctp-n{position:absolute;top:0;left:0;min-width:22px;height:22px;padding:0 4px;border-radius:0 0 6px 0;"
+    "background:var(--navy);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}"
+    ".ctp-item:nth-of-type(-n+3) .ctp-n{background:#d9480f}"
+    ".ctp-t{font-size:14.5px;line-height:1.45;color:#1b2330;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;"
+    "-webkit-box-orient:vertical;overflow:hidden}"
+    ".ctp-item:hover .ctp-t{color:var(--navy);text-decoration:underline}"
+)
+
+
+def esc(s):
+    return (s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;"))
+
+
+def build_sidebar_html(auth, ids):
+    posts = call(auth, f"/wp-json/wp/v2/posts?include={','.join(map(str, ids))}&per_page={len(ids)}"
+                       "&_fields=id,link,title,featured_media")
+    by = {p["id"]: p for p in posts}
+    media_ids = [str(p["featured_media"]) for p in posts if p.get("featured_media")]
+    thumbs = {}
+    if media_ids:
+        for m in call(auth, f"/wp-json/wp/v2/media?include={','.join(media_ids)}&per_page={len(media_ids)}"
+                            "&_fields=id,source_url,media_details"):
+            sizes = (m.get("media_details") or {}).get("sizes") or {}
+            pick = sizes.get("medium") or sizes.get("thumbnail") or {}
+            thumbs[m["id"]] = pick.get("source_url") or m.get("source_url")
+    items = []
+    for n, pid in enumerate(ids, 1):
+        p = by.get(pid)
+        if not p:
+            continue
+        title = re.sub(r"<[^>]+>", "", p["title"]["rendered"])
+        title = title.replace("&#8211;", "–").replace("&amp;", "&").replace("&#038;", "&")
+        img = thumbs.get(p.get("featured_media"))
+        img_html = (f'<img src="{esc(img)}" alt="" width="76" height="54" loading="lazy" decoding="async">'
+                    if img else "")
+        items.append(f'<a class="ctp-item" href="{esc(p["link"])}"><span class="ctp-th">{img_html}'
+                     f'<span class="ctp-n">{n}</span></span><span class="ctp-t">{esc(title)}</span></a>')
+    return ('<!-- ct-popular-widget -->\n<div class="ctp-box">\n<style>' + SIDEBAR_CSS + '</style>\n'
+            '<div class="ctp-head">🔥 熱門文章<span class="ctp-sub">近 30 天最多人看</span></div>\n'
+            + "".join(items) + '\n</div>')
+
+
+def update_sidebar(auth, ids, apply):
+    if len(ids) < 4:
+        print(f"側欄熱門只有 {len(ids)} 篇夠格,不更新")
+        return
+    w = call(auth, f"/wp-json/wp/v2/widgets/{SIDEBAR_WIDGET}?context=edit")
+    raw = w["instance"]["raw"]["content"]
+    if "ct-popular-widget" not in raw:
+        print("block-7 不是熱門文章小工具(沒有 ct-popular-widget 標記),不動")
+        return
+    new_raw = build_sidebar_html(auth, ids)
+    if new_raw == raw:
+        print("側欄熱門文章沒變,不寫入")
+        return
+    print("側欄熱門文章:", ids, "" if apply else "(dry-run,未寫入)")
+    if apply:
+        call(auth, f"/wp-json/wp/v2/widgets/{SIDEBAR_WIDGET}", {"instance": {"raw": {"content": new_raw}}})
+
+
+def update_popular(auth, posts, apply, skip=()):
     """首頁「本週熱門文章」(Clutch Home Sections 外掛)讀 ct_sections_data.popular,這裡只改這個欄位。"""
-    ids = [v["id"] for _, v in posts if v["id"]][:8]
+    ids = [v["id"] for _, v in posts if v["id"] and v["id"] not in skip][:8]
     raw = call(auth, "/wp-json/wp/v2/settings").get("ct_sections_data")
     if raw is None:
         print("站上沒有 ct_sections_data(外掛沒啟用?),略過熱門文章")
@@ -154,7 +250,9 @@ def main():
     if len(posts) < 5:
         print(f"統計資料太少({len(posts)} 篇),不更新")
         return
-    update_popular(auth, posts, apply)
+    side = sidebar_ranking(auth, posts)
+    update_sidebar(auth, side, apply)
+    update_popular(auth, posts, apply, skip=set(side))
     items = build_items(posts)
     print("新清單:", "、".join(l for l, _ in items))
 
