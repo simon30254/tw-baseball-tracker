@@ -1,153 +1,166 @@
 {
- "_說明": "旅日(NPB)台灣球員手動名單。NPB 無法用出生地自動篩選,故手動維護。fetch_npb.py 會用 kanji(去空白正規化)在該球隊的 box score / 成績頁比對球員,並機會性補上 npb_id 讓之後比對更精準。start_level 只是初始提示,實際層級由最近一場出賽決定。 npb_id 可用 /bis/players/search/result?search_keyword={中文名或登録名} 查得(2026-09-07 補齊全員)。 status / status_note(選填):日職沒有等價的官方異動 API,戰力外、不續約、育成約這些只能看報導人工標。**註記一定要帶日期**,否則過期了沒人看得出來;球員簽了新東家就把欄位拿掉、org_zh 一起改。",
- "_team_codes": "e=樂天 f=日本火腿 l=西武 h=軟銀 s=養樂多 g=巨人 b=歐力士(box score 路徑用這些代碼)",
- "players": [
-  {
-   "npb_id": "73575132",
-   "name_zh": "宋家豪",
-   "kanji": "宋家豪",
-   "team_code": "e",
-   "org_zh": "樂天",
-   "role": "pitcher",
-   "start_level": "一軍",
-   "id_suffix": "宋家豪",
-   "status": "自由球員",
-   "status_note": "2026-11-03 樂天宣布不續約,讓渡程序無球團承接"
-  },
-  {
-   "npb_id": "93595150",
-   "name_zh": "古林睿煬",
-   "kanji": "古林睿煬",
-   "team_code": "f",
-   "org_zh": "日本火腿",
-   "role": "pitcher",
-   "start_level": "一軍",
-   "id_suffix": "古林睿煬"
-  },
-  {
-   "npb_id": "33935152",
-   "name_zh": "林安可",
-   "kanji": "林安可",
-   "team_code": "l",
-   "org_zh": "西武",
-   "role": "batter",
-   "start_level": "一軍",
-   "id_suffix": "林安可"
-  },
-  {
-   "npb_id": "23525152",
-   "name_zh": "徐若熙",
-   "kanji": "徐若熙",
-   "team_code": "h",
-   "org_zh": "軟銀",
-   "role": "pitcher",
-   "start_level": "一軍",
-   "id_suffix": "徐若熙"
-  },
-  {
-   "npb_id": "83785159",
-   "name_zh": "孫易磊",
-   "kanji": "孫易磊",
-   "team_code": "f",
-   "org_zh": "日本火腿",
-   "role": "pitcher",
-   "start_level": "二軍",
-   "id_suffix": "孫易磊"
-  },
-  {
-   "npb_id": "83985152",
-   "name_zh": "林家正",
-   "kanji": "林家正",
-   "match": "リン",
-   "team_code": "f",
-   "org_zh": "日本火腿",
-   "role": "batter",
-   "start_level": "二軍",
-   "id_suffix": "83985152"
-  },
-  {
-   "npb_id": "53255159",
-   "name_zh": "徐翔聖",
-   "kanji": "徐翔聖",
-   "match": "翔聖",
-   "team_code": "s",
-   "org_zh": "養樂多",
-   "role": "pitcher",
-   "start_level": "二軍",
-   "id_suffix": "53255159"
-  },
-  {
-   "npb_id": "73275159",
-   "name_zh": "黃錦豪",
-   "kanji": "黄錦豪",
-   "match": "黄錦豪",
-   "team_code": "g",
-   "org_zh": "巨人",
-   "role": "pitcher",
-   "start_level": "二軍",
-   "id_suffix": "73275159"
-  },
-  {
-   "npb_id": "43545150",
-   "name_zh": "陳睦衡",
-   "kanji": "陳睦衡",
-   "team_code": "b",
-   "org_zh": "歐力士",
-   "role": "pitcher",
-   "start_level": "二軍",
-   "id_suffix": "陳睦衡"
-  },
-  {
-   "npb_id": "23525150",
-   "name_zh": "蕭齊",
-   "kanji": "蕭齊",
-   "team_code": "e",
-   "org_zh": "樂天",
-   "role": "pitcher",
-   "start_level": "二軍",
-   "id_suffix": "蕭齊"
-  },
-  {
-   "npb_id": "63565150",
-   "name_zh": "張峻瑋",
-   "kanji": "張峻瑋",
-   "team_code": "h",
-   "org_zh": "軟銀",
-   "role": "pitcher",
-   "start_level": "二軍",
-   "id_suffix": "張峻瑋",
-   "roster_match": "張　峻ウェイ"
-  },
-  {
-   "npb_id": "43345150",
-   "name_zh": "林冠臣",
-   "kanji": "林冠臣",
-   "team_code": "l",
-   "org_zh": "西武",
-   "role": "batter",
-   "start_level": "二軍",
-   "id_suffix": "林冠臣"
-  },
-  {
-   "npb_id": "53355150",
-   "name_zh": "陽柏翔",
-   "kanji": "陽柏翔",
-   "team_code": "e",
-   "org_zh": "樂天",
-   "role": "batter",
-   "start_level": "二軍",
-   "id_suffix": "陽柏翔"
-  },
-  {
-   "npb_id": "83085152",
-   "name_zh": "劉致榮",
-   "kanji": "劉致榮",
-   "team_code": "e",
-   "org_zh": "樂天",
-   "role": "pitcher",
-   "start_level": "二軍",
-   "id_suffix": "83085152"
-  }
- ],
- "_id說明": "球員 id = 'npb' + id_suffix。**id_suffix 一旦上線就固定不可改** —— slugs.json / accolades.json / bio_extra.json / videos_cache 全都用 id 當 key,改了會讓網址與人工資料整批對不上。歷史因素:早期沒有 npb_id 的人用中文名當後綴,後來補上 npb_id 的人仍維持原後綴,所以這欄與 npb_id 是分開的兩件事。"
+  "_說明": "旅日(NPB)台灣球員手動名單。NPB 無法用出生地自動篩選,故手動維護。fetch_npb.py 會用 kanji(去空白正規化)在該球隊的 box score / 成績頁比對球員,並機會性補上 npb_id 讓之後比對更精準。start_level 只是初始提示,實際層級由最近一場出賽決定。 npb_id 可用 /bis/players/search/result?search_keyword={中文名或登録名} 查得(2026-09-07 補齊全員)。 status / status_note(選填):日職沒有等價的官方異動 API,戰力外、不續約、育成約這些只能看報導人工標。**註記一定要帶日期**,否則過期了沒人看得出來;球員簽了新東家就把欄位拿掉、org_zh 一起改。 2026-12-02 補:status 也用來標「育成選手」(日職的非支配下身分) —— 這不是異動、也不是負面狀態,而是讀者光看層級看不出來的事:育成選手不能上一軍、背號是三位數、球團名單上不占支配下 70 人額度。只標查得到具名報導的人(出處記在 _育成出處),查不到就不標 —— 標一半比完全不標更誤導。升上支配下就把 status 拿掉(例:張峻瑋 2026-07-27 升支配下、背號改 17,所以名單上不標)。",
+  "_team_codes": "e=樂天 f=日本火腿 l=西武 h=軟銀 s=養樂多 g=巨人 b=歐力士(box score 路徑用這些代碼)",
+  "players": [
+    {
+      "npb_id": "73575132",
+      "name_zh": "宋家豪",
+      "kanji": "宋家豪",
+      "team_code": "e",
+      "org_zh": "樂天",
+      "role": "pitcher",
+      "start_level": "一軍",
+      "id_suffix": "宋家豪",
+      "status": "自由球員",
+      "status_note": "2026-11-03 樂天宣布不續約,讓渡程序無球團承接"
+    },
+    {
+      "npb_id": "93595150",
+      "name_zh": "古林睿煬",
+      "kanji": "古林睿煬",
+      "team_code": "f",
+      "org_zh": "日本火腿",
+      "role": "pitcher",
+      "start_level": "一軍",
+      "id_suffix": "古林睿煬"
+    },
+    {
+      "npb_id": "33935152",
+      "name_zh": "林安可",
+      "kanji": "林安可",
+      "team_code": "l",
+      "org_zh": "西武",
+      "role": "batter",
+      "start_level": "一軍",
+      "id_suffix": "林安可"
+    },
+    {
+      "npb_id": "23525152",
+      "name_zh": "徐若熙",
+      "kanji": "徐若熙",
+      "team_code": "h",
+      "org_zh": "軟銀",
+      "role": "pitcher",
+      "start_level": "一軍",
+      "id_suffix": "徐若熙"
+    },
+    {
+      "npb_id": "83785159",
+      "name_zh": "孫易磊",
+      "kanji": "孫易磊",
+      "team_code": "f",
+      "org_zh": "日本火腿",
+      "role": "pitcher",
+      "start_level": "二軍",
+      "id_suffix": "孫易磊"
+    },
+    {
+      "npb_id": "83985152",
+      "name_zh": "林家正",
+      "kanji": "林家正",
+      "match": "リン",
+      "team_code": "f",
+      "org_zh": "日本火腿",
+      "role": "batter",
+      "start_level": "二軍",
+      "id_suffix": "83985152"
+    },
+    {
+      "npb_id": "53255159",
+      "name_zh": "徐翔聖",
+      "kanji": "徐翔聖",
+      "match": "翔聖",
+      "team_code": "s",
+      "org_zh": "養樂多",
+      "role": "pitcher",
+      "start_level": "二軍",
+      "id_suffix": "53255159",
+      "status": "育成選手",
+      "status_note": "2026-11-18 養樂多重簽育成約,推估年薪 530 萬日圓",
+      "_育成出處": "中央社 2026-11-19 11:54(記者蘇志畬):養樂多前一天宣布重簽育成約、年薪增 20 萬日圓;他 2023 育成選秀第 1 指名,育成身分滿 3 季依日職規定季後須先列自由契約(10-29),再重新簽約。530 萬日圓是中央社轉述日刊體育的推估年薪,不是球團公布。https://www.cna.com.tw/news/aspt/202611190091.aspx"
+    },
+    {
+      "npb_id": "73275159",
+      "name_zh": "黃錦豪",
+      "kanji": "黄錦豪",
+      "match": "黄錦豪",
+      "team_code": "g",
+      "org_zh": "巨人",
+      "role": "pitcher",
+      "start_level": "二軍",
+      "id_suffix": "73275159",
+      "status": "育成選手",
+      "_育成出處": "中央社 2024-07-01 11:23:讀賣巨人宣布與他簽訂育成選手合約、背號 041,平鎮高中畢業、台東人。本站抓到的 2026 二軍成績為空 —— 育成選手可以出賽二軍,他沒有紀錄。另有日媒整理稱他 2025、2026 兩年春訓都被分在三軍,但該則轉載頁已 404,未取得原文,所以 start_level 不動。https://www.cna.com.tw/news/aspt/202407010059.aspx"
+    },
+    {
+      "npb_id": "43545150",
+      "name_zh": "陳睦衡",
+      "kanji": "陳睦衡",
+      "team_code": "b",
+      "org_zh": "歐力士",
+      "role": "pitcher",
+      "start_level": "二軍",
+      "id_suffix": "陳睦衡"
+    },
+    {
+      "npb_id": "23525150",
+      "name_zh": "蕭齊",
+      "kanji": "蕭齊",
+      "team_code": "e",
+      "org_zh": "樂天",
+      "role": "pitcher",
+      "start_level": "二軍",
+      "id_suffix": "蕭齊",
+      "status": "育成選手",
+      "_育成出處": "中央社 2024-11-02 16:48(記者謝靜雯):樂天金鷲宣布與他簽下育成球員合約,穀保家商畢業、身高 197 公分。到 2026-12-02 查無戰力外或改約報導,2026 年二軍有出賽紀錄,所以只標身分、不加異動註記。https://www.cna.com.tw/news/aspt/202411020152.aspx"
+    },
+    {
+      "npb_id": "63565150",
+      "name_zh": "張峻瑋",
+      "kanji": "張峻瑋",
+      "team_code": "h",
+      "org_zh": "軟銀",
+      "role": "pitcher",
+      "start_level": "二軍",
+      "id_suffix": "張峻瑋",
+      "roster_match": "張　峻ウェイ"
+    },
+    {
+      "npb_id": "43345150",
+      "name_zh": "林冠臣",
+      "kanji": "林冠臣",
+      "team_code": "l",
+      "org_zh": "西武",
+      "role": "batter",
+      "start_level": "二軍",
+      "id_suffix": "林冠臣",
+      "status": "育成選手",
+      "status_note": "2026-10-26 遭西武戰力外,11-19 改簽育成約",
+      "_育成出處": "自由體育 2026-11-19 12:01(記者林宥辰):西武當天宣布改簽育成約,背號將改為三位數、尚未確定;明年推估年薪 850 萬日圓,較今年以支配下身分效力時少 100 萬。報導轉述日媒稱他 10-26 接獲球團通知、球團同時提出轉育成的邀約。他 2024 選秀第 4 指名入團(支配下、背號 44),報導寫「進入日職以來始終都在二軍出賽」,所以層級不動。https://sports.ltn.com.tw/news/breakingnews/5646056"
+    },
+    {
+      "npb_id": "53355150",
+      "name_zh": "陽柏翔",
+      "kanji": "陽柏翔",
+      "team_code": "e",
+      "org_zh": "樂天",
+      "role": "batter",
+      "start_level": "二軍",
+      "id_suffix": "陽柏翔"
+    },
+    {
+      "npb_id": "83085152",
+      "name_zh": "劉致榮",
+      "kanji": "劉致榮",
+      "team_code": "e",
+      "org_zh": "樂天",
+      "role": "pitcher",
+      "start_level": "二軍",
+      "id_suffix": "83085152",
+      "status": "育成選手",
+      "status_note": "2026-09-30 樂天簽下育成約,背號 101,尚未在日職出賽",
+      "_育成出處": "中時新聞網 2026-09-30 16:30(記者李立祥):樂天金鷲宣布以育成選手身分網羅,背號 101,隊史第 7 位台灣球員;他先前在紅襪小聯盟最高 2A,2026 年 6 月遭釋出,名古屋亞運對韓國飆 156 公里。9 月底才簽約,所以 2026 球季在日職沒有任何出賽 —— 名單上的「二軍」是初始提示,不是出賽紀錄。https://www.chinatimes.com/realtimenews/20260930003767-260403"
+    }
+  ],
+  "_id說明": "球員 id = 'npb' + id_suffix。**id_suffix 一旦上線就固定不可改** —— slugs.json / accolades.json / bio_extra.json / videos_cache 全都用 id 當 key,改了會讓網址與人工資料整批對不上。歷史因素:早期沒有 npb_id 的人用中文名當後綴,後來補上 npb_id 的人仍維持原後綴,所以這欄與 npb_id 是分開的兩件事。"
 }
