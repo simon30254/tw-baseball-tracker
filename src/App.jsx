@@ -2537,7 +2537,7 @@ function NextWave({ prospects }) {
   })).filter((g) => g.list.length);
   // 首頁空間窄,標題用短版。**新增狀態時這裡要跟著加** —— 漏了會 fallback 到
   // 完整 label,排版會被撐開(fa 的完整 label 是「已行使旅外權利」)。
-  const SHORT = { signed: "已簽約", fa: "已申請旅外", talking: "洽談中", scouted: "受球探關注" };
+  const SHORT = { signed: "已簽約", fa: "已申請旅外", talking: "洽談中", scouted: "旅外潛力新星" };
   return (
     <section className="nextwave" aria-label="下一個旅外台將">
       <div className="sec-head">
