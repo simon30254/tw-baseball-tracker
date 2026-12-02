@@ -1,799 +1,903 @@
 {
- "_說明": "人工撰寫的事件摘要。用途:官方異動與逐場資料推不出來的事(國家隊名單、傷勢、合約、農場排名)。**只寫事實,不抄任何一家的句子**;事實不受著作權保護,表達受保護,所以這裡是讀過各家報導後用自己的話陳述事實並列出全部出處,不是把內文改寫。要新增哪些事件跑 scripts/draft_events.py,它會把「官方資料推不出來、但多家媒體都報」的群組列出來給人寫。players 用 players.json 的 id;sources 的網址取自 news.json。",
- "events": [
-  {
-   "id": "tsung-che-cheng-tigers-dfa-2026-11",
-   "date": "2026-11-28",
-   "from": "2026-11-27",
-   "title": "老虎簽下金河成,鄭宗哲再遭 DFA:封館倒數,被認領的窗口只剩幾天",
-   "body": [
-    "老虎在美東 11 月 27 日(台灣 11 月 28 日宣布)把鄭宗哲與右投布里斯奇(Beau Brieske)一起指定讓渡(DFA),為兩名新簽下的球員空出 40 人名單:韓籍內野工具人金河成(1 年 500 萬美元),以及前洋基新人王、右投希爾(Luis Gil,1 年 230 萬美元)。被取代的正好是鄭宗哲的角色 —— 金河成補的就是能守多個位置的內野替補。老虎目前的內野名單十人,李灝宇也在其中;另有報導指球團還會簽下先發投手高斯曼,屆時預計再讓渡一名投手。",
-    "這是一個月內的第二關。10 月 29 日紅襪把他交易到老虎換現金時,多家媒體就把「再度遭 DFA」列為實際風險,理由是老虎的 40 人名單幾乎滿了、而他的小聯盟下放選擇權已經用盡,球團要把他留在體系內只能先走讓渡程序 —— 不到一個月就應驗。依報導,上一個休賽季他曾在六週內四度被 DFA(海盜、光芒、大都會、國民),最後落腳紅襪;加上這一次,一年之內第五次被移出 40 人名單。",
-    "接下來只有三條路:被交易、被其他球團認領(直接進入對方的 40 人名單)、或是無人認領而下放小聯盟、繼續留在老虎體系。球團通常要在七天內走完這段程序。依 MLB Trade Rumors 的說法(經 NOWnews 轉述),他的大聯盟年資未滿三年、過去也沒有在通過讓渡程序後被直接下放過,所以一旦無人認領,他無權拒絕下放,也不能藉此選擇成為自由球員。",
-    "時間才是這次最大的變數。大聯盟勞資協議在美東 12 月 1 日到期,一旦封館,包含簽約、交易與讓渡在內的40 人名單異動會全面暫停;上一次封館時,程序走到一半的球員就得等封館結束才能繼續處理。從 DFA 當天算起到可能的封館只有四天左右,等於其他球團要不要出手認領,窗口非常窄。",
-    "到 11 月 30 日為止,大聯盟官方的異動紀錄沒有後續:最後一筆仍是 11 月 27 日的指定讓渡,官方登記的現屬球隊仍是老虎。本站球員頁的狀態因此顯示「讓渡中」,等程序走完才會變。"
-   ],
-   "players": [
-    "691907",
-    "701678"
-   ],
-   "sources": [
+  "_說明": "人工撰寫的事件摘要。用途:官方異動與逐場資料推不出來的事(國家隊名單、傷勢、合約、農場排名)。**只寫事實,不抄任何一家的句子**;事實不受著作權保護,表達受保護,所以這裡是讀過各家報導後用自己的話陳述事實並列出全部出處,不是把內文改寫。要新增哪些事件跑 scripts/draft_events.py,它會把「官方資料推不出來、但多家媒體都報」的群組列出來給人寫。players 用 players.json 的 id;sources 的網址取自 news.json。",
+  "events": [
     {
-     "name": "中時新聞網",
-     "url": "https://www.chinatimes.com/realtimenews/20261128000973-260403"
+      "id": "hao-yu-lee-tigers-second-base-2026-12",
+      "date": "2026-12-01",
+      "from": "2026-11-30",
+      "title": "老虎的二壘空了:托瑞斯走在封館前一天,李灝宇的競爭對手只剩隊內",
+      "body": [
+        "老虎 2026 年的主戰二壘手托瑞斯(Gleyber Torres)離隊了。合約條件最早由大聯盟官網資深記者費桑德(Mark Feinsand)引述消息人士披露,1 年 1200 萬美元(約新台幣 3.9 億元)轉戰費城人;到 11 月 30 日晚間台灣媒體跟進時,報導都還寫「僅待球團正式官宣」。本站 12 月 2 日查大聯盟官方異動紀錄,這筆已經正式登錄:12 月 1 日「費城人簽下自由球員二壘手托瑞斯」並於同日把他列入現役,他現在也出現在費城人的 40 人名單上。托瑞斯 3 度入選明星賽、生涯 162 轟,2026 年在老虎出賽 96 場、8 轟 38 分打點、打擊三圍 .260/.364/.363、OPS 0.727、OPS+ 105。",
+        "這裡有一個時間上的細節值得單獨講:這筆簽約是在 12 月 1 日完成的,而封館從美東 12 月 2 日 00:01 開始。差一天。封館凍結的項目裡,前兩項正好是大聯盟自由球員簽約與交易 —— 也就是說,托瑞斯的離隊已經成立、無法回頭,但老虎要從外部補一個二壘手的兩條路,在封館結束前都走不了。暫時能競爭這個位置的人,只剩本來就在組織裡的人。這不等於位置就是李灝宇的:老虎棒球事務部門負責人哈里斯(Scott Harris)在 11 月受訪時雖然點了他的名,同一段訪問也說隊內還有其他人選,媒體沒有點出是誰。但它確實意味著,在封館解除之前,這份競爭名單沒辦法從外面加人。",
+        "附帶一個同方向的連鎖:美媒《運動畫刊》(Sports Illustrated)的分析被中時新聞網引述 —— 老虎簽下金河成(1 年 500 萬美元)之後,若由金河成守游擊,麥岡尼戈(Kevin McGonigle)就能專心守三壘,李灝宇則回到他比較熟的二壘。支持這個排法的數據是麥岡尼戈守三壘的 DRS +8(守游擊只有 +2)、三壘 OPS .838 對游擊 .779。中時另外列了李灝宇守二壘與守三壘的分項:保送率 8.6% 對 7.3%、三振率 22.4% 對 26.0%(這兩組數字報導沒有註明來源)。諷刺的是,金河成的加盟同時也是鄭宗哲 11 月 27 日遭指定讓渡的直接原因 —— 同一筆補強,對兩位台灣內野手的意義完全相反。",
+        "至於他接下來能做到什麼,目前最具體的預測來自專欄媒體《Roundtable Sports》作家費伯(Nick Faber),他寫「他沒有理由在 2027 年無法先發出賽 140 場以上」—— 那是專欄作家的看法,不是球團的說法,兩者在報導裡常被並排放在一起,要分清楚。李灝宇 2026 年的底是:大聯盟 114 場、364 個打席,87 安 10 轟 46 分打點、3 盜,打擊率 .264、上壘率 .322、OPS .746,wRC+ 107、wOBA .325,4 月 17 日首度升上大聯盟、6 月 1 日被下放 3A、6 月 13 日回到底特律。",
+        "本站自己的分項數據裡有一條媒體幾乎沒提、但跟「全職先發」這個題目直接相關的事:他 2026 年的打擊幾乎全是在客場累積的。客場 171 個打數打出 .287、OPS .824、8 支全壘打;主場 159 個打數只有 .239、OPS .663、2 支全壘打 —— 10 支全壘打有 8 支打在客場。對左右投他倒是相當平均(對左 .265/.737、對右 .263/.753),所以差距不是來自左右對戰,而是來自主客場。真要坐穩一個 140 場的先發位置,主場那半季是他要先解決的部分。",
+        "最後一個封館造成的現實:李灝宇在老虎的 40 人名單上,封館期間球團人員不得與名單上的球員有任何與工作有關的接觸,他也不能使用球團設施。也就是說,守備位置調整這件事最需要跟球團一起練的時候,正好是不能一起練的時候。整件事會停在這裡,直到封館結束。"
+      ],
+      "players": [
+        "701678",
+        "691907"
+      ],
+      "sources": [
+        {
+          "name": "NOWnews今日新聞（引述 Mark Feinsand）",
+          "url": "https://www.nownews.com/news/6897059"
+        },
+        {
+          "name": "自由體育",
+          "url": "https://sports.ltn.com.tw/news/breakingnews/5658936"
+        },
+        {
+          "name": "NOWnews今日新聞（引述 Roundtable Sports）",
+          "url": "https://www.nownews.com/news/6896751"
+        },
+        {
+          "name": "中時新聞網（引述 Sports Illustrated）",
+          "url": "https://www.chinatimes.com/realtimenews/20261130001225-260403"
+        },
+        {
+          "name": "壹蘋新聞網",
+          "url": "https://news.nextapple.com/sports/20261201/A2349F4DD881024B547382EC2D13A023"
+        }
+      ]
     },
     {
-     "name": "NOWnews今日新聞（引述 MLB Trade Rumors、Detroit Sports Nation）",
-     "url": "https://www.nownews.com/news/6896284"
+      "id": "jo-hsi-hsu-uniform-number-2026-12",
+      "date": "2026-12-01",
+      "from": "2026-11-30",
+      "title": "徐若熙主動交回 18 號:下季改披 28 號,軟銀的王牌背號可能給森下暢仁",
+      "body": [
+        "徐若熙季後主動向軟銀要求更換背號,下季起從 18 號改穿 28 號。18 號在日職是王牌投手的象徵,他 2026 年以旅外自由球員身分加盟時就直接拿到這個號碼,當時被視為球團給的規格。太報 12 月 1 日的報導把背景寫成他「季中受傷、表現不如預期」—— 要注意那是記者的敘述,報導裡沒有他本人或球團的任何一句說法,所以換號的真正理由目前沒有第一手版本。",
+        "18 號接下來可能的去向也在同一則報導裡:廣島東洋鯉魚的投手森下暢仁轉隊軟銀,他在廣島七年都穿 18 號,被認為會接下軟銀的這個號碼。不過這件事本身也還沒定案 —— 軟銀首席棒球營運長城島健司說「距離正式公布還需要一段時間」。",
+        "這件事不影響本站的任何數據:球員頁不收背號,他的球隊與層級也沒有變動,所以這裡只做記錄。本站只核對過太報這一則原文,其他媒體同日也有報導,但沒有逐篇讀過,因此出處只列這一則。"
+      ],
+      "players": [
+        "npb徐若熙"
+      ],
+      "sources": [
+        {
+          "name": "太報 TaiSounds",
+          "url": "https://www.taisounds.com/news/content/102/312874"
+        }
+      ]
+    },
+    {
+      "id": "mlb-lockout-2026-12",
+      "date": "2026-12-02",
+      "from": "2026-12-02",
+      "title": "大聯盟封館開始:誰被凍住、誰照常 —— 台將的分界線是 40 人名單",
+      "body": [
+        "舊的勞資協議在美東 12 月 1 日 23:59 到期,大聯盟在美東 12 月 2 日 00:01(台灣 12 月 2 日 13:01)正式封館。中央社寫這是 1972 年以來第 10 次大聯盟停工,NOWnews 另記這是 2021–22 那次封館 99 天之後、五年內第二度停擺。爭點是薪資上限:資方要設上下限,球員工會反對任何形式的上限,而大聯盟是北美四大職業運動裡唯一沒有薪資上限的聯盟。主席曼佛瑞德在給球迷的公開信寫封館「旨在促使各方在談判桌有著相同方向」、並稱仍致力於不影響 2027 球季;球員工會的聲明則說資方的提案「將製造零和賽局」。",
+        "對本站而言,封館不是一道一律落下的閘門,而是一條很清楚的線:40 人名單。依 MLB Trade Rumors,被凍結的是涉及大聯盟的交易、大聯盟自由球員簽約、讓渡、薪資仲裁,以及規則五選秀的大聯盟階段;球團人員也不得與 40 人名單上的球員有任何與工作有關的接觸 —— 中央社寫連寄耶誕卡片或禮物都要避免,球員也無限期禁止在球團設施訓練或洽談新合約。但同一篇也寫明:封館不適用於不在 40 人名單上的球員,也不適用於小聯盟交易,球團仍然可以和自由球員簽小聯盟合約。小聯盟球員有自己的勞資協議,效期到 2027 年。",
+        "線的這一邊:依大聯盟 12 月 2 日的 40 人名單,李灝宇(老虎)、鄧愷威(太空人)、柯賓·卡洛爾(響尾蛇)三人都在名單上,整個封館期間不能被交易、不能和球團談約、也不能用球團設施 —— 休賽季訓練要自己找地方。費爾柴德的情況不同但同樣卡住:他 11 月 2 日宣告自由球員,而大聯盟自由球員的簽約正是明文凍結的項目,等於他的市場在封館結束前整個關閉。",
+        "最尷尬的是鄭宗哲。他 11 月 27 日遭老虎指定讓渡,依大聯盟官方的名單資料,他已經不在老虎的 40 人名單上;但讓渡程序要走完,靠的是交易、被其他球團認領、或是球團把他直接下放小聯盟 —— 前兩項都在明文凍結的清單裡。也就是說,他人已經下了名單,程序卻停在半空中。到 12 月 2 日為止,大聯盟官方的異動紀錄最後一筆仍是 11 月 27 日的指定讓渡,登記的現屬球隊仍是老虎,所以本站球員頁的狀態還是「讓渡中」。封館期間這段程序究竟算暫停、還是因為他已不在名單上而照常處理,沒有任何一家媒體或官方寫過,本站不替它補答案。他本人的安排與這件事無關:中時新聞網 12 月 1 日報導他已確定 12 月重返波多黎各冬季聯盟、加盟桑圖爾塞捕蟹人隊,是 2022 年之後睽違四年再打冬盟;而他 10 月返台時講的理由之一,就是怕明年因封館延後開季、休太久影響狀態。",
+        "線的那一邊,人其實多得多。本站 2026-12-02 逐隊核對大聯盟 30 支球團的 40 人名單,名單上只有李灝宇、鄧愷威、柯賓·卡洛爾三個人;追蹤中的其他旅美球員一個都不在上面(鄭宗哲與費爾柴德也不在,但他們各自卡在讓渡與自由球員簽約這兩個被凍結的項目上)。林昱珉、陳柏毓、黃仲翔、莊陳仲敖這些小聯盟層級的球員照常,甚至還能被交易或簽約。最清楚的例子是曾峻岳:他 11 月 8 日進入入札程序,封館生效前幾個小時傳出與大都會談定合約,而形式據報導是小聯盟約 —— 正好是封館唯一放行的那一種。NOWnews 12 月 1 日寫經紀公司向球員工會確認,受限制的是大聯盟、小聯盟合約不受影響,45 天交涉期仍照算到美國時間 12 月 22 日。旅日與旅韓的台灣球員與這件事無關,不受影響。",
+        "另一件值得先記下來的是談判桌上那些數字 —— 它們還只是資方提案,沒有談成,但方向直接關係到本站幾個人。依 NOWnews 整理的資方最新提案:薪資上限 2.582 億美元、下限 1.802 億美元,2027 年先維持現行豪華稅與收益分享當過渡,2028 年起才實施上下限;配套則包括 2027 年最低年薪從 78 萬美元調到 100 萬美元、薪資仲裁前的獎金池擴大三成至 6500 萬美元、年滿 30 歲且年資滿 5 年就能提前取得自由球員資格,以及廢除合格報價、例行賽縮為 154 場。最低年薪那一條對還在大聯盟底薪級距的李灝宇與鄧愷威影響最直接,但一切要等協議談成才算數。",
+        "接下來看兩個日子。大聯盟原訂 2027 年 3 月 24 日開幕,而依 NOWnews 轉述美媒分析,2027 年 2 月 9 日那一週是投捕報到日 —— 若到那時還沒解封,春訓就會正式延宕。操作上本站不會為封館改任何自動流程:球員頁的身分狀態是從大聯盟官方的異動紀錄推出來的,封館期間那個來源只會停止產生新紀錄,所以頁面不動不等於頁面壞了。有實際異動或協議進展再更新。"
+      ],
+      "players": [
+        "701678",
+        "678906",
+        "682998",
+        "691907",
+        "656413"
+      ],
+      "sources": [
+        {
+          "name": "中央社（綜合法新社、路透社）",
+          "url": "https://www.cna.com.tw/news/aspt/202612020103.aspx"
+        },
+        {
+          "name": "NOWnews今日新聞",
+          "url": "https://www.nownews.com/news/6897419"
+        },
+        {
+          "name": "MLB Trade Rumors",
+          "url": "https://www.mlbtraderumors.com/2026/12/major-league-baseball-to-implement-lockout-when-cba-expires.html"
+        },
+        {
+          "name": "NOWnews今日新聞（引述經紀公司向球員工會確認）",
+          "url": "https://www.nownews.com/news/6897343"
+        },
+        {
+          "name": "中時新聞網",
+          "url": "https://www.chinatimes.com/realtimenews/20261201003580-260403"
+        }
+      ]
+    },
+    {
+      "id": "tsung-che-cheng-tigers-dfa-2026-11",
+      "date": "2026-11-28",
+      "from": "2026-11-27",
+      "title": "老虎簽下金河成,鄭宗哲再遭 DFA:封館倒數,被認領的窗口只剩幾天",
+      "body": [
+        "老虎在美東 11 月 27 日(台灣 11 月 28 日宣布)把鄭宗哲與右投布里斯奇(Beau Brieske)一起指定讓渡(DFA),為兩名新簽下的球員空出 40 人名單:韓籍內野工具人金河成(1 年 500 萬美元),以及前洋基新人王、右投希爾(Luis Gil,1 年 230 萬美元)。被取代的正好是鄭宗哲的角色 —— 金河成補的就是能守多個位置的內野替補。老虎目前的內野名單十人,李灝宇也在其中;另有報導指球團還會簽下先發投手高斯曼,屆時預計再讓渡一名投手。",
+        "這是一個月內的第二關。10 月 29 日紅襪把他交易到老虎換現金時,多家媒體就把「再度遭 DFA」列為實際風險,理由是老虎的 40 人名單幾乎滿了、而他的小聯盟下放選擇權已經用盡,球團要把他留在體系內只能先走讓渡程序 —— 不到一個月就應驗。依報導,上一個休賽季他曾在六週內四度被 DFA(海盜、光芒、大都會、國民),最後落腳紅襪;加上這一次,一年之內第五次被移出 40 人名單。",
+        "接下來只有三條路:被交易、被其他球團認領(直接進入對方的 40 人名單)、或是無人認領而下放小聯盟、繼續留在老虎體系。球團通常要在七天內走完這段程序。依 MLB Trade Rumors 的說法(經 NOWnews 轉述),他的大聯盟年資未滿三年、過去也沒有在通過讓渡程序後被直接下放過,所以一旦無人認領,他無權拒絕下放,也不能藉此選擇成為自由球員。",
+        "時間才是這次最大的變數。大聯盟勞資協議在美東 12 月 1 日到期,一旦封館,包含簽約、交易與讓渡在內的40 人名單異動會全面暫停;上一次封館時,程序走到一半的球員就得等封館結束才能繼續處理。從 DFA 當天算起到可能的封館只有四天左右,等於其他球團要不要出手認領,窗口非常窄。",
+        "到 11 月 30 日為止,大聯盟官方的異動紀錄沒有後續:最後一筆仍是 11 月 27 日的指定讓渡,官方登記的現屬球隊仍是老虎。本站球員頁的狀態因此顯示「讓渡中」,等程序走完才會變。"
+      ],
+      "players": [
+        "691907",
+        "701678"
+      ],
+      "sources": [
+        {
+          "name": "中時新聞網",
+          "url": "https://www.chinatimes.com/realtimenews/20261128000973-260403"
+        },
+        {
+          "name": "NOWnews今日新聞（引述 MLB Trade Rumors、Detroit Sports Nation）",
+          "url": "https://www.nownews.com/news/6896284"
+        }
+      ]
+    },
+    {
+      "id": "tsung-che-cheng-tigers-trade-2026-10",
+      "date": "2026-10-30",
+      "title": "鄭宗哲遭紅襪交易至老虎換取現金,與李灝宇同隊;但下放選擇權已用盡",
+      "body": [
+        "紅襪將內野手鄭宗哲交易至底特律老虎,換回的是現金(cash considerations)。大聯盟官方異動紀錄把這筆交易記在美國時間 10 月 29 日,紅襪的新聞稿與台灣媒體則是10 月 30 日 —— 同一件事的兩個日期,差在成交與公布。老虎因此成為同時擁有兩位台灣球員的球隊,另一位是本季站穩大聯盟的李灝宇。",
+        "紅襪的動機是清 40 人名單空間。同一天他們先把 Nate Eaton 送往運動家,加上 Sonny Gray 拒絕相互選擇權,名單人數仍有 42 人,而兩隊都必須在美國時間週一傍晚前縮減到 40 人。這筆交易由 Sox Prospects 的 Andrew Parker 與 MassLive 的 Chris Cotillo 先行披露,鄭宗哲將佔老虎 40 人名單一席。",
+        "他接下來最大的變數不是打擊,是名單規則:小聯盟下放選擇權已經用盡,老虎不能直接把他送去 3A,必須先指定讓渡(DFA)、通過讓渡程序才能留在體系內。老虎目前 40 人名單上有 36 人、另有 8 人在 60 天傷兵名單,球團至少還得騰出 4 個位置,所以多家媒體都把「再度遭 DFA」列為實際風險。老虎隨隊記者 Jason Beck 把這筆交易定位為休賽季常見的低成本補進邊緣戰力與深度,並指老虎是趕在他可能再次進入讓渡程序前出手。",
+        "依紅襪新聞稿的官方數據,鄭宗哲本季在大聯盟出賽 14 場、39 打數 10 支安打(打擊率 .256),得 7 分、1 支二壘安打、5 分打點,其中 13 場先發游擊;3A 伍斯特出賽 94 場,打擊率 .241(295 打數 71 安)、52 得分、12 支二壘安打、4 支三壘安打、8 支全壘打、30 分打點、47 次四壞與 10 次盜壘。他 2018 年以國際業餘自由球員身分與海盜簽約,大聯盟生涯 17 場分別來自海盜(2025)與紅襪(2026);本季 2 月才由國民透過讓渡轉入紅襪。",
+        "兩人若同時站上老虎內野,將是台灣棒球少見的畫面 —— 他們也曾一起披中華隊戰袍打過世界棒球經典賽。李灝宇本季大聯盟出賽 114 場、打擊率 .264、10 支全壘打、46 分打點。"
+      ],
+      "players": [
+        "691907",
+        "701678"
+      ],
+      "sources": [
+        {
+          "name": "MLB.com(紅襪官方新聞稿)",
+          "url": "https://www.mlb.com/press-release/red-sox-trade-inf-tsung-che-cheng-to-detroit-tigers"
+        },
+        {
+          "name": "知新聞",
+          "url": "https://www.knews.com.tw/news/A3D2D652E5764C26A165A3BD0A83FC59"
+        },
+        {
+          "name": "聯合新聞網",
+          "url": "https://udn.com/news/story/6999/9848536"
+        },
+        {
+          "name": "聯合新聞網",
+          "url": "https://udn.com/news/story/6999/9846449"
+        },
+        {
+          "name": "聯合新聞網",
+          "url": "https://udn.com/news/story/6999/9847187"
+        },
+        {
+          "name": "中央社",
+          "url": "https://news.cts.com.tw/cna/sports/202610/202610303095550.html"
+        },
+        {
+          "name": "TVBS新聞網",
+          "url": "https://news.tvbs.com.tw/sports/baseball/4043333"
+        },
+        {
+          "name": "TVBS新聞網",
+          "url": "https://news.tvbs.com.tw/sports/baseball/4043776"
+        },
+        {
+          "name": "ETtoday運動雲",
+          "url": "https://www.msn.com/zh-tw/news/other/%E8%80%81%E8%99%8E%E7%9B%B8%E4%B8%AD%E9%84%AD%E5%AE%97%E5%93%B2%E6%9C%89%E7%9B%A4%E7%AE%97%E7%BE%8E%E5%AA%92%E6%8F%AD-3%E5%A4%A7%E5%84%AA%E5%8B%A2-%E5%8D%BB%E4%B9%9F%E9%BB%9E%E5%87%BA%E8%87%B4%E5%91%BD%E5%BC%B1%E9%BB%9E/ar-AA2go17m"
+        },
+        {
+          "name": "NOWnews今日新聞",
+          "url": "https://www.nownews.com/news/6887783"
+        },
+        {
+          "name": "NOWnews今日新聞",
+          "url": "https://www.nownews.com/news/6887809"
+        },
+        {
+          "name": "壹蘋新聞網",
+          "url": "https://news.nextapple.com/sports/20261031/270CDDE13C7146DD5749B1987FB4DB01"
+        },
+        {
+          "name": "運動視界",
+          "url": "https://www.sportsv.net/articles/129278"
+        },
+        {
+          "name": "麗台運動報",
+          "url": "https://www.ltsports.com.tw/article/187257"
+        },
+        {
+          "name": "上報",
+          "url": "https://www.upmedia.mg/tw/focus/sport/272743"
+        },
+        {
+          "name": "鏡週刊",
+          "url": "https://www.mirrormedia.mg/story/20261030edi016"
+        }
+      ],
+      "from": "2026-10-29"
+    },
+    {
+      "id": "asiad-2026-bronze",
+      "date": "2026-09-27",
+      "from": "2026-09-25",
+      "title": "亞運中華隊奪銅,林昱珉銅牌戰 8 局 10K 無失分",
+      "body": [
+        "2026 名古屋亞運棒球 9 月 27 日銅牌戰,中華隊 5 比 1 擊敗中國奪下銅牌。先發的林昱珉用 81 球投完 8 局,送出 10 次三振、只被打 1 支安打、沒有失分。這是台灣棒球在亞運連續第 10 屆奪牌。",
+        "旅外球員在本屆的分工受到母球團的出賽限制左右。王彥程因韓華鷹在徵召時就談妥的限制,沒有先發 9 月 21 日的台韓戰(中華隊 0 比 5 落敗),改在 9 月 25 日複賽對中國先發,投 7 局失 1 分,中華隊 9 比 1 獲勝,他的本屆任務也就此結束。",
+        "9 月 26 日對地主日本的關鍵戰,中華隊需要贏 6 分以上才能擠進金牌戰,總教練湯登凱把林昱珉留到最後一天,改派旅日的徐翔聖先發;徐翔聖受球團 80 球限制,投 4 局失 2 分。該役落敗後,中華隊轉戰銅牌戰。",
+        "野手方面,生涯首度入選中華隊的陽柏翔鎮守游擊,首戰對南韓出現失誤,之後打擊回穩,9 月 23 日對香港敲長打清壘,銅牌戰再敲適時安打。原被設定為終結者的潘文輝則在開打前一天退出,留在美國隨費城人 2A 奪冠。"
+      ],
+      "players": [
+        "801179",
+        "kbo56719",
+        "npb53255159",
+        "npb陽柏翔",
+        "808207"
+      ],
+      "sources": [
+        {
+          "name": "ETtoday運動雲",
+          "url": "https://sports.ettoday.net/news/3244853"
+        },
+        {
+          "name": "Yahoo奇摩新聞",
+          "url": "https://tw.news.yahoo.com/%E6%9E%97%E6%98%B1%E7%8F%89-%E5%A4%AB%E7%95%B6%E9%97%9C-%E4%B8%AD%E8%8F%AF%E9%9A%8A5%E6%AF%941%E6%93%8A%E6%95%97%E4%B8%AD%E5%9C%8B%E5%A5%AA%E4%BA%9E%E9%81%8B%E6%A3%92%E7%90%83%E9%8A%85%E7%89%8C-102800162.html"
+        },
+        {
+          "name": "蕃新聞",
+          "url": "https://n.yam.com/Article/20260927255620"
+        },
+        {
+          "name": "台灣大紀元",
+          "url": "https://www.epochtimes.com.tw/n514449/%E6%9E%97%E6%98%B1%E7%8F%898%E5%B1%80%E9%A3%8610K-%E5%8F%B0%E7%81%A35%E6%AF%941%E9%80%80%E4%B8%AD%E5%9C%8B%E5%A5%AA%E9%8A%85.html"
+        },
+        {
+          "name": "台灣英文新聞",
+          "url": "https://www.taiwannews.com.tw/zh/news/6447245"
+        },
+        {
+          "name": "公視新聞網 PNN",
+          "url": "https://news.pts.org.tw/video/22231"
+        },
+        {
+          "name": "鏡週刊",
+          "url": "https://www.mirrormedia.mg/external/setn_1913589"
+        },
+        {
+          "name": "Yahoo奇摩運動",
+          "url": "https://tw.sports.yahoo.com/news/%E5%90%8D%E5%8F%A4%E5%B1%8B%E4%BA%9E%E9%81%8B-%E5%BE%90%E7%BF%94%E8%81%96%E5%85%88%E7%99%BC%E6%8B%9A%E6%97%A5%E6%9C%AC%E9%9A%8A-%E4%B8%AD%E8%8F%AF%E9%9A%8A%E8%A6%81%E8%B4%8F6%E5%88%86%E6%89%8D%E6%9C%89%E6%A9%9F%E6%9C%83%E7%88%AD%E9%87%91-152200282.html"
+        },
+        {
+          "name": "三立新聞網",
+          "url": "https://www.setn.com/news/1912620"
+        },
+        {
+          "name": "東森新聞",
+          "url": "https://news.ebc.net.tw/news/world/572899"
+        },
+        {
+          "name": "SETN三立新聞網",
+          "url": "https://www.msn.com/zh-tw/sports/other/%E4%BA%9E%E9%81%8B-%E5%8F%B0%E7%81%A3%E6%93%8A%E6%95%97%E4%B8%AD%E5%9C%8B-%E7%8E%8B%E5%BD%A5%E7%A8%8B7%E5%B1%80%E5%A4%B11%E5%88%86%E5%A5%BD%E6%8A%95-%E6%B9%AF%E7%99%BB%E5%87%B1%E8%AE%9A%E4%B8%AD%E5%9C%8B%E5%B7%B2%E9%80%B2%E6%AD%A5%E8%A8%B1%E5%A4%9A/ar-AA2cXYYM"
+        },
+        {
+          "name": "聯合新聞網",
+          "url": "https://udn.com/news/story/124981/9778027"
+        }
+      ]
+    },
+    {
+      "id": "mu-heng-chen-ichigun-2026-09",
+      "date": "2026-09-25",
+      "title": "陳睦衡完成日職一軍初登板,對軟銀 0.2 局退場",
+      "body": [
+        "20 歲的陳睦衡 9 月 17 日在大阪京瓷巨蛋與歐力士一軍會合,這是他旅日生涯首度升上一軍。他 2024 年以育成選手合約加盟歐力士,今年 7 月底升格支配下選手,取得登錄一軍的資格。",
+        "同日與一軍會合的還有 21 歲內野手內藤鵬。歐力士在此時升他上來與球隊戰績安排有關。",
+        "他原本也是名古屋亞運中華隊鎖定的旅外戰力之一,但考量季末可能迎來日職一軍初登板,最終婉拒徵召留在日本。",
+        "9 月 19 日進一步傳出後續:歐力士規劃讓他在本季剩餘的 10 場例行賽中登板先發。若照這個安排成行,那將是他的日職一軍初登板,也會是他旅日兩年來首度站上一軍投手丘。他本季在二軍 7 月底轉支配下後續有先發,9 月 12 日對阪神二軍主投 4.2 局、送出 4 次三振。",
+        "9 月 22 日的後續:他已隨歐力士一軍練球,球團仍未安排登板,初登板持續倒數。他受訪表示感覺不真實,父親要他把眼光放遠。",
+        "9 月 25 日初登板成真,但過程不順:對軟銀先發只投 0.2 局就退場,被打 3 支安打、投出 4 次四壞,失 6 分 —— 其中只有 1 分是自責分,該局隊友有兩次失誤。這是他旅日第 3 年、升上支配下兩個月後的一軍初體驗,本季一軍紀錄停在這 1 場。"
+      ],
+      "players": [
+        "npb陳睦衡"
+      ],
+      "sources": [
+        {
+          "name": "news.nextapple",
+          "url": "https://news.nextapple.com/sports/20260917/F85686DF1B969BCD8148E214E35711E9"
+        },
+        {
+          "name": "NOWnews今日新聞",
+          "url": "https://www.nownews.com/news/6875833"
+        },
+        {
+          "name": "ETtoday運動雲",
+          "url": "https://sports.ettoday.net/news/3239252"
+        },
+        {
+          "name": "鏡週刊",
+          "url": "https://www.mirrormedia.mg/external/mirrordaily_86306"
+        },
+        {
+          "name": "Yahoo奇摩運動",
+          "url": "https://tw.sports.yahoo.com/news/%E6%AD%90%E5%8A%9B%E5%A3%AB%E6%BA%96%E5%82%99%E9%96%8B%E7%AE%B1%E5%8F%B0%E7%81%A320%E6%AD%B2%E5%BC%B7%E6%8A%95-%E6%97%A5%E5%AA%92%E6%9B%9D-%E9%99%B3%E7%9D%A6%E8%A1%A1%E5%B0%87%E5%8D%87-%E8%BB%8D-065635166.html"
+        },
+        {
+          "name": "鏡週刊",
+          "url": "https://www.mirrormedia.mg/external/mirrordaily_86747"
+        },
+        {
+          "name": "Yahoo奇摩運動",
+          "url": "https://tw.sports.yahoo.com/news/%E9%99%B3%E7%9D%A6%E8%A1%A1%E9%9A%A8%E9%9A%8A%E6%97%A5%E8%81%B7-%E8%BB%8D%E7%B7%B4%E7%90%83-%E6%9C%89%E6%9C%9B%E7%94%9F%E6%B6%AF%E5%88%9D%E7%99%BB%E6%9D%BF-%E5%9C%96-120917825.html"
+        },
+        {
+          "name": "華視新聞網",
+          "url": "https://news.cts.com.tw/cna/sports/202609/202609223081810.html"
+        },
+        {
+          "name": "mirrordaily",
+          "url": "https://www.mirrordaily.news/story/87335"
+        },
+        {
+          "name": "Yahoo奇摩新聞",
+          "url": "https://tw.news.yahoo.com/%E9%99%B3%E7%9D%A6%E8%A1%A1%E4%B8%8A%E6%AD%90%E5%8A%9B%E5%A3%AB-%E8%BB%8D%E5%88%9D%E7%99%BB%E6%9D%BF%E5%80%92%E6%95%B8-%E5%AA%BD%E5%AA%BD%E6%80%A5%E6%90%B6%E4%B8%AD%E7%A7%8B%E6%A9%9F%E7%A5%A8-103900736.html"
+        },
+        {
+          "name": "ETtoday運動雲",
+          "url": "https://sports.ettoday.net/news/3242259"
+        },
+        {
+          "name": "聯合新聞網",
+          "url": "https://udn.com/news/story/7001/9771229"
+        },
+        {
+          "name": "鏡週刊",
+          "url": "https://www.mirrormedia.mg/external/mirrordaily_87913"
+        },
+        {
+          "name": "ETtoday運動雲",
+          "url": "https://www.msn.com/zh-tw/news/other/%E9%99%B3%E7%9D%A6%E8%A1%A1%E6%97%A5%E8%81%B7%E5%88%9D%E7%99%BB%E6%9D%BF%E9%A6%96%E5%B1%80%E9%81%AD%E8%BB%9F%E9%8A%80ko%E8%B3%BD%E5%BE%8C%E4%B8%80%E5%8F%A5%E8%A9%B1%E4%BB%A4%E4%BA%BA%E5%BF%83%E7%96%BC/ar-AA2cXSEk"
+        },
+        {
+          "name": "華視新聞網",
+          "url": "https://news.cts.com.tw/cna/sports/202609/202609253083030.html"
+        },
+        {
+          "name": "NOWnews今日新聞",
+          "url": "https://www.nownews.com/news/6878168"
+        },
+        {
+          "name": "Yahoo奇摩新聞",
+          "url": "https://tw.news.yahoo.com/%E8%8B%A6%E6%BE%80-%E8%BB%8D%E5%88%9D%E7%99%BB%E6%9D%BF-%E9%99%B3%E7%9D%A6%E8%A1%A1%E5%83%85%E6%92%900-2%E5%B1%80-%E8%87%AA%E8%B2%AC%E5%AF%A6%E5%8A%9B%E4%B8%8D%E8%B6%B3-112300384.html"
+        },
+        {
+          "name": "三立新聞網",
+          "url": "https://www.msn.com/zh-tw/sports/other/%E6%97%A5%E8%81%B7-%E9%99%B3%E7%9D%A6%E8%A1%A1%E4%B8%80%E8%BB%8D%E5%88%9D%E5%85%88%E7%99%BC02%E5%B1%804%E4%BF%9D%E9%80%81%E4%B8%9F6%E5%88%86-%E9%9A%8A%E5%8F%8B%E5%96%AE%E5%B1%802%E5%A4%B1%E8%AA%A4%E5%83%851%E8%B2%AC%E5%A4%B1/ar-AA2cXfqQ"
+        },
+        {
+          "name": "TVBS新聞網",
+          "url": "https://news.tvbs.com.tw/sports/baseball/4027582"
+        },
+        {
+          "name": "Yahoo奇摩運動",
+          "url": "https://tw.sports.yahoo.com/news/%E6%97%A5%E8%81%B7-%E9%99%B3%E7%9D%A6%E8%A1%A1%E5%85%88%E7%99%BC%E8%A2%AB%E7%8E%8B%E8%80%85%E8%BB%9F%E9%8A%80%E9%B7%B9%E9%9C%87%E6%92%BC%E6%95%99%E8%82%B2-%E5%83%85%E6%8A%950-2%E5%B1%80%E5%B0%B1%E7%8B%82%E5%A4%B16%E5%88%86-102642415.html"
+        }
+      ],
+      "updated": "2026-09-25",
+      "from": "2026-09-17"
+    },
+    {
+      "id": "tsung-che-cheng-good-guy-2026-09",
+      "date": "2026-09-23",
+      "title": "鄭宗哲獲紅襪 3A 年度好人獎,表揚品格與社區投入",
+      "body": [
+        "紅襪 3A 伍斯特紅襪 9 月 23 日舉行年度球員頒獎典禮,鄭宗哲獲頒球隊自設的「年度好人獎」(Geddy Good Guy Award),表揚的是品格、親和力與對社區的投入,而非場上成績。",
+        "他本季在 3A 出賽 94 場、打擊率 .241、8 轟,期間也曾登上大聯盟。9 月中旬一度連 5 場敲安,接近個人生涯最長連續安打場次紀錄。"
+      ],
+      "players": [
+        "691907"
+      ],
+      "sources": [
+        {
+          "name": "JUKSY 街星",
+          "url": "https://www.juksy.com/article/151736"
+        },
+        {
+          "name": "ETtoday新聞雲",
+          "url": "https://www.msn.com/zh-tw/news/other/%E9%84%AD%E5%AE%97%E5%93%B2%E6%8A%B1%E5%9B%9E%E7%B4%85%E8%A5%AA3a%E5%B9%B4%E5%BA%A6-%E5%A5%BD%E4%BA%BA%E7%8D%8E-%E5%93%81%E6%A0%BC-%E7%A4%BE%E5%8D%80%E6%8A%95%E5%85%A5%E7%8D%B2%E7%90%83%E5%9C%98%E8%82%AF%E5%AE%9A/ar-AA2cN5ya"
+        },
+        {
+          "name": "NOWnews今日新聞",
+          "url": "https://www.nownews.com/news/6877413"
+        },
+        {
+          "name": "Yahoo奇摩新聞",
+          "url": "https://tw.news.yahoo.com/%E5%A0%B4%E5%85%A7%E5%A4%96%E9%83%BD%E7%8D%B2%E8%82%AF%E5%AE%9A-%E9%84%AD%E5%AE%97%E5%93%B2%E7%8D%B2%E9%A0%92%E5%A5%BD%E4%BA%BA%E7%8D%8E-034000474.html"
+        },
+        {
+          "name": "TVBS新聞網",
+          "url": "https://news.tvbs.com.tw/sports/baseball/4026214"
+        }
+      ]
+    },
+    {
+      "id": "yen-cheng-wang-asiad-limit-2026-09",
+      "date": "2026-09-21",
+      "title": "王彥程未先發台韓大戰,韓華鷹證實徵召時已談妥出賽限制",
+      "body": [
+        "名古屋亞運棒球預賽 9 月 21 日台韓大戰,中華隊沒有推出本季在韓職拿下 11 勝的王彥程,改由 20 歲業餘右投林佾葳先發,賽前韓媒普遍認為台灣是把他留到後面。",
+        "據韓媒報導,他所屬的韓華鷹證實,因為亞運與 KBO 球季重疊,球團在徵召階段就與台灣方面談妥使用限制,條件與其他旅外球員相近。也就是說,他沒有先發台韓戰不是臨時的戰術安排,而是放行時就談定的條件。",
+        "該役中華隊 0 比 5 不敵南韓。"
+      ],
+      "players": [
+        "kbo56719"
+      ],
+      "sources": [
+        {
+          "name": "鏡週刊",
+          "url": "https://www.mirrormedia.mg/external/setn_1910528"
+        },
+        {
+          "name": "mirrordaily",
+          "url": "https://www.mirrordaily.news/story/86938"
+        },
+        {
+          "name": "ETtoday運動雲",
+          "url": "https://www.msn.com/zh-tw/sports/%E4%B8%80%E8%88%AC/%E7%8E%8B%E5%BD%A5%E7%A8%8B%E4%BA%9E%E9%81%8B%E8%A8%AD%E5%87%BA%E8%B3%BD%E9%99%90%E5%88%B6-%E9%9F%93%E8%8F%AF%E8%AD%89%E5%AF%A6%E6%9C%89%E6%A2%9D%E4%BB%B6-%E8%88%87%E5%85%B6%E4%BB%96%E6%97%85%E5%A4%96%E9%81%B8%E6%89%8B%E7%9B%B8%E8%BF%91%E7%A8%8B%E5%BA%A6/ar-AA2cDdQG"
+        },
+        {
+          "name": "Yahoo奇摩新聞",
+          "url": "https://tw.news.yahoo.com/%E7%8E%8B%E5%BD%A5%E7%A8%8B%E4%BA%9E%E9%81%8B%E7%82%BA%E4%BD%95%E6%B2%92%E6%8A%97%E9%9F%93-%E9%9F%93%E8%8F%AF%E8%AD%89%E5%AF%A6%E6%9C%89%E9%99%90%E5%88%B6-%E6%97%A9%E8%88%87%E5%8F%B0%E7%81%A3%E8%AB%87%E5%A6%A5-043000693.html"
+        },
+        {
+          "name": "TVBS新聞網",
+          "url": "https://news.tvbs.com.tw/sports/baseball/4025228"
+        },
+        {
+          "name": "NOWnews今日新聞",
+          "url": "https://www.nownews.com/news/6876814"
+        },
+        {
+          "name": "三立新聞網",
+          "url": "https://www.msn.com/zh-tw/%E4%B8%80%E8%88%AC/%E4%B8%80%E8%88%AC/%E4%BA%9E%E9%81%8B-%E7%8E%8B%E5%BD%A5%E7%A8%8B%E6%B2%92%E5%85%88%E7%99%BC%E5%8F%B0%E9%9F%93%E6%88%B0-%E9%9F%93%E5%AA%92%E8%AD%89%E5%AF%A6%E6%9C%89%E4%BD%BF%E7%94%A8%E9%99%90%E5%88%B6-%E7%90%83%E5%9C%98-%E5%92%8C%E5%8F%B0%E7%81%A3%E6%97%A9%E5%B7%B2%E5%8D%94%E8%AA%BF/ar-AA2cEprQ"
+        },
+        {
+          "name": "Newtalk新聞",
+          "url": "https://newtalk.tw/news/view/2026-09-21/1061007"
+        }
+      ]
+    },
+    {
+      "id": "wen-hui-pan-asiad-out-2026-09",
+      "date": "2026-09-20",
+      "updated": "2026-09-23",
+      "from": "2026-09-16",
+      "title": "潘文輝退出亞運中華隊,隨費城人 2A 奪下 31 年來首座冠軍",
+      "body": [
+        "潘文輝原被亞運中華隊教練團設定為第 9 局終結者,但所屬的費城人 2A 打進東方聯盟冠軍賽,賽程與亞運撞期。棒協與球團協調多日後,9 月 20 日、也就是預賽開打前一天確定他退出,改由台電投手郭定泓遞補。",
+        "他留下來的結果是球隊的冠軍:冠軍賽首戰後援 1 局無失分拿下勝投,接著再投 2 局送出 3 次三振、無失分,費城人 2A 就此終結 31 年的冠軍荒。",
+        "本季他在 2A 出賽 23 場、防禦率 3.52,退出亞運前後的四次登板都沒有失分。"
+      ],
+      "players": [
+        "808207"
+      ],
+      "sources": [
+        {
+          "name": "ETtoday運動雲",
+          "url": "https://sports.ettoday.net/news/3240708"
+        },
+        {
+          "name": "TVBS新聞網",
+          "url": "https://news.tvbs.com.tw/sports/baseball/4024844"
+        },
+        {
+          "name": "Yahoo奇摩運動",
+          "url": "https://tw.sports.yahoo.com/news/%E5%90%8D%E5%8F%A4%E5%B1%8B%E4%BA%9E%E9%81%8B-%E7%81%AB%E7%90%83%E7%94%B7-%E6%BD%98%E6%96%87%E8%BC%9D%E7%A2%BA%E5%AE%9A%E9%80%80%E5%87%BA%E4%BA%9E%E9%81%8B%E6%9C%83-%E4%B8%AD%E8%8F%AF%E9%9A%8A%E9%A6%96%E6%88%B0%E9%9F%93%E5%9C%8B%E6%8B%89%E8%AD%A6%E5%A0%B1-040343625.html"
+        },
+        {
+          "name": "Yahoo奇摩新聞",
+          "url": "https://tw.news.yahoo.com/%E4%BA%9E%E9%81%8B-%E6%A3%92%E7%90%83%E9%96%8B%E6%89%93%E5%89%8D%E6%8F%9B%E5%B0%87-%E6%8A%95%E6%89%8B%E6%BD%98%E6%96%87%E8%BC%9D%E9%80%80%E5%87%BA-%E9%83%AD%E5%AE%9A%E6%B3%93%E9%81%9E%E8%A3%9C%E6%98%8E%E6%88%B0%E9%9F%93%E5%9C%8B-053439386.html"
+        },
+        {
+          "name": "東森新聞",
+          "url": "https://news.ebc.net.tw/news/sport/572114"
+        },
+        {
+          "name": "風傳媒",
+          "url": "https://www.storm.mg/lifestyle/11166130"
+        },
+        {
+          "name": "華視新聞網",
+          "url": "https://news.cts.com.tw/cna/sports/202609/202609203080842.html"
+        },
+        {
+          "name": "中時新聞網",
+          "url": "https://www.chinatimes.com/realtimenews/20260920001598-260403"
+        }
+      ]
+    },
+    {
+      "id": "a-championship-taiwan-2026-09",
+      "date": "2026-09-17",
+      "title": "蘇嵐鴻後援 3 局飆 8K 奪勝,教士 1A 封王;同場李晨薰替巨人 1A 登板",
+      "body": [
+        "小聯盟 1A 冠軍戰,教士 1A 以 13 比 2 大勝巨人 1A 奪冠。台灣左投蘇嵐鴻中繼 3 局、飆出 8 次三振、失 1 分,拿下勝投。",
+        "同一場比賽的巨人 1A 也有台灣投手李晨薰登板,中繼 0.2 局被敲 1 支安打、投出 2 次四壞,失 3 分。這是本月小聯盟季後賽的第二場台灣內戰。"
+      ],
+      "players": [
+        "837088",
+        "808486"
+      ],
+      "sources": [
+        {
+          "name": "ETtoday運動雲",
+          "url": "https://sports.ettoday.net/news/3239187"
+        },
+        {
+          "name": "Yahoo奇摩運動",
+          "url": "https://tw.sports.yahoo.com/news/%E6%9E%97%E6%98%B1%E7%8F%89%E4%BA%9E%E9%81%8B%E5%89%8D3a%E5%85%88%E7%99%BC7%E5%B1%806k-%E8%98%87%E5%B5%90%E9%B4%BB3%E5%B1%808k%E5%8A%A9%E6%95%99%E5%A3%AB1a%E5%A5%AA%E5%86%A0-053630388.html"
+        },
+        {
+          "name": "東森新聞",
+          "url": "https://news.ebc.net.tw/news/sport/571722"
+        },
+        {
+          "name": "聯合新聞網",
+          "url": "https://udn.com/news/story/6999/9760657"
+        },
+        {
+          "name": "自由體育",
+          "url": "https://sports.ltn.com.tw/news/breakingnews/5577067"
+        }
+      ]
+    },
+    {
+      "id": "a-playoff-taiwan-duel-2026-09",
+      "date": "2026-09-11",
+      "title": "小聯盟 1A 季後賽台灣內戰:蘇嵐鴻後援 2 局飆 3K,三振柯敬賢",
+      "body": [
+        "小聯盟 1A 季後賽教士 1A 主場對道奇 1A,兩位台灣新秀正面對決。",
+        "教士 1A 的蘇嵐鴻第 8 局登板後援,投 2 局無失分、飆出 3 次三振,其中一次三振的對象正是道奇 1A 的柯敬賢。柯敬賢當天 4 打數沒有安打、吞下 4 次三振。",
+        "教士 1A 終場以 6 比 1 獲勝,取得系列賽 2 連勝晉級聯盟冠軍賽,道奇 1A 遭到淘汰。"
+      ],
+      "players": [
+        "837088",
+        "828667"
+      ],
+      "sources": [
+        {
+          "name": "NOWnews今日新聞",
+          "url": "https://www.nownews.com/news/6874292"
+        },
+        {
+          "name": "Yahoo奇摩運動",
+          "url": "https://tw.sports.yahoo.com/news/%E5%8F%B0%E7%81%A3%E8%B6%85%E6%96%B0%E6%98%9F%E5%85%A7%E6%88%B0-%E9%81%93%E5%A5%87%E6%9F%AF%E6%95%AC%E8%B3%A2%E8%8B%A6%E5%90%9E4k-%E6%95%99%E5%A3%AB%E8%98%87%E5%B5%90%E9%B4%BB2%E5%B1%80%E7%8C%9B%E9%A3%863k%E7%84%A1%E5%A4%B1%E5%88%86-083939342.html"
+        },
+        {
+          "name": "自由體育",
+          "url": "https://sports.ltn.com.tw/news/breakingnews/5570496"
+        }
+      ]
+    },
+    {
+      "id": "corbin-carroll-back-2026-09",
+      "date": "2026-09-10",
+      "kind": "foreign",
+      "title": "柯賓·卡洛爾下背不適缺陣兩場,影像檢查無異常後歸隊",
+      "body": [
+        "響尾蛇台裔外野手柯賓·卡洛爾在對皇家的系列賽中,賽前被移出先發打線,隨後連續第二場未先發。球團說明原因為下背部不適。",
+        "依美國媒體報導,他預定於當地時間週四接受影像檢查。響尾蛇此時正處於季後賽競爭階段。",
+        "本站無法從官方異動紀錄取得此事 —— 他並未被列入傷兵名單,屬於逐日觀察的狀況。",
+        "9 月 11 日有結果:影像檢查未發現異常,他隨即回到對遊騎兵系列賽的先發打線。從賽前被移出打線到歸隊,他共缺陣兩場。"
+      ],
+      "players": [
+        "682998"
+      ],
+      "sources": [
+        {
+          "name": "Major League Baseball",
+          "url": "https://www.mlb.com/dbacks/news/corbin-carroll-scratched-from-diamondbacks-lineup-with-back-discomfort"
+        },
+        {
+          "name": "Arizona Diamonbacks On SI",
+          "url": "https://www.msn.com/en-us/news/other/latest-corbin-carroll-injury-update-is-concerning-for-diamondbacks/ar-AA2bUdKu"
+        },
+        {
+          "name": "Arizona Sports",
+          "url": "https://arizonasports.com/mlb/arizona-diamondbacks/corbin-carroll-to-get-mri-on-thursday"
+        },
+        {
+          "name": "ClutchPoints",
+          "url": "https://www.msn.com/en-us/sports/baseball/diamondbacks-corbin-carroll-gets-injury-update-after-missing-royals-game/ar-AA2bTvqX"
+        },
+        {
+          "name": "CBS Sports",
+          "url": "https://www.cbssports.com/fantasy/baseball/news/diamondbacks-corbin-carroll-set-for-imaging-on-back/"
+        },
+        {
+          "name": "The Big Lead",
+          "url": "https://www.msn.com/en-us/sports/baseball/corbin-carroll-injury-diamondbacks-release-an-update-after-scratch-from-lineup/ar-AA2bPx7A"
+        },
+        {
+          "name": "Yahoo Sports",
+          "url": "https://sports.yahoo.com/videos/torey-lovullo-corbin-carrolls-back-225809340.html"
+        },
+        {
+          "name": "azcentral.com",
+          "url": "https://www.msn.com/en-us/news/other/rangers-at-diamondbacks-live-updates-latest-on-corbin-carroll/ar-AA2c30Sz"
+        },
+        {
+          "name": "CBS Sports",
+          "url": "https://www.cbssports.com/fantasy/baseball/news/diamondbacks-corbin-carroll-expected-to-play-friday/"
+        },
+        {
+          "name": "SB Nation",
+          "url": "https://www.msn.com/en-us/news/other/diamondbacks-get-clean-mri-for-corbin-carroll/ar-AA2c2O7J"
+        },
+        {
+          "name": "Sports Illustrated",
+          "url": "https://www.msn.com/en-us/news/other/d-backs-get-good-news-on-corbin-carroll-ahead-of-big-series-vs-rangers/ar-AA2c2uYh"
+        },
+        {
+          "name": "Athlon Sports",
+          "url": "https://www.msn.com/en-us/news/other/corbin-carroll-cleared-to-play-for-diamondbacks-against-rangers-after-mri-results/ar-AA2c1MHV"
+        },
+        {
+          "name": "NBC Sports",
+          "url": "https://www.nbcsports.com/fantasy/baseball/player-news/2026-09-11/corbin-carroll-back-returns-to-lineup-on-friday"
+        }
+      ],
+      "updated": "2026-09-11"
+    },
+    {
+      "id": "ching-hsien-ko-playoff-2026-09",
+      "date": "2026-09-09",
+      "title": "柯敬賢 1A 分區季後賽單場雙安 2 打點,九局滿壘敲二壘安打",
+      "body": [
+        "20 歲的柯敬賢代表道奇 1A 出戰所屬聯盟分區季後賽,對手為教士 1A,擔任先發第二棒、左外野手。",
+        "他最後兩個打席都敲出安打,包含九局下滿壘時掃出二壘安打,單場雙安、2 打點;道奇 1A 終場以 9 比 10 落敗。"
+      ],
+      "players": [
+        "828667"
+      ],
+      "sources": [
+        {
+          "name": "Yahoo奇摩運動",
+          "url": "https://tw.sports.yahoo.com/news/%E6%9F%AF%E6%95%AC%E8%B3%A29%E5%B1%80%E6%BB%BF%E5%A3%98%E6%95%B2%E9%95%B7%E6%89%93-%E5%AD%A3%E5%BE%8C%E8%B3%BD%E4%B9%9F%E7%81%AB%E7%87%99-%E5%96%AE%E5%A0%B4%E9%9B%99%E5%AE%89%E7%81%8C2%E6%89%93%E9%BB%9E-070353348.html"
+        },
+        {
+          "name": "NOWnews今日新聞",
+          "url": "https://www.nownews.com/news/6873567"
+        }
+      ]
+    },
+    {
+      "id": "asiad-2026-roster",
+      "date": "2026-09-07",
+      "title": "名古屋亞運中華隊 24 人名單定案,古林睿煬傷退、黃仲翔遞補",
+      "body": [
+        "中華棒協 9 月 5 日召開國家代表隊選訓會議,確定更換 4 名旅外球員:投手徐若熙、孫易磊、莊陳仲敖與野手鄭宗哲退出,遞補人選為劉致榮、徐翔聖、游宗儒與陽柏翔。徐若熙 7 月腰部開刀,鄭宗哲則因可能升上大聯盟而不參賽。",
+        "9 月 7 日公布最終 24 人名單前夕再生變化:原定擔任先發主力的古林睿煬在練球時左側腹斜肌拉傷,經核磁共振檢查與醫師判定後確定辭退,火腿隊評估需休養 3 至 4 週。棒協緊急協調效力響尾蛇 1A 的黃仲翔遞補,待球團同意。",
+        "最終名單含 11 名投手,旅外投手包括王彥程、林昱珉、潘文輝、徐翔聖。亞運 9 月 19 日開幕,棒球項目 21 日開打。",
+        "9 月 10 日續有進展:養樂多正式宣布放行徐翔聖,他預計 11 日返台、12 日加入中華隊集訓;林昱珉將直接在日本與球隊會合,黃仲翔的遞補仍在協調。王彥程 9 日投完韓職最後一場先發後,報到日期仍在與韓華鷹協商中。總教練湯登凱表示投手採「雙先發」規劃,人選包括林昱珉、王彥程、劉致榮、徐翔聖與黃仲翔。",
+        "9 月 14 日名單再度變動:響尾蛇不同意放行黃仲翔,棒協改徵召中信兄弟季中選秀新人黃玠瀚遞補 —— 古林睿煬傷退後的遞補人選因此由旅美球員換成中職球員。9 月 18 日又添變數:潘文輝所屬的費城人 2A 打進東方聯盟冠軍賽,賽程與亞運撞期,他的參賽出現變數;陳睦衡則因歐力士可能給他一軍初登場機會而婉拒徵召、留在日本。亞運棒球 9 月 21 日預賽首戰對韓國。"
+      ],
+      "players": [
+        "691907",
+        "800018",
+        "801179",
+        "808207",
+        "829473",
+        "kbo56719",
+        "npb53255159",
+        "npb古林睿煬",
+        "npb孫易磊",
+        "npb徐若熙",
+        "npb陽柏翔"
+      ],
+      "sources": [
+        {
+          "name": "ETtoday運動雲",
+          "url": "https://sports.ettoday.net/news/3232962"
+        },
+        {
+          "name": "Yahoo奇摩新聞",
+          "url": "https://tw.news.yahoo.com/%E5%90%8D%E5%8F%A4%E5%B1%8B%E4%BA%9E%E9%81%8B%E4%B8%AD%E8%8F%AF%E9%9A%8A%E5%90%8D%E5%96%AE%E8%AE%8A%E5%8B%95-%E5%8F%A4%E6%9E%97%E7%9D%BF%E7%85%AC%E7%B7%B4%E7%BF%92%E6%8B%89%E5%82%B7%E9%80%80%E8%B3%BD-%E6%A3%92%E5%8D%94%E6%93%AC%E5%BE%B5%E5%8F%AC%E9%9F%BF%E5%B0%BE%E8%9B%87%E9%BB%83%E4%BB%B2%E7%BF%94%E9%81%9E%E8%A3%9C-081400740.html"
+        },
+        {
+          "name": "i-meihua",
+          "url": "https://i-meihua.com/Article/Detail/55650"
+        },
+        {
+          "name": "晚安體育新聞",
+          "url": "http://vamossports.com.tw/?p=52962"
+        },
+        {
+          "name": "中天新聞網",
+          "url": "https://ctinews.com/news/items/rPnvXrvdaY"
+        },
+        {
+          "name": "東森新聞",
+          "url": "https://news.ebc.net.tw/news/sport/570115"
+        },
+        {
+          "name": "鏡週刊",
+          "url": "https://www.msn.com/zh-tw/news/other/%E4%BA%9E%E9%81%8B%E9%9C%87%E6%92%BC%E5%BD%88-%E5%8F%A4%E6%9E%97%E7%9D%BF%E7%85%AC%E8%85%B9%E8%82%8C%E6%8B%89%E5%82%B7%E9%80%80%E8%B3%BD-%E7%B7%8A%E6%80%A5%E5%8D%94%E8%AA%BF%E9%BB%83%E4%BB%B2%E7%BF%94%E9%81%9E%E8%A3%9C-%E5%8F%AA%E5%B7%AE%E7%90%83%E5%9C%98%E9%BB%9E%E9%A0%AD/ar-AA2bID9g"
+        },
+        {
+          "name": "知新聞",
+          "url": "https://www.knews.com.tw/news/7DDDFB9493E47A36F926109226C555F9"
+        },
+        {
+          "name": "Yahoo奇摩新聞",
+          "url": "https://tw.news.yahoo.com/%E4%BA%9E%E9%81%8B-%E6%A3%92%E7%90%83%E5%90%8D%E5%96%AE%E6%9C%89%E8%AE%8A%E6%95%B8-%E9%84%AD%E5%AE%97%E5%93%B2%E7%A2%BA%E5%AE%9A%E4%B8%8D%E5%8F%83%E5%8A%A0-2%E4%BA%BA%E5%9B%A0%E5%82%B7%E8%BE%AD%E9%80%80-070702474.html"
+        },
+        {
+          "name": "東森新聞",
+          "url": "https://news.ebc.net.tw/news/sport/569836"
+        },
+        {
+          "name": "聯合新聞網",
+          "url": "https://udn.com/news/story/124981/9736318"
+        },
+        {
+          "name": "ETtoday新聞雲",
+          "url": "https://www.msn.com/zh-tw/%E4%B8%80%E8%88%AC/%E4%B8%80%E8%88%AC/%E9%A4%8A%E6%A8%82%E5%A4%9A%E5%AE%A3%E5%B8%83%E6%94%BE%E8%A1%8C-%E5%BE%90%E7%BF%94%E8%81%9612%E6%97%A5%E5%A0%B1%E5%88%B0%E4%BA%9E%E9%81%8B%E4%B8%AD%E8%8F%AF%E9%9A%8A-%E9%A0%90%E8%A8%88%E6%89%9B1%E5%A0%B4%E5%85%88%E7%99%BC/ar-AA2bXTLH"
+        },
+        {
+          "name": "NOWnews今日新聞",
+          "url": "https://www.nownews.com/news/6873716"
+        },
+        {
+          "name": "中天新聞網",
+          "url": "https://ctinews.com/news/items/gzaePOObWm"
+        },
+        {
+          "name": "東森新聞",
+          "url": "https://news.ebc.net.tw/news/sport/570608"
+        },
+        {
+          "name": "聯合新聞網",
+          "url": "https://udn.com/news/story/124981/9745712"
+        },
+        {
+          "name": "聯合新聞網",
+          "url": "https://udn.com/news/story/124981/9746576"
+        },
+        {
+          "name": "ETtoday運動雲",
+          "url": "https://www.msn.com/zh-tw/news/other/%E4%BA%9E%E9%81%8B%E4%B8%AD%E8%8F%AF%E9%9A%8A%E6%97%85%E5%A4%96%E9%80%B2%E5%BA%A6%E6%9B%9D-%E6%9E%97%E6%98%B1%E7%8F%89%E7%9B%B4%E6%8E%A5%E6%97%A5%E6%9C%AC%E5%A0%B1%E5%88%B0-%E9%BB%83%E4%BB%B2%E7%BF%94%E6%8C%81%E7%BA%8C%E5%8D%94%E8%AA%BF/ar-AA2bVBiL"
+        },
+        {
+          "name": "中時新聞網",
+          "url": "https://www.chinatimes.com/realtimenews/20260910003134-260403"
+        },
+        {
+          "name": "中央社",
+          "url": "https://www.msn.com/zh-tw/sports/basketball/%E6%BD%98%E6%96%87%E8%BC%9D1%E5%B1%802k%E5%A5%BD%E6%8A%95-%E8%B2%BB%E5%9F%8E%E4%BA%BA2a%E6%8C%BA%E9%80%B2%E5%86%A0%E8%BB%8D%E8%B3%BD%E6%92%9E%E6%9C%9F%E4%BA%9E%E9%81%8B/ar-AA2ctxWM"
+        },
+        {
+          "name": "東森新聞",
+          "url": "https://news.ebc.net.tw/news/sport/571860"
+        },
+        {
+          "name": "聯合新聞網",
+          "url": "https://udn.com/news/story/124981/9762884"
+        },
+        {
+          "name": "Yahoo奇摩運動",
+          "url": "https://tw.sports.yahoo.com/news/%E4%BA%9E%E9%81%8B%E6%A3%92%E7%90%83-%E6%BD%98%E6%96%87%E8%BC%9D%E5%8F%83%E8%B3%BD%E6%B7%BB%E8%AE%8A%E6%95%B8-1%E5%B1%802k%E5%BE%8C%E6%8F%B4%E8%B2%BB%E5%9F%8E%E4%BA%BA2a%E6%99%89%E7%B4%9A%E5%86%A0%E8%BB%8D%E6%88%B0-%E8%88%87%E4%BA%9E%E9%81%8B%E6%92%9E%E6%9C%9F-022758288.html"
+        },
+        {
+          "name": "ETtoday運動雲",
+          "url": "https://www.msn.com/zh-tw/sports/baseball/%E4%BA%9E%E9%81%8B%E4%B8%AD%E8%8F%AF%E9%9A%8A%E4%BB%8A%E8%B5%B4%E6%97%A5-%E6%BD%98%E6%96%87%E8%BC%9D%E6%8C%81%E7%BA%8C%E5%8D%94%E8%AA%BF%E5%A0%B1%E5%88%B0%E6%99%82%E9%96%93-%E6%95%99%E7%B7%B4%E9%BB%9E%E5%90%8D2%E6%A5%AD%E9%A4%98%E5%A5%87%E5%85%B5/ar-AA2ct7h4"
+        },
+        {
+          "name": "太報 TaiSounds",
+          "url": "https://www.taisounds.com/news/content/102/289358"
+        }
+      ],
+      "from": "2026-09-05",
+      "updated": "2026-09-18"
+    },
+    {
+      "id": "po-hsiang-yang-promote-2026-08",
+      "date": "2026-08-25",
+      "title": "陽柏翔與林安可同日升上一軍,旅日台將一軍人數增至 3 人",
+      "body": [
+        "日職各球團 8 月 25 日進行一軍名單異動,樂天金鷲 21 歲內野手陽柏翔與西武獅林安可同日升上一軍。",
+        "陽柏翔 8 月在二軍打擊率 .327,升上一軍前已連續 8 場敲安,並連續兩週有全壘打進帳。"
+      ],
+      "players": [
+        "npb陽柏翔",
+        "npb林安可"
+      ],
+      "sources": [
+        {
+          "name": "NOWnews今日新聞",
+          "url": "https://www.nownews.com/news/6869161"
+        },
+        {
+          "name": "ETtoday運動雲",
+          "url": "https://sports.ettoday.net/news/3225492"
+        }
+      ]
+    },
+    {
+      "id": "jui-chieh-lin-assign-2026-08",
+      "date": "2026-08-21",
+      "title": "林睿杰三度中職落選後赴美,正式分發雙城 1A",
+      "body": [
+        "林睿杰經三次中職選秀落選後選擇赴美發展,8 月正式分發至雙城體系 1A 的 Fort Myers Mighty Mussels。"
+      ],
+      "players": [
+        "842158"
+      ],
+      "sources": [
+        {
+          "name": "ETtoday運動雲",
+          "url": "https://www.msn.com/zh-tw/news/other/%E5%8F%B0%E7%81%A3%E7%81%AB%E7%90%83%E7%94%B7%E6%8B%9A%E5%A4%A7%E8%81%AF%E7%9B%9F-%E6%9E%97%E7%9D%BF%E6%9D%B03%E5%BA%A6%E4%B8%AD%E8%81%B7%E8%90%BD%E9%81%B8%E5%BE%8C%E8%B5%B4%E7%BE%8E-%E6%AD%A3%E5%BC%8F%E5%88%86%E7%99%BC%E9%9B%99%E5%9F%8E1a/ar-AA2aCrf8"
+        }
+      ]
+    },
+    {
+      "id": "chien-fan-lai-prospect-2026-08",
+      "date": "2026-08-15",
+      "title": "賴謙凡升上洋基農場新秀排行第 26 名",
+      "body": [
+        "賴謙凡在洋基體系的新秀排名上升至第 26 位,球探報告中以曲球評分最佳。"
+      ],
+      "players": [
+        "843397"
+      ],
+      "sources": [
+        {
+          "name": "ETtoday運動雲",
+          "url": "https://www.msn.com/zh-tw/news/other/%E8%B3%B4%E8%AC%99%E5%87%A1%E8%BA%8D%E5%B1%85%E6%B4%8B%E5%9F%BA%E8%BE%B2%E5%A0%B4%E7%AC%AC26-%E7%90%83%E6%8E%A2%E5%A0%B1%E5%91%8A%E6%9B%9D%E5%85%89-%E6%9B%B2%E7%90%83%E8%A9%95%E5%88%86%E6%9C%80%E4%BD%B3%E6%9C%89%E6%9C%9B%E5%86%8D%E5%8D%87%E7%B4%9A/ar-AA2a9EEt"
+        }
+      ]
+    },
+    {
+      "id": "chun-wei-chang-elbow-2026-08",
+      "date": "2026-08-14",
+      "title": "張峻瑋奪二軍 7 月單月 MVP 後右肘受傷,轉入復健組",
+      "body": [
+        "張峻瑋 7 月於西武二軍拿下 3 勝、防禦率 0.92,獲選二軍單月 MVP。",
+        "8 月中旬因右肘傷勢轉入復健組,亞運參賽因此生變 —— 他最終未列入中華隊名單。"
+      ],
+      "players": [
+        "npb張峻瑋"
+      ],
+      "sources": [
+        {
+          "name": "TVBS新聞網",
+          "url": "https://news.tvbs.com.tw/sports/baseball/4007169"
+        },
+        {
+          "name": "NOWnews今日新聞",
+          "url": "https://www.nownews.com/news/6865581"
+        }
+      ]
+    },
+    {
+      "id": "mu-heng-chen-shihaika-2026-07",
+      "date": "2026-07-30",
+      "title": "陳睦衡由育成升格支配下選手,背號 92 號",
+      "body": [
+        "歐力士猛牛將 20 歲台灣右投陳睦衡與本田仁海、東山玲士等 3 名育成投手升格為支配下選手,補強受傷兵影響的投手戰力。",
+        "完成註冊後陳睦衡穿上 92 號球衣,距離一軍登板只差最後一步 —— 育成選手不得登錄一軍,升格支配下是先決條件。"
+      ],
+      "players": [
+        "npb陳睦衡"
+      ],
+      "sources": [
+        {
+          "name": "NOWnews今日新聞",
+          "url": "https://www.nownews.com/news/6861388"
+        },
+        {
+          "name": "東森新聞",
+          "url": "https://news.ebc.net.tw/news/sport/563759"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "tsung-che-cheng-tigers-trade-2026-10",
-   "date": "2026-10-30",
-   "title": "鄭宗哲遭紅襪交易至老虎換取現金,與李灝宇同隊;但下放選擇權已用盡",
-   "body": [
-    "紅襪將內野手鄭宗哲交易至底特律老虎,換回的是現金(cash considerations)。大聯盟官方異動紀錄把這筆交易記在美國時間 10 月 29 日,紅襪的新聞稿與台灣媒體則是10 月 30 日 —— 同一件事的兩個日期,差在成交與公布。老虎因此成為同時擁有兩位台灣球員的球隊,另一位是本季站穩大聯盟的李灝宇。",
-    "紅襪的動機是清 40 人名單空間。同一天他們先把 Nate Eaton 送往運動家,加上 Sonny Gray 拒絕相互選擇權,名單人數仍有 42 人,而兩隊都必須在美國時間週一傍晚前縮減到 40 人。這筆交易由 Sox Prospects 的 Andrew Parker 與 MassLive 的 Chris Cotillo 先行披露,鄭宗哲將佔老虎 40 人名單一席。",
-    "他接下來最大的變數不是打擊,是名單規則:小聯盟下放選擇權已經用盡,老虎不能直接把他送去 3A,必須先指定讓渡(DFA)、通過讓渡程序才能留在體系內。老虎目前 40 人名單上有 36 人、另有 8 人在 60 天傷兵名單,球團至少還得騰出 4 個位置,所以多家媒體都把「再度遭 DFA」列為實際風險。老虎隨隊記者 Jason Beck 把這筆交易定位為休賽季常見的低成本補進邊緣戰力與深度,並指老虎是趕在他可能再次進入讓渡程序前出手。",
-    "依紅襪新聞稿的官方數據,鄭宗哲本季在大聯盟出賽 14 場、39 打數 10 支安打(打擊率 .256),得 7 分、1 支二壘安打、5 分打點,其中 13 場先發游擊;3A 伍斯特出賽 94 場,打擊率 .241(295 打數 71 安)、52 得分、12 支二壘安打、4 支三壘安打、8 支全壘打、30 分打點、47 次四壞與 10 次盜壘。他 2018 年以國際業餘自由球員身分與海盜簽約,大聯盟生涯 17 場分別來自海盜(2025)與紅襪(2026);本季 2 月才由國民透過讓渡轉入紅襪。",
-    "兩人若同時站上老虎內野,將是台灣棒球少見的畫面 —— 他們也曾一起披中華隊戰袍打過世界棒球經典賽。李灝宇本季大聯盟出賽 114 場、打擊率 .264、10 支全壘打、46 分打點。"
-   ],
-   "players": [
-    "691907",
-    "701678"
-   ],
-   "sources": [
-    {
-     "name": "MLB.com(紅襪官方新聞稿)",
-     "url": "https://www.mlb.com/press-release/red-sox-trade-inf-tsung-che-cheng-to-detroit-tigers"
-    },
-    {
-     "name": "知新聞",
-     "url": "https://www.knews.com.tw/news/A3D2D652E5764C26A165A3BD0A83FC59"
-    },
-    {
-     "name": "聯合新聞網",
-     "url": "https://udn.com/news/story/6999/9848536"
-    },
-    {
-     "name": "聯合新聞網",
-     "url": "https://udn.com/news/story/6999/9846449"
-    },
-    {
-     "name": "聯合新聞網",
-     "url": "https://udn.com/news/story/6999/9847187"
-    },
-    {
-     "name": "中央社",
-     "url": "https://news.cts.com.tw/cna/sports/202610/202610303095550.html"
-    },
-    {
-     "name": "TVBS新聞網",
-     "url": "https://news.tvbs.com.tw/sports/baseball/4043333"
-    },
-    {
-     "name": "TVBS新聞網",
-     "url": "https://news.tvbs.com.tw/sports/baseball/4043776"
-    },
-    {
-     "name": "ETtoday運動雲",
-     "url": "https://www.msn.com/zh-tw/news/other/%E8%80%81%E8%99%8E%E7%9B%B8%E4%B8%AD%E9%84%AD%E5%AE%97%E5%93%B2%E6%9C%89%E7%9B%A4%E7%AE%97%E7%BE%8E%E5%AA%92%E6%8F%AD-3%E5%A4%A7%E5%84%AA%E5%8B%A2-%E5%8D%BB%E4%B9%9F%E9%BB%9E%E5%87%BA%E8%87%B4%E5%91%BD%E5%BC%B1%E9%BB%9E/ar-AA2go17m"
-    },
-    {
-     "name": "NOWnews今日新聞",
-     "url": "https://www.nownews.com/news/6887783"
-    },
-    {
-     "name": "NOWnews今日新聞",
-     "url": "https://www.nownews.com/news/6887809"
-    },
-    {
-     "name": "壹蘋新聞網",
-     "url": "https://news.nextapple.com/sports/20261031/270CDDE13C7146DD5749B1987FB4DB01"
-    },
-    {
-     "name": "運動視界",
-     "url": "https://www.sportsv.net/articles/129278"
-    },
-    {
-     "name": "麗台運動報",
-     "url": "https://www.ltsports.com.tw/article/187257"
-    },
-    {
-     "name": "上報",
-     "url": "https://www.upmedia.mg/tw/focus/sport/272743"
-    },
-    {
-     "name": "鏡週刊",
-     "url": "https://www.mirrormedia.mg/story/20261030edi016"
-    }
-   ],
-   "from": "2026-10-29"
-  },
-  {
-   "id": "asiad-2026-bronze",
-   "date": "2026-09-27",
-   "from": "2026-09-25",
-   "title": "亞運中華隊奪銅,林昱珉銅牌戰 8 局 10K 無失分",
-   "body": [
-    "2026 名古屋亞運棒球 9 月 27 日銅牌戰,中華隊 5 比 1 擊敗中國奪下銅牌。先發的林昱珉用 81 球投完 8 局,送出 10 次三振、只被打 1 支安打、沒有失分。這是台灣棒球在亞運連續第 10 屆奪牌。",
-    "旅外球員在本屆的分工受到母球團的出賽限制左右。王彥程因韓華鷹在徵召時就談妥的限制,沒有先發 9 月 21 日的台韓戰(中華隊 0 比 5 落敗),改在 9 月 25 日複賽對中國先發,投 7 局失 1 分,中華隊 9 比 1 獲勝,他的本屆任務也就此結束。",
-    "9 月 26 日對地主日本的關鍵戰,中華隊需要贏 6 分以上才能擠進金牌戰,總教練湯登凱把林昱珉留到最後一天,改派旅日的徐翔聖先發;徐翔聖受球團 80 球限制,投 4 局失 2 分。該役落敗後,中華隊轉戰銅牌戰。",
-    "野手方面,生涯首度入選中華隊的陽柏翔鎮守游擊,首戰對南韓出現失誤,之後打擊回穩,9 月 23 日對香港敲長打清壘,銅牌戰再敲適時安打。原被設定為終結者的潘文輝則在開打前一天退出,留在美國隨費城人 2A 奪冠。"
-   ],
-   "players": [
-    "801179",
-    "kbo56719",
-    "npb53255159",
-    "npb陽柏翔",
-    "808207"
-   ],
-   "sources": [
-    {
-     "name": "ETtoday運動雲",
-     "url": "https://sports.ettoday.net/news/3244853"
-    },
-    {
-     "name": "Yahoo奇摩新聞",
-     "url": "https://tw.news.yahoo.com/%E6%9E%97%E6%98%B1%E7%8F%89-%E5%A4%AB%E7%95%B6%E9%97%9C-%E4%B8%AD%E8%8F%AF%E9%9A%8A5%E6%AF%941%E6%93%8A%E6%95%97%E4%B8%AD%E5%9C%8B%E5%A5%AA%E4%BA%9E%E9%81%8B%E6%A3%92%E7%90%83%E9%8A%85%E7%89%8C-102800162.html"
-    },
-    {
-     "name": "蕃新聞",
-     "url": "https://n.yam.com/Article/20260927255620"
-    },
-    {
-     "name": "台灣大紀元",
-     "url": "https://www.epochtimes.com.tw/n514449/%E6%9E%97%E6%98%B1%E7%8F%898%E5%B1%80%E9%A3%8610K-%E5%8F%B0%E7%81%A35%E6%AF%941%E9%80%80%E4%B8%AD%E5%9C%8B%E5%A5%AA%E9%8A%85.html"
-    },
-    {
-     "name": "台灣英文新聞",
-     "url": "https://www.taiwannews.com.tw/zh/news/6447245"
-    },
-    {
-     "name": "公視新聞網 PNN",
-     "url": "https://news.pts.org.tw/video/22231"
-    },
-    {
-     "name": "鏡週刊",
-     "url": "https://www.mirrormedia.mg/external/setn_1913589"
-    },
-    {
-     "name": "Yahoo奇摩運動",
-     "url": "https://tw.sports.yahoo.com/news/%E5%90%8D%E5%8F%A4%E5%B1%8B%E4%BA%9E%E9%81%8B-%E5%BE%90%E7%BF%94%E8%81%96%E5%85%88%E7%99%BC%E6%8B%9A%E6%97%A5%E6%9C%AC%E9%9A%8A-%E4%B8%AD%E8%8F%AF%E9%9A%8A%E8%A6%81%E8%B4%8F6%E5%88%86%E6%89%8D%E6%9C%89%E6%A9%9F%E6%9C%83%E7%88%AD%E9%87%91-152200282.html"
-    },
-    {
-     "name": "三立新聞網",
-     "url": "https://www.setn.com/news/1912620"
-    },
-    {
-     "name": "東森新聞",
-     "url": "https://news.ebc.net.tw/news/world/572899"
-    },
-    {
-     "name": "SETN三立新聞網",
-     "url": "https://www.msn.com/zh-tw/sports/other/%E4%BA%9E%E9%81%8B-%E5%8F%B0%E7%81%A3%E6%93%8A%E6%95%97%E4%B8%AD%E5%9C%8B-%E7%8E%8B%E5%BD%A5%E7%A8%8B7%E5%B1%80%E5%A4%B11%E5%88%86%E5%A5%BD%E6%8A%95-%E6%B9%AF%E7%99%BB%E5%87%B1%E8%AE%9A%E4%B8%AD%E5%9C%8B%E5%B7%B2%E9%80%B2%E6%AD%A5%E8%A8%B1%E5%A4%9A/ar-AA2cXYYM"
-    },
-    {
-     "name": "聯合新聞網",
-     "url": "https://udn.com/news/story/124981/9778027"
-    }
-   ]
-  },
-  {
-   "id": "mu-heng-chen-ichigun-2026-09",
-   "date": "2026-09-25",
-   "title": "陳睦衡完成日職一軍初登板,對軟銀 0.2 局退場",
-   "body": [
-    "20 歲的陳睦衡 9 月 17 日在大阪京瓷巨蛋與歐力士一軍會合,這是他旅日生涯首度升上一軍。他 2024 年以育成選手合約加盟歐力士,今年 7 月底升格支配下選手,取得登錄一軍的資格。",
-    "同日與一軍會合的還有 21 歲內野手內藤鵬。歐力士在此時升他上來與球隊戰績安排有關。",
-    "他原本也是名古屋亞運中華隊鎖定的旅外戰力之一,但考量季末可能迎來日職一軍初登板,最終婉拒徵召留在日本。",
-    "9 月 19 日進一步傳出後續:歐力士規劃讓他在本季剩餘的 10 場例行賽中登板先發。若照這個安排成行,那將是他的日職一軍初登板,也會是他旅日兩年來首度站上一軍投手丘。他本季在二軍 7 月底轉支配下後續有先發,9 月 12 日對阪神二軍主投 4.2 局、送出 4 次三振。",
-    "9 月 22 日的後續:他已隨歐力士一軍練球,球團仍未安排登板,初登板持續倒數。他受訪表示感覺不真實,父親要他把眼光放遠。",
-    "9 月 25 日初登板成真,但過程不順:對軟銀先發只投 0.2 局就退場,被打 3 支安打、投出 4 次四壞,失 6 分 —— 其中只有 1 分是自責分,該局隊友有兩次失誤。這是他旅日第 3 年、升上支配下兩個月後的一軍初體驗,本季一軍紀錄停在這 1 場。"
-   ],
-   "players": [
-    "npb陳睦衡"
-   ],
-   "sources": [
-    {
-     "name": "news.nextapple",
-     "url": "https://news.nextapple.com/sports/20260917/F85686DF1B969BCD8148E214E35711E9"
-    },
-    {
-     "name": "NOWnews今日新聞",
-     "url": "https://www.nownews.com/news/6875833"
-    },
-    {
-     "name": "ETtoday運動雲",
-     "url": "https://sports.ettoday.net/news/3239252"
-    },
-    {
-     "name": "鏡週刊",
-     "url": "https://www.mirrormedia.mg/external/mirrordaily_86306"
-    },
-    {
-     "name": "Yahoo奇摩運動",
-     "url": "https://tw.sports.yahoo.com/news/%E6%AD%90%E5%8A%9B%E5%A3%AB%E6%BA%96%E5%82%99%E9%96%8B%E7%AE%B1%E5%8F%B0%E7%81%A320%E6%AD%B2%E5%BC%B7%E6%8A%95-%E6%97%A5%E5%AA%92%E6%9B%9D-%E9%99%B3%E7%9D%A6%E8%A1%A1%E5%B0%87%E5%8D%87-%E8%BB%8D-065635166.html"
-    },
-    {
-     "name": "鏡週刊",
-     "url": "https://www.mirrormedia.mg/external/mirrordaily_86747"
-    },
-    {
-     "name": "Yahoo奇摩運動",
-     "url": "https://tw.sports.yahoo.com/news/%E9%99%B3%E7%9D%A6%E8%A1%A1%E9%9A%A8%E9%9A%8A%E6%97%A5%E8%81%B7-%E8%BB%8D%E7%B7%B4%E7%90%83-%E6%9C%89%E6%9C%9B%E7%94%9F%E6%B6%AF%E5%88%9D%E7%99%BB%E6%9D%BF-%E5%9C%96-120917825.html"
-    },
-    {
-     "name": "華視新聞網",
-     "url": "https://news.cts.com.tw/cna/sports/202609/202609223081810.html"
-    },
-    {
-     "name": "mirrordaily",
-     "url": "https://www.mirrordaily.news/story/87335"
-    },
-    {
-     "name": "Yahoo奇摩新聞",
-     "url": "https://tw.news.yahoo.com/%E9%99%B3%E7%9D%A6%E8%A1%A1%E4%B8%8A%E6%AD%90%E5%8A%9B%E5%A3%AB-%E8%BB%8D%E5%88%9D%E7%99%BB%E6%9D%BF%E5%80%92%E6%95%B8-%E5%AA%BD%E5%AA%BD%E6%80%A5%E6%90%B6%E4%B8%AD%E7%A7%8B%E6%A9%9F%E7%A5%A8-103900736.html"
-    },
-    {
-     "name": "ETtoday運動雲",
-     "url": "https://sports.ettoday.net/news/3242259"
-    },
-    {
-     "name": "聯合新聞網",
-     "url": "https://udn.com/news/story/7001/9771229"
-    },
-    {
-     "name": "鏡週刊",
-     "url": "https://www.mirrormedia.mg/external/mirrordaily_87913"
-    },
-    {
-     "name": "ETtoday運動雲",
-     "url": "https://www.msn.com/zh-tw/news/other/%E9%99%B3%E7%9D%A6%E8%A1%A1%E6%97%A5%E8%81%B7%E5%88%9D%E7%99%BB%E6%9D%BF%E9%A6%96%E5%B1%80%E9%81%AD%E8%BB%9F%E9%8A%80ko%E8%B3%BD%E5%BE%8C%E4%B8%80%E5%8F%A5%E8%A9%B1%E4%BB%A4%E4%BA%BA%E5%BF%83%E7%96%BC/ar-AA2cXSEk"
-    },
-    {
-     "name": "華視新聞網",
-     "url": "https://news.cts.com.tw/cna/sports/202609/202609253083030.html"
-    },
-    {
-     "name": "NOWnews今日新聞",
-     "url": "https://www.nownews.com/news/6878168"
-    },
-    {
-     "name": "Yahoo奇摩新聞",
-     "url": "https://tw.news.yahoo.com/%E8%8B%A6%E6%BE%80-%E8%BB%8D%E5%88%9D%E7%99%BB%E6%9D%BF-%E9%99%B3%E7%9D%A6%E8%A1%A1%E5%83%85%E6%92%900-2%E5%B1%80-%E8%87%AA%E8%B2%AC%E5%AF%A6%E5%8A%9B%E4%B8%8D%E8%B6%B3-112300384.html"
-    },
-    {
-     "name": "三立新聞網",
-     "url": "https://www.msn.com/zh-tw/sports/other/%E6%97%A5%E8%81%B7-%E9%99%B3%E7%9D%A6%E8%A1%A1%E4%B8%80%E8%BB%8D%E5%88%9D%E5%85%88%E7%99%BC02%E5%B1%804%E4%BF%9D%E9%80%81%E4%B8%9F6%E5%88%86-%E9%9A%8A%E5%8F%8B%E5%96%AE%E5%B1%802%E5%A4%B1%E8%AA%A4%E5%83%851%E8%B2%AC%E5%A4%B1/ar-AA2cXfqQ"
-    },
-    {
-     "name": "TVBS新聞網",
-     "url": "https://news.tvbs.com.tw/sports/baseball/4027582"
-    },
-    {
-     "name": "Yahoo奇摩運動",
-     "url": "https://tw.sports.yahoo.com/news/%E6%97%A5%E8%81%B7-%E9%99%B3%E7%9D%A6%E8%A1%A1%E5%85%88%E7%99%BC%E8%A2%AB%E7%8E%8B%E8%80%85%E8%BB%9F%E9%8A%80%E9%B7%B9%E9%9C%87%E6%92%BC%E6%95%99%E8%82%B2-%E5%83%85%E6%8A%950-2%E5%B1%80%E5%B0%B1%E7%8B%82%E5%A4%B16%E5%88%86-102642415.html"
-    }
-   ],
-   "updated": "2026-09-25",
-   "from": "2026-09-17"
-  },
-  {
-   "id": "tsung-che-cheng-good-guy-2026-09",
-   "date": "2026-09-23",
-   "title": "鄭宗哲獲紅襪 3A 年度好人獎,表揚品格與社區投入",
-   "body": [
-    "紅襪 3A 伍斯特紅襪 9 月 23 日舉行年度球員頒獎典禮,鄭宗哲獲頒球隊自設的「年度好人獎」(Geddy Good Guy Award),表揚的是品格、親和力與對社區的投入,而非場上成績。",
-    "他本季在 3A 出賽 94 場、打擊率 .241、8 轟,期間也曾登上大聯盟。9 月中旬一度連 5 場敲安,接近個人生涯最長連續安打場次紀錄。"
-   ],
-   "players": [
-    "691907"
-   ],
-   "sources": [
-    {
-     "name": "JUKSY 街星",
-     "url": "https://www.juksy.com/article/151736"
-    },
-    {
-     "name": "ETtoday新聞雲",
-     "url": "https://www.msn.com/zh-tw/news/other/%E9%84%AD%E5%AE%97%E5%93%B2%E6%8A%B1%E5%9B%9E%E7%B4%85%E8%A5%AA3a%E5%B9%B4%E5%BA%A6-%E5%A5%BD%E4%BA%BA%E7%8D%8E-%E5%93%81%E6%A0%BC-%E7%A4%BE%E5%8D%80%E6%8A%95%E5%85%A5%E7%8D%B2%E7%90%83%E5%9C%98%E8%82%AF%E5%AE%9A/ar-AA2cN5ya"
-    },
-    {
-     "name": "NOWnews今日新聞",
-     "url": "https://www.nownews.com/news/6877413"
-    },
-    {
-     "name": "Yahoo奇摩新聞",
-     "url": "https://tw.news.yahoo.com/%E5%A0%B4%E5%85%A7%E5%A4%96%E9%83%BD%E7%8D%B2%E8%82%AF%E5%AE%9A-%E9%84%AD%E5%AE%97%E5%93%B2%E7%8D%B2%E9%A0%92%E5%A5%BD%E4%BA%BA%E7%8D%8E-034000474.html"
-    },
-    {
-     "name": "TVBS新聞網",
-     "url": "https://news.tvbs.com.tw/sports/baseball/4026214"
-    }
-   ]
-  },
-  {
-   "id": "yen-cheng-wang-asiad-limit-2026-09",
-   "date": "2026-09-21",
-   "title": "王彥程未先發台韓大戰,韓華鷹證實徵召時已談妥出賽限制",
-   "body": [
-    "名古屋亞運棒球預賽 9 月 21 日台韓大戰,中華隊沒有推出本季在韓職拿下 11 勝的王彥程,改由 20 歲業餘右投林佾葳先發,賽前韓媒普遍認為台灣是把他留到後面。",
-    "據韓媒報導,他所屬的韓華鷹證實,因為亞運與 KBO 球季重疊,球團在徵召階段就與台灣方面談妥使用限制,條件與其他旅外球員相近。也就是說,他沒有先發台韓戰不是臨時的戰術安排,而是放行時就談定的條件。",
-    "該役中華隊 0 比 5 不敵南韓。"
-   ],
-   "players": [
-    "kbo56719"
-   ],
-   "sources": [
-    {
-     "name": "鏡週刊",
-     "url": "https://www.mirrormedia.mg/external/setn_1910528"
-    },
-    {
-     "name": "mirrordaily",
-     "url": "https://www.mirrordaily.news/story/86938"
-    },
-    {
-     "name": "ETtoday運動雲",
-     "url": "https://www.msn.com/zh-tw/sports/%E4%B8%80%E8%88%AC/%E7%8E%8B%E5%BD%A5%E7%A8%8B%E4%BA%9E%E9%81%8B%E8%A8%AD%E5%87%BA%E8%B3%BD%E9%99%90%E5%88%B6-%E9%9F%93%E8%8F%AF%E8%AD%89%E5%AF%A6%E6%9C%89%E6%A2%9D%E4%BB%B6-%E8%88%87%E5%85%B6%E4%BB%96%E6%97%85%E5%A4%96%E9%81%B8%E6%89%8B%E7%9B%B8%E8%BF%91%E7%A8%8B%E5%BA%A6/ar-AA2cDdQG"
-    },
-    {
-     "name": "Yahoo奇摩新聞",
-     "url": "https://tw.news.yahoo.com/%E7%8E%8B%E5%BD%A5%E7%A8%8B%E4%BA%9E%E9%81%8B%E7%82%BA%E4%BD%95%E6%B2%92%E6%8A%97%E9%9F%93-%E9%9F%93%E8%8F%AF%E8%AD%89%E5%AF%A6%E6%9C%89%E9%99%90%E5%88%B6-%E6%97%A9%E8%88%87%E5%8F%B0%E7%81%A3%E8%AB%87%E5%A6%A5-043000693.html"
-    },
-    {
-     "name": "TVBS新聞網",
-     "url": "https://news.tvbs.com.tw/sports/baseball/4025228"
-    },
-    {
-     "name": "NOWnews今日新聞",
-     "url": "https://www.nownews.com/news/6876814"
-    },
-    {
-     "name": "三立新聞網",
-     "url": "https://www.msn.com/zh-tw/%E4%B8%80%E8%88%AC/%E4%B8%80%E8%88%AC/%E4%BA%9E%E9%81%8B-%E7%8E%8B%E5%BD%A5%E7%A8%8B%E6%B2%92%E5%85%88%E7%99%BC%E5%8F%B0%E9%9F%93%E6%88%B0-%E9%9F%93%E5%AA%92%E8%AD%89%E5%AF%A6%E6%9C%89%E4%BD%BF%E7%94%A8%E9%99%90%E5%88%B6-%E7%90%83%E5%9C%98-%E5%92%8C%E5%8F%B0%E7%81%A3%E6%97%A9%E5%B7%B2%E5%8D%94%E8%AA%BF/ar-AA2cEprQ"
-    },
-    {
-     "name": "Newtalk新聞",
-     "url": "https://newtalk.tw/news/view/2026-09-21/1061007"
-    }
-   ]
-  },
-  {
-   "id": "wen-hui-pan-asiad-out-2026-09",
-   "date": "2026-09-20",
-   "updated": "2026-09-23",
-   "from": "2026-09-16",
-   "title": "潘文輝退出亞運中華隊,隨費城人 2A 奪下 31 年來首座冠軍",
-   "body": [
-    "潘文輝原被亞運中華隊教練團設定為第 9 局終結者,但所屬的費城人 2A 打進東方聯盟冠軍賽,賽程與亞運撞期。棒協與球團協調多日後,9 月 20 日、也就是預賽開打前一天確定他退出,改由台電投手郭定泓遞補。",
-    "他留下來的結果是球隊的冠軍:冠軍賽首戰後援 1 局無失分拿下勝投,接著再投 2 局送出 3 次三振、無失分,費城人 2A 就此終結 31 年的冠軍荒。",
-    "本季他在 2A 出賽 23 場、防禦率 3.52,退出亞運前後的四次登板都沒有失分。"
-   ],
-   "players": [
-    "808207"
-   ],
-   "sources": [
-    {
-     "name": "ETtoday運動雲",
-     "url": "https://sports.ettoday.net/news/3240708"
-    },
-    {
-     "name": "TVBS新聞網",
-     "url": "https://news.tvbs.com.tw/sports/baseball/4024844"
-    },
-    {
-     "name": "Yahoo奇摩運動",
-     "url": "https://tw.sports.yahoo.com/news/%E5%90%8D%E5%8F%A4%E5%B1%8B%E4%BA%9E%E9%81%8B-%E7%81%AB%E7%90%83%E7%94%B7-%E6%BD%98%E6%96%87%E8%BC%9D%E7%A2%BA%E5%AE%9A%E9%80%80%E5%87%BA%E4%BA%9E%E9%81%8B%E6%9C%83-%E4%B8%AD%E8%8F%AF%E9%9A%8A%E9%A6%96%E6%88%B0%E9%9F%93%E5%9C%8B%E6%8B%89%E8%AD%A6%E5%A0%B1-040343625.html"
-    },
-    {
-     "name": "Yahoo奇摩新聞",
-     "url": "https://tw.news.yahoo.com/%E4%BA%9E%E9%81%8B-%E6%A3%92%E7%90%83%E9%96%8B%E6%89%93%E5%89%8D%E6%8F%9B%E5%B0%87-%E6%8A%95%E6%89%8B%E6%BD%98%E6%96%87%E8%BC%9D%E9%80%80%E5%87%BA-%E9%83%AD%E5%AE%9A%E6%B3%93%E9%81%9E%E8%A3%9C%E6%98%8E%E6%88%B0%E9%9F%93%E5%9C%8B-053439386.html"
-    },
-    {
-     "name": "東森新聞",
-     "url": "https://news.ebc.net.tw/news/sport/572114"
-    },
-    {
-     "name": "風傳媒",
-     "url": "https://www.storm.mg/lifestyle/11166130"
-    },
-    {
-     "name": "華視新聞網",
-     "url": "https://news.cts.com.tw/cna/sports/202609/202609203080842.html"
-    },
-    {
-     "name": "中時新聞網",
-     "url": "https://www.chinatimes.com/realtimenews/20260920001598-260403"
-    }
-   ]
-  },
-  {
-   "id": "a-championship-taiwan-2026-09",
-   "date": "2026-09-17",
-   "title": "蘇嵐鴻後援 3 局飆 8K 奪勝,教士 1A 封王;同場李晨薰替巨人 1A 登板",
-   "body": [
-    "小聯盟 1A 冠軍戰,教士 1A 以 13 比 2 大勝巨人 1A 奪冠。台灣左投蘇嵐鴻中繼 3 局、飆出 8 次三振、失 1 分,拿下勝投。",
-    "同一場比賽的巨人 1A 也有台灣投手李晨薰登板,中繼 0.2 局被敲 1 支安打、投出 2 次四壞,失 3 分。這是本月小聯盟季後賽的第二場台灣內戰。"
-   ],
-   "players": [
-    "837088",
-    "808486"
-   ],
-   "sources": [
-    {
-     "name": "ETtoday運動雲",
-     "url": "https://sports.ettoday.net/news/3239187"
-    },
-    {
-     "name": "Yahoo奇摩運動",
-     "url": "https://tw.sports.yahoo.com/news/%E6%9E%97%E6%98%B1%E7%8F%89%E4%BA%9E%E9%81%8B%E5%89%8D3a%E5%85%88%E7%99%BC7%E5%B1%806k-%E8%98%87%E5%B5%90%E9%B4%BB3%E5%B1%808k%E5%8A%A9%E6%95%99%E5%A3%AB1a%E5%A5%AA%E5%86%A0-053630388.html"
-    },
-    {
-     "name": "東森新聞",
-     "url": "https://news.ebc.net.tw/news/sport/571722"
-    },
-    {
-     "name": "聯合新聞網",
-     "url": "https://udn.com/news/story/6999/9760657"
-    },
-    {
-     "name": "自由體育",
-     "url": "https://sports.ltn.com.tw/news/breakingnews/5577067"
-    }
-   ]
-  },
-  {
-   "id": "a-playoff-taiwan-duel-2026-09",
-   "date": "2026-09-11",
-   "title": "小聯盟 1A 季後賽台灣內戰:蘇嵐鴻後援 2 局飆 3K,三振柯敬賢",
-   "body": [
-    "小聯盟 1A 季後賽教士 1A 主場對道奇 1A,兩位台灣新秀正面對決。",
-    "教士 1A 的蘇嵐鴻第 8 局登板後援,投 2 局無失分、飆出 3 次三振,其中一次三振的對象正是道奇 1A 的柯敬賢。柯敬賢當天 4 打數沒有安打、吞下 4 次三振。",
-    "教士 1A 終場以 6 比 1 獲勝,取得系列賽 2 連勝晉級聯盟冠軍賽,道奇 1A 遭到淘汰。"
-   ],
-   "players": [
-    "837088",
-    "828667"
-   ],
-   "sources": [
-    {
-     "name": "NOWnews今日新聞",
-     "url": "https://www.nownews.com/news/6874292"
-    },
-    {
-     "name": "Yahoo奇摩運動",
-     "url": "https://tw.sports.yahoo.com/news/%E5%8F%B0%E7%81%A3%E8%B6%85%E6%96%B0%E6%98%9F%E5%85%A7%E6%88%B0-%E9%81%93%E5%A5%87%E6%9F%AF%E6%95%AC%E8%B3%A2%E8%8B%A6%E5%90%9E4k-%E6%95%99%E5%A3%AB%E8%98%87%E5%B5%90%E9%B4%BB2%E5%B1%80%E7%8C%9B%E9%A3%863k%E7%84%A1%E5%A4%B1%E5%88%86-083939342.html"
-    },
-    {
-     "name": "自由體育",
-     "url": "https://sports.ltn.com.tw/news/breakingnews/5570496"
-    }
-   ]
-  },
-  {
-   "id": "corbin-carroll-back-2026-09",
-   "date": "2026-09-10",
-   "kind": "foreign",
-   "title": "柯賓·卡洛爾下背不適缺陣兩場,影像檢查無異常後歸隊",
-   "body": [
-    "響尾蛇台裔外野手柯賓·卡洛爾在對皇家的系列賽中,賽前被移出先發打線,隨後連續第二場未先發。球團說明原因為下背部不適。",
-    "依美國媒體報導,他預定於當地時間週四接受影像檢查。響尾蛇此時正處於季後賽競爭階段。",
-    "本站無法從官方異動紀錄取得此事 —— 他並未被列入傷兵名單,屬於逐日觀察的狀況。",
-    "9 月 11 日有結果:影像檢查未發現異常,他隨即回到對遊騎兵系列賽的先發打線。從賽前被移出打線到歸隊,他共缺陣兩場。"
-   ],
-   "players": [
-    "682998"
-   ],
-   "sources": [
-    {
-     "name": "Major League Baseball",
-     "url": "https://www.mlb.com/dbacks/news/corbin-carroll-scratched-from-diamondbacks-lineup-with-back-discomfort"
-    },
-    {
-     "name": "Arizona Diamonbacks On SI",
-     "url": "https://www.msn.com/en-us/news/other/latest-corbin-carroll-injury-update-is-concerning-for-diamondbacks/ar-AA2bUdKu"
-    },
-    {
-     "name": "Arizona Sports",
-     "url": "https://arizonasports.com/mlb/arizona-diamondbacks/corbin-carroll-to-get-mri-on-thursday"
-    },
-    {
-     "name": "ClutchPoints",
-     "url": "https://www.msn.com/en-us/sports/baseball/diamondbacks-corbin-carroll-gets-injury-update-after-missing-royals-game/ar-AA2bTvqX"
-    },
-    {
-     "name": "CBS Sports",
-     "url": "https://www.cbssports.com/fantasy/baseball/news/diamondbacks-corbin-carroll-set-for-imaging-on-back/"
-    },
-    {
-     "name": "The Big Lead",
-     "url": "https://www.msn.com/en-us/sports/baseball/corbin-carroll-injury-diamondbacks-release-an-update-after-scratch-from-lineup/ar-AA2bPx7A"
-    },
-    {
-     "name": "Yahoo Sports",
-     "url": "https://sports.yahoo.com/videos/torey-lovullo-corbin-carrolls-back-225809340.html"
-    },
-    {
-     "name": "azcentral.com",
-     "url": "https://www.msn.com/en-us/news/other/rangers-at-diamondbacks-live-updates-latest-on-corbin-carroll/ar-AA2c30Sz"
-    },
-    {
-     "name": "CBS Sports",
-     "url": "https://www.cbssports.com/fantasy/baseball/news/diamondbacks-corbin-carroll-expected-to-play-friday/"
-    },
-    {
-     "name": "SB Nation",
-     "url": "https://www.msn.com/en-us/news/other/diamondbacks-get-clean-mri-for-corbin-carroll/ar-AA2c2O7J"
-    },
-    {
-     "name": "Sports Illustrated",
-     "url": "https://www.msn.com/en-us/news/other/d-backs-get-good-news-on-corbin-carroll-ahead-of-big-series-vs-rangers/ar-AA2c2uYh"
-    },
-    {
-     "name": "Athlon Sports",
-     "url": "https://www.msn.com/en-us/news/other/corbin-carroll-cleared-to-play-for-diamondbacks-against-rangers-after-mri-results/ar-AA2c1MHV"
-    },
-    {
-     "name": "NBC Sports",
-     "url": "https://www.nbcsports.com/fantasy/baseball/player-news/2026-09-11/corbin-carroll-back-returns-to-lineup-on-friday"
-    }
-   ],
-   "updated": "2026-09-11"
-  },
-  {
-   "id": "ching-hsien-ko-playoff-2026-09",
-   "date": "2026-09-09",
-   "title": "柯敬賢 1A 分區季後賽單場雙安 2 打點,九局滿壘敲二壘安打",
-   "body": [
-    "20 歲的柯敬賢代表道奇 1A 出戰所屬聯盟分區季後賽,對手為教士 1A,擔任先發第二棒、左外野手。",
-    "他最後兩個打席都敲出安打,包含九局下滿壘時掃出二壘安打,單場雙安、2 打點;道奇 1A 終場以 9 比 10 落敗。"
-   ],
-   "players": [
-    "828667"
-   ],
-   "sources": [
-    {
-     "name": "Yahoo奇摩運動",
-     "url": "https://tw.sports.yahoo.com/news/%E6%9F%AF%E6%95%AC%E8%B3%A29%E5%B1%80%E6%BB%BF%E5%A3%98%E6%95%B2%E9%95%B7%E6%89%93-%E5%AD%A3%E5%BE%8C%E8%B3%BD%E4%B9%9F%E7%81%AB%E7%87%99-%E5%96%AE%E5%A0%B4%E9%9B%99%E5%AE%89%E7%81%8C2%E6%89%93%E9%BB%9E-070353348.html"
-    },
-    {
-     "name": "NOWnews今日新聞",
-     "url": "https://www.nownews.com/news/6873567"
-    }
-   ]
-  },
-  {
-   "id": "asiad-2026-roster",
-   "date": "2026-09-07",
-   "title": "名古屋亞運中華隊 24 人名單定案,古林睿煬傷退、黃仲翔遞補",
-   "body": [
-    "中華棒協 9 月 5 日召開國家代表隊選訓會議,確定更換 4 名旅外球員:投手徐若熙、孫易磊、莊陳仲敖與野手鄭宗哲退出,遞補人選為劉致榮、徐翔聖、游宗儒與陽柏翔。徐若熙 7 月腰部開刀,鄭宗哲則因可能升上大聯盟而不參賽。",
-    "9 月 7 日公布最終 24 人名單前夕再生變化:原定擔任先發主力的古林睿煬在練球時左側腹斜肌拉傷,經核磁共振檢查與醫師判定後確定辭退,火腿隊評估需休養 3 至 4 週。棒協緊急協調效力響尾蛇 1A 的黃仲翔遞補,待球團同意。",
-    "最終名單含 11 名投手,旅外投手包括王彥程、林昱珉、潘文輝、徐翔聖。亞運 9 月 19 日開幕,棒球項目 21 日開打。",
-    "9 月 10 日續有進展:養樂多正式宣布放行徐翔聖,他預計 11 日返台、12 日加入中華隊集訓;林昱珉將直接在日本與球隊會合,黃仲翔的遞補仍在協調。王彥程 9 日投完韓職最後一場先發後,報到日期仍在與韓華鷹協商中。總教練湯登凱表示投手採「雙先發」規劃,人選包括林昱珉、王彥程、劉致榮、徐翔聖與黃仲翔。",
-    "9 月 14 日名單再度變動:響尾蛇不同意放行黃仲翔,棒協改徵召中信兄弟季中選秀新人黃玠瀚遞補 —— 古林睿煬傷退後的遞補人選因此由旅美球員換成中職球員。9 月 18 日又添變數:潘文輝所屬的費城人 2A 打進東方聯盟冠軍賽,賽程與亞運撞期,他的參賽出現變數;陳睦衡則因歐力士可能給他一軍初登場機會而婉拒徵召、留在日本。亞運棒球 9 月 21 日預賽首戰對韓國。"
-   ],
-   "players": [
-    "691907",
-    "800018",
-    "801179",
-    "808207",
-    "829473",
-    "kbo56719",
-    "npb53255159",
-    "npb古林睿煬",
-    "npb孫易磊",
-    "npb徐若熙",
-    "npb陽柏翔"
-   ],
-   "sources": [
-    {
-     "name": "ETtoday運動雲",
-     "url": "https://sports.ettoday.net/news/3232962"
-    },
-    {
-     "name": "Yahoo奇摩新聞",
-     "url": "https://tw.news.yahoo.com/%E5%90%8D%E5%8F%A4%E5%B1%8B%E4%BA%9E%E9%81%8B%E4%B8%AD%E8%8F%AF%E9%9A%8A%E5%90%8D%E5%96%AE%E8%AE%8A%E5%8B%95-%E5%8F%A4%E6%9E%97%E7%9D%BF%E7%85%AC%E7%B7%B4%E7%BF%92%E6%8B%89%E5%82%B7%E9%80%80%E8%B3%BD-%E6%A3%92%E5%8D%94%E6%93%AC%E5%BE%B5%E5%8F%AC%E9%9F%BF%E5%B0%BE%E8%9B%87%E9%BB%83%E4%BB%B2%E7%BF%94%E9%81%9E%E8%A3%9C-081400740.html"
-    },
-    {
-     "name": "i-meihua",
-     "url": "https://i-meihua.com/Article/Detail/55650"
-    },
-    {
-     "name": "晚安體育新聞",
-     "url": "http://vamossports.com.tw/?p=52962"
-    },
-    {
-     "name": "中天新聞網",
-     "url": "https://ctinews.com/news/items/rPnvXrvdaY"
-    },
-    {
-     "name": "東森新聞",
-     "url": "https://news.ebc.net.tw/news/sport/570115"
-    },
-    {
-     "name": "鏡週刊",
-     "url": "https://www.msn.com/zh-tw/news/other/%E4%BA%9E%E9%81%8B%E9%9C%87%E6%92%BC%E5%BD%88-%E5%8F%A4%E6%9E%97%E7%9D%BF%E7%85%AC%E8%85%B9%E8%82%8C%E6%8B%89%E5%82%B7%E9%80%80%E8%B3%BD-%E7%B7%8A%E6%80%A5%E5%8D%94%E8%AA%BF%E9%BB%83%E4%BB%B2%E7%BF%94%E9%81%9E%E8%A3%9C-%E5%8F%AA%E5%B7%AE%E7%90%83%E5%9C%98%E9%BB%9E%E9%A0%AD/ar-AA2bID9g"
-    },
-    {
-     "name": "知新聞",
-     "url": "https://www.knews.com.tw/news/7DDDFB9493E47A36F926109226C555F9"
-    },
-    {
-     "name": "Yahoo奇摩新聞",
-     "url": "https://tw.news.yahoo.com/%E4%BA%9E%E9%81%8B-%E6%A3%92%E7%90%83%E5%90%8D%E5%96%AE%E6%9C%89%E8%AE%8A%E6%95%B8-%E9%84%AD%E5%AE%97%E5%93%B2%E7%A2%BA%E5%AE%9A%E4%B8%8D%E5%8F%83%E5%8A%A0-2%E4%BA%BA%E5%9B%A0%E5%82%B7%E8%BE%AD%E9%80%80-070702474.html"
-    },
-    {
-     "name": "東森新聞",
-     "url": "https://news.ebc.net.tw/news/sport/569836"
-    },
-    {
-     "name": "聯合新聞網",
-     "url": "https://udn.com/news/story/124981/9736318"
-    },
-    {
-     "name": "ETtoday新聞雲",
-     "url": "https://www.msn.com/zh-tw/%E4%B8%80%E8%88%AC/%E4%B8%80%E8%88%AC/%E9%A4%8A%E6%A8%82%E5%A4%9A%E5%AE%A3%E5%B8%83%E6%94%BE%E8%A1%8C-%E5%BE%90%E7%BF%94%E8%81%9612%E6%97%A5%E5%A0%B1%E5%88%B0%E4%BA%9E%E9%81%8B%E4%B8%AD%E8%8F%AF%E9%9A%8A-%E9%A0%90%E8%A8%88%E6%89%9B1%E5%A0%B4%E5%85%88%E7%99%BC/ar-AA2bXTLH"
-    },
-    {
-     "name": "NOWnews今日新聞",
-     "url": "https://www.nownews.com/news/6873716"
-    },
-    {
-     "name": "中天新聞網",
-     "url": "https://ctinews.com/news/items/gzaePOObWm"
-    },
-    {
-     "name": "東森新聞",
-     "url": "https://news.ebc.net.tw/news/sport/570608"
-    },
-    {
-     "name": "聯合新聞網",
-     "url": "https://udn.com/news/story/124981/9745712"
-    },
-    {
-     "name": "聯合新聞網",
-     "url": "https://udn.com/news/story/124981/9746576"
-    },
-    {
-     "name": "ETtoday運動雲",
-     "url": "https://www.msn.com/zh-tw/news/other/%E4%BA%9E%E9%81%8B%E4%B8%AD%E8%8F%AF%E9%9A%8A%E6%97%85%E5%A4%96%E9%80%B2%E5%BA%A6%E6%9B%9D-%E6%9E%97%E6%98%B1%E7%8F%89%E7%9B%B4%E6%8E%A5%E6%97%A5%E6%9C%AC%E5%A0%B1%E5%88%B0-%E9%BB%83%E4%BB%B2%E7%BF%94%E6%8C%81%E7%BA%8C%E5%8D%94%E8%AA%BF/ar-AA2bVBiL"
-    },
-    {
-     "name": "中時新聞網",
-     "url": "https://www.chinatimes.com/realtimenews/20260910003134-260403"
-    },
-    {
-     "name": "中央社",
-     "url": "https://www.msn.com/zh-tw/sports/basketball/%E6%BD%98%E6%96%87%E8%BC%9D1%E5%B1%802k%E5%A5%BD%E6%8A%95-%E8%B2%BB%E5%9F%8E%E4%BA%BA2a%E6%8C%BA%E9%80%B2%E5%86%A0%E8%BB%8D%E8%B3%BD%E6%92%9E%E6%9C%9F%E4%BA%9E%E9%81%8B/ar-AA2ctxWM"
-    },
-    {
-     "name": "東森新聞",
-     "url": "https://news.ebc.net.tw/news/sport/571860"
-    },
-    {
-     "name": "聯合新聞網",
-     "url": "https://udn.com/news/story/124981/9762884"
-    },
-    {
-     "name": "Yahoo奇摩運動",
-     "url": "https://tw.sports.yahoo.com/news/%E4%BA%9E%E9%81%8B%E6%A3%92%E7%90%83-%E6%BD%98%E6%96%87%E8%BC%9D%E5%8F%83%E8%B3%BD%E6%B7%BB%E8%AE%8A%E6%95%B8-1%E5%B1%802k%E5%BE%8C%E6%8F%B4%E8%B2%BB%E5%9F%8E%E4%BA%BA2a%E6%99%89%E7%B4%9A%E5%86%A0%E8%BB%8D%E6%88%B0-%E8%88%87%E4%BA%9E%E9%81%8B%E6%92%9E%E6%9C%9F-022758288.html"
-    },
-    {
-     "name": "ETtoday運動雲",
-     "url": "https://www.msn.com/zh-tw/sports/baseball/%E4%BA%9E%E9%81%8B%E4%B8%AD%E8%8F%AF%E9%9A%8A%E4%BB%8A%E8%B5%B4%E6%97%A5-%E6%BD%98%E6%96%87%E8%BC%9D%E6%8C%81%E7%BA%8C%E5%8D%94%E8%AA%BF%E5%A0%B1%E5%88%B0%E6%99%82%E9%96%93-%E6%95%99%E7%B7%B4%E9%BB%9E%E5%90%8D2%E6%A5%AD%E9%A4%98%E5%A5%87%E5%85%B5/ar-AA2ct7h4"
-    },
-    {
-     "name": "太報 TaiSounds",
-     "url": "https://www.taisounds.com/news/content/102/289358"
-    }
-   ],
-   "from": "2026-09-05",
-   "updated": "2026-09-18"
-  },
-  {
-   "id": "po-hsiang-yang-promote-2026-08",
-   "date": "2026-08-25",
-   "title": "陽柏翔與林安可同日升上一軍,旅日台將一軍人數增至 3 人",
-   "body": [
-    "日職各球團 8 月 25 日進行一軍名單異動,樂天金鷲 21 歲內野手陽柏翔與西武獅林安可同日升上一軍。",
-    "陽柏翔 8 月在二軍打擊率 .327,升上一軍前已連續 8 場敲安,並連續兩週有全壘打進帳。"
-   ],
-   "players": [
-    "npb陽柏翔",
-    "npb林安可"
-   ],
-   "sources": [
-    {
-     "name": "NOWnews今日新聞",
-     "url": "https://www.nownews.com/news/6869161"
-    },
-    {
-     "name": "ETtoday運動雲",
-     "url": "https://sports.ettoday.net/news/3225492"
-    }
-   ]
-  },
-  {
-   "id": "jui-chieh-lin-assign-2026-08",
-   "date": "2026-08-21",
-   "title": "林睿杰三度中職落選後赴美,正式分發雙城 1A",
-   "body": [
-    "林睿杰經三次中職選秀落選後選擇赴美發展,8 月正式分發至雙城體系 1A 的 Fort Myers Mighty Mussels。"
-   ],
-   "players": [
-    "842158"
-   ],
-   "sources": [
-    {
-     "name": "ETtoday運動雲",
-     "url": "https://www.msn.com/zh-tw/news/other/%E5%8F%B0%E7%81%A3%E7%81%AB%E7%90%83%E7%94%B7%E6%8B%9A%E5%A4%A7%E8%81%AF%E7%9B%9F-%E6%9E%97%E7%9D%BF%E6%9D%B03%E5%BA%A6%E4%B8%AD%E8%81%B7%E8%90%BD%E9%81%B8%E5%BE%8C%E8%B5%B4%E7%BE%8E-%E6%AD%A3%E5%BC%8F%E5%88%86%E7%99%BC%E9%9B%99%E5%9F%8E1a/ar-AA2aCrf8"
-    }
-   ]
-  },
-  {
-   "id": "chien-fan-lai-prospect-2026-08",
-   "date": "2026-08-15",
-   "title": "賴謙凡升上洋基農場新秀排行第 26 名",
-   "body": [
-    "賴謙凡在洋基體系的新秀排名上升至第 26 位,球探報告中以曲球評分最佳。"
-   ],
-   "players": [
-    "843397"
-   ],
-   "sources": [
-    {
-     "name": "ETtoday運動雲",
-     "url": "https://www.msn.com/zh-tw/news/other/%E8%B3%B4%E8%AC%99%E5%87%A1%E8%BA%8D%E5%B1%85%E6%B4%8B%E5%9F%BA%E8%BE%B2%E5%A0%B4%E7%AC%AC26-%E7%90%83%E6%8E%A2%E5%A0%B1%E5%91%8A%E6%9B%9D%E5%85%89-%E6%9B%B2%E7%90%83%E8%A9%95%E5%88%86%E6%9C%80%E4%BD%B3%E6%9C%89%E6%9C%9B%E5%86%8D%E5%8D%87%E7%B4%9A/ar-AA2a9EEt"
-    }
-   ]
-  },
-  {
-   "id": "chun-wei-chang-elbow-2026-08",
-   "date": "2026-08-14",
-   "title": "張峻瑋奪二軍 7 月單月 MVP 後右肘受傷,轉入復健組",
-   "body": [
-    "張峻瑋 7 月於西武二軍拿下 3 勝、防禦率 0.92,獲選二軍單月 MVP。",
-    "8 月中旬因右肘傷勢轉入復健組,亞運參賽因此生變 —— 他最終未列入中華隊名單。"
-   ],
-   "players": [
-    "npb張峻瑋"
-   ],
-   "sources": [
-    {
-     "name": "TVBS新聞網",
-     "url": "https://news.tvbs.com.tw/sports/baseball/4007169"
-    },
-    {
-     "name": "NOWnews今日新聞",
-     "url": "https://www.nownews.com/news/6865581"
-    }
-   ]
-  },
-  {
-   "id": "mu-heng-chen-shihaika-2026-07",
-   "date": "2026-07-30",
-   "title": "陳睦衡由育成升格支配下選手,背號 92 號",
-   "body": [
-    "歐力士猛牛將 20 歲台灣右投陳睦衡與本田仁海、東山玲士等 3 名育成投手升格為支配下選手,補強受傷兵影響的投手戰力。",
-    "完成註冊後陳睦衡穿上 92 號球衣,距離一軍登板只差最後一步 —— 育成選手不得登錄一軍,升格支配下是先決條件。"
-   ],
-   "players": [
-    "npb陳睦衡"
-   ],
-   "sources": [
-    {
-     "name": "NOWnews今日新聞",
-     "url": "https://www.nownews.com/news/6861388"
-    },
-    {
-     "name": "東森新聞",
-     "url": "https://news.ebc.net.tw/news/sport/563759"
-    }
-   ]
-  }
- ]
+  ]
 }
