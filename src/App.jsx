@@ -2470,6 +2470,66 @@ function RosterLadder({ players, leagueChip, latestDate, seasonOver, moves, onVi
 
 // 下一個旅外台將:尚未旅外名單(/prospects/)的首頁版。10–1 月是簽約季,休季最有話題的就是
 // 「誰會出去」。只列事實(學校/位置/簽約球團),不打分數 —— 與 /prospects/ 同一個原則。
+// 首頁「焦點球星」。**選人與文案完全不在這裡算** —— prerender.mjs 在 build 時用
+// src/lib/spotlight.js 算好、寫進 dist/data/feed.json,這支只負責畫。
+// 理由跟 rail 一樣:同一套邏輯寫兩份,早晚會在靜態頁與 SPA 之間走鐘(writeFeedJson
+// 的註解記過那次)。要改選人規則請改 spotlight.js;要換人請改 scripts/spotlight.json。
+const SP_KIND = {
+  pin: { t: "編輯精選", c: "sp-k-pin" },
+  event: { t: "本站整合報導", c: "sp-k-ev" },
+  move: { t: "官方異動", c: "sp-k-mv" },
+  perf: { t: "近期表現", c: "sp-k-pf" },
+  news: { t: "媒體報導", c: "sp-k-nw" },
+};
+function Spotlight({ items, leagueChip, onPlayer, onPerf }) {
+  const lgOf = (lg) => (lg === "npb" ? "旅日" : lg === "kbo" ? "旅韓" : "旅美");
+  // 聯盟篩選跟著首頁的 chips 走(同 FeedWall)。沒標聯盟的置頂卡一律留著 ——
+  // 那是編輯刻意放上來的,不該被篩選悄悄吃掉。
+  const list = (items || []).filter((x) => leagueChip === "全部" || !x.lg || lgOf(x.lg) === leagueChip);
+  if (!list.length) return null;
+  const base = import.meta.env.BASE_URL;
+  return (
+    <section className="spotlight" aria-label="焦點球星">
+      <div className="sec-head">
+        <h2 className="sec-t">焦點球星</h2>
+        <span className="sec-note">有消息或表現突出的人</span>
+      </div>
+      <ul className="sp-cards">
+        {list.map((x, i) => {
+          const k = SP_KIND[x.kind] || SP_KIND.news;
+          const inApp = x.href && (x.href.startsWith("player/") || x.href.startsWith("performance/"));
+          return (
+            <li className={`sp-card ${k.c}`} key={`${x.slug || x.name}|${i}`}>
+              <a
+                className="sp-hit"
+                href={x.href ? `${base}${x.href}` : `${base}player/${x.slug}/`}
+                onClick={(e) => {
+                  if (!inApp || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+                  e.preventDefault();
+                  if (x.href.startsWith("performance/")) {
+                    const [, slug, date] = x.href.split("/");
+                    onPerf(slug, date);
+                  } else onPlayer(x.slug);
+                }}
+              >
+                <span className="sp-top">
+                  <span className="sp-kind">{k.t}</span>
+                  {x.date && <span className="sp-date">{x.date.slice(5).replace("-", "/")}</span>}
+                </span>
+                <span className="sp-name">{x.name}</span>
+                {x.meta && <span className="sp-meta">{x.meta}</span>}
+                <span className="sp-why">{x.why}</span>
+                {x.sub && <span className="sp-sub">{x.sub}</span>}
+                {x.src && <span className="sp-src">{x.src}</span>}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
 function NextWave({ prospects }) {
   if (!prospects || !(prospects.players || []).length) return null;
   const groups = (prospects.statuses || []).map((g) => ({
@@ -2674,6 +2734,7 @@ export default function App() {
   const [alumniView, setAlumniView] = useState(() => isAlumniPath());
   const [alumni, setAlumni] = useState(null);   // null=未載入,[]=載過但沒有
   const [rail, setRail] = useState([]);        // 側欄輪播(build 時由 prerender 算好)
+  const [spotlight, setSpotlight] = useState([]);  // 首頁焦點球星(同上,build 時算好)
   const [quotes, setQuotes] = useState([]);    // 官方推不出來、只能引用的消息
   const [prospects, setProspects] = useState(null); // 首頁「下一個旅外台將」(feed.json 帶的精簡版)
   const [contractSlugs, setContractSlugs] = useState([]); // 有合約頁的球員(feed.json)
@@ -2730,7 +2791,7 @@ export default function App() {
     // 文字也因此與靜態頁保證一致,不再兩邊各跑一次 buildFeed。
     fetch(`${import.meta.env.BASE_URL}data/feed.json`)
       .then((r) => (r.ok ? r.json() : {}))
-      .then((j) => { setRail(j.rail || []); setQuotes(j.quotes || []); setProspects(j.prospects || null); setContractSlugs(j.contracts || []); setSiteArts(j.articles || []); })
+      .then((j) => { setRail(j.rail || []); setQuotes(j.quotes || []); setProspects(j.prospects || null); setContractSlugs(j.contracts || []); setSiteArts(j.articles || []); setSpotlight(j.spotlight || []); })
       .catch(() => { setRail([]); setQuotes([]); setProspects(null); setSiteArts([]); });
   }, []);
 
@@ -3008,6 +3069,7 @@ export default function App() {
             moves={data.moves}
             onView={goPlayer}
           />
+          <Spotlight items={spotlight} leagueChip={leagueChip} onPlayer={goPlayer} onPerf={goPerf} />
           <NextWave prospects={prospects} />
           <div className="report-grid">
             <section className="main-col">

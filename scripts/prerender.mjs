@@ -13,6 +13,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from "node:fs";
 import { alumniBestSeason as bestSeasonAt, alumniHighlightText, alumniTeams as teamsAt, buildFeed, fastballOf, groupMedia, metricFaq, padLatin, postseasonStat, recentForm, romanName, seasonLine, seasonPhase, thinPhrase, thinSample } from "../src/lib/recap.js";
+import { pickSpotlight } from "../src/lib/spotlight.js";
 
 // 季後賽場次標籤(與 App.jsx 的 PostTag 同步)
 const postTag = (g, sm = false) => (g && g.post ? `<span class="post-tag${sm ? " post-tag-sm" : ""}">${sm ? "季後" : "季後賽"}</span>` : "");
@@ -122,7 +123,13 @@ try {
 } catch { profiles = {}; }
 try {
   prospects = JSON.parse(readFileSync(resolve(ROOT, "scripts/prospects.json"), "utf-8"));
-} catch { prospects = null; }
+} catch { /* 沒有名單就不渲染「下一個旅外台將」 */ }
+// 首頁焦點球星的人工開關(置頂/排除)。缺檔或壞檔就只跑自動排序 —— 這是加值設定,
+// 不該因為它不在就讓整個區塊消失。
+let spotlightCfg = { pin: [], mute: [] };
+try {
+  spotlightCfg = JSON.parse(readFileSync(resolve(ROOT, "scripts/spotlight.json"), "utf-8"));
+} catch { spotlightCfg = { pin: [], mute: [] }; }
 try {
   contracts = JSON.parse(readFileSync(resolve(ROOT, "scripts/contracts.json"), "utf-8"));
 } catch { contracts = { players: {} }; }
@@ -1993,6 +2000,8 @@ const homeBody =
     ? `<p>另收錄 ${alumni.length} 位歷代前輩的完整生涯逐年成績,最早回溯至 ${alumni.length ? Math.min(...alumni.map((x) => x.first_year || 9999)) : season} 年。</p>`
     : `<p>每日追蹤旅美、旅日、旅韓共 ${data.players.length} 位現役台灣旅外棒球員的出賽表現與 ${season} 球季數據,` +
       `另收錄 ${alumni.length} 位歷代前輩的完整生涯逐年成績,最早回溯至 ${alumni.length ? Math.min(...alumni.map((x) => x.first_year || 9999)) : season} 年。</p>`) +
+  // 焦點球星放在首頁最前面 —— 它回答的是「現在最該看誰」,其餘區塊都是清單
+  homeSpotlightBlock() +
   (phase.over ? "" : homeHlBlock) +
   // 球季總結頁放在首頁 —— 它們在 sitemap-seasons 裡排不上隊(那份 sitemap 有 162 頁
   // 是 Google 已經拒絕過的薄頁,新加的排很後面;對照組 /asiad/ 在 sitemap-core,
@@ -3113,6 +3122,53 @@ indexUrls.push(playersIndexPage());
 const WEEKDAY = ["日", "一", "二", "三", "四", "五", "六"];
 
 
+// 首頁「焦點球星」。選人邏輯在 src/lib/spotlight.js(混合制:自動排序 + spotlight.json
+// 的人工置頂/排除),這裡只負責算一次並畫靜態版。
+// **算一次**很重要:靜態首頁的區塊與 writeFeedJson 寫給 SPA 的 spotlight 必須是同一份,
+// 否則會變成「兩邊各算一次又走鐘」—— rail 當初就是為了這個理由才改成 build 時算好的。
+// memo 刻意掛在函式自己身上,不用檔案層的 let —— 靜態首頁(homeBody)在檔案前段就會
+// 呼叫它,而這一段在後段,用 let 會踩到 TDZ(`Cannot access '_spotlight' before
+// initialization`)。函式宣告會提升,屬性是呼叫時才寫的,所以不管誰先呼叫都安全。
+// 檔首那條「純資料常數放檔首避免 TDZ」的註解記的是同一個雷。
+function homeSpotlight(limit = 4) {
+  if (homeSpotlight._v) return homeSpotlight._v;
+  try {
+    const feed = buildFeed({ players: data.players, transactions, moves: data.moves || [], news, events, days: 30 });
+    homeSpotlight._v = pickSpotlight({
+      feed, players: data.players, events, config: spotlightCfg,
+      today: (data.updated_at || new Date().toISOString()).slice(0, 10),
+      limit, days: 21,
+    });
+  } catch (e) {
+    console.warn(`焦點球星算不出來,略過該區塊:${e.message}`);
+    homeSpotlight._v = [];
+  }
+  return homeSpotlight._v;
+}
+
+// 靜態首頁的焦點球星。預渲染版是給爬蟲與不跑 JS 的讀者看的,所以一樣要有實體內容
+// 與內鏈,不能只留一個空殼讓 React 掛載後才填。
+function homeSpotlightBlock() {
+  const items = homeSpotlight();
+  if (!items.length) return "";
+  const KIND_ZH = { pin: "編輯精選", event: "本站整合報導", move: "官方異動", perf: "近期表現", news: "媒體報導" };
+  return `<section class="home-sp"><h2>焦點球星</h2>` +
+    `<p>依本站的事件摘要、官方異動與逐場表現自動排序,編輯另有置頂。括號內是這張卡的依據。</p><ul class="sp-l">` +
+    items.map((x) => {
+      const label = KIND_ZH[x.kind] || "";
+      const head = x.href
+        ? `<a href="${BASE}${x.href}">${esc(x.name)}</a>`
+        : `<b>${esc(x.name)}</b>`;
+      return `<li>${head}` +
+        (x.meta ? `<span class="sp-m">${esc(x.meta)}</span>` : "") +
+        `<span class="sp-w">${esc(x.why)}</span>` +
+        (x.sub ? `<span class="sp-sub">${esc(x.sub)}</span>` : "") +
+        `<span class="sp-src">${[x.date ? fmtDateZh(x.date) : "", label, x.src].filter(Boolean).map(esc).join("・")}</span>` +
+        `</li>`;
+    }).join("") +
+    `</ul></section>`;
+}
+
 // 首頁的「最新消息」。內容與 /news/ 同一個 buildFeed,只取最新幾則。
 function homeNewsBlock(n = 6) {
   let feed = [];
@@ -3581,10 +3637,10 @@ function writeFeedJson() {
   // 而且與靜態首頁讀的是同一份資料,文字保證一致(同 rail 的理由)。
   writeFileSync(resolve(DIST, "data", "feed.json"),
     JSON.stringify({ updated_at: data.updated_at, rail: rail.slice(0, 60), quotes, prospects: prosp,
-      contracts: Object.keys(contracts.players || {}), articles: homeArticles }));
+      spotlight: homeSpotlight(), contracts: Object.keys(contracts.players || {}), articles: homeArticles }));
   const kb = statSync(resolve(DIST, "data", "feed.json")).size / 1024;
   console.log(`SPA 消息檔:dist/data/feed.json(${Math.min(rail.length, 60)} 則輪播 + ${quotes.length} 則引用` +
-    ` + ${homeArticles.length} 組主站專文,整份 ${kb.toFixed(0)} KB)`);
+    ` + ${homeSpotlight().length} 張焦點球星 + ${homeArticles.length} 組主站專文,整份 ${kb.toFixed(0)} KB)`);
 }
 writeFeedJson();
 
