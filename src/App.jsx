@@ -1,4 +1,28 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+
+// ---- 首頁重畫的止血帶 ----------------------------------------------------
+// 2026-12-07 量到的問題:首頁側欄那個「今日」面板只有 29 個節點,展開一下卻要 33ms,
+// 跟切換聯盟(50ms)同一個量級 —— 因為 App 一改 state,整棵樹就全部重畫一遍。
+// 桌機 33ms 還感覺不太出來,中階手機 CPU 約慢 4-6 倍,那就是每點一下卡 130-200ms。
+//
+// 這些元件各自只吃自己那幾個 prop:NextWave 只吃 prospects、FeedWall 只吃 rail 與
+// 聯盟、RosterLadder 不在乎你翻到哪一天。包上 memo 之後,改日期或開合側欄就不會再
+// 連它們一起重畫。
+//
+// **memo 只有在 props 真的沒變時才有用**,所以這組改動一定要配合兩件事,缺一就白做:
+//   1. 傳下去的 callback 要 useCallback(goPlayer/goPerf 那幾個)
+//   2. 傳下去的物件不能在 render 當場 new 出來(ctArts、slugById、hide 那個 Set)
+// 之後新增首頁區塊時,如果它不吃日期/最愛,記得一起加進這裡。
+const StartsPreview = React.memo(StartsPreviewBase);
+const MovesFeed = React.memo(MovesFeedBase);
+const RosterLadder = React.memo(RosterLadderBase);
+const Spotlight = React.memo(SpotlightBase);
+const NextWave = React.memo(NextWaveBase);
+const ClutchArticles = React.memo(ClutchArticlesBase);
+const HomeArticles = React.memo(HomeArticlesBase);
+const FeedWall = React.memo(FeedWallBase);
+const DailyTable = React.memo(DailyTableBase);
+
 import { alumniHighlightText, alumniTeams, fastballOf, metricFaq, postseasonStat, recentForm, romanName, seasonPhase } from "./lib/recap.js";
 import adsConf from "../scripts/adsense.json";
 
@@ -925,7 +949,7 @@ function twTime(iso) {
   }
 }
 
-function StartsPreview({ players, leagueChip, onView }) {
+function StartsPreviewBase({ players, leagueChip, onView }) {
   const list = players
     .filter((p) => p.next_start && (leagueChip === "全部" || playerLeague(p) === leagueChip))
     .sort((a, b) => (a.next_start.game_time < b.next_start.game_time ? -1 : 1));
@@ -951,7 +975,7 @@ function moveLeague(lg) {
   return lg === "npb" ? "旅日" : lg === "kbo" ? "旅韓" : "旅美";
 }
 
-function MovesFeed({ moves, leagueChip, slugById, onView }) {
+function MovesFeedBase({ moves, leagueChip, slugById, onView }) {
   const list = (moves || []).filter((m) => leagueChip === "全部" || moveLeague(m.league) === leagueChip);
   if (!list.length) return null;
   return (
@@ -2418,7 +2442,7 @@ const LADDER = [
 ];
 const LADDER_CLASS = { npb1: "ichigun", npb2: "nigun", kbo1: "ichigun", kbo2: "nigun" };
 
-function RosterLadder({ players, leagueChip, latestDate, seasonOver, moves, onView }) {
+function RosterLadderBase({ players, leagueChip, latestDate, seasonOver, moves, onView }) {
   const pool = leagueChip === "全部" ? players : players.filter((p) => playerLeague(p) === leagueChip);
   const byTier = {};
   pool.forEach((p) => (byTier[tierKey(p)] = byTier[tierKey(p)] || []).push(p));
@@ -2481,7 +2505,7 @@ const SP_KIND = {
   perf: { t: "近期表現", c: "sp-k-pf" },
   news: { t: "媒體報導", c: "sp-k-nw" },
 };
-function Spotlight({ items, leagueChip, onPlayer, onPerf }) {
+function SpotlightBase({ items, leagueChip, onPlayer, onPerf }) {
   const lgOf = (lg) => (lg === "npb" ? "旅日" : lg === "kbo" ? "旅韓" : "旅美");
   // 聯盟篩選跟著首頁的 chips 走(同 FeedWall)。沒標聯盟的置頂卡一律留著 ——
   // 那是編輯刻意放上來的,不該被篩選悄悄吃掉。
@@ -2530,7 +2554,7 @@ function Spotlight({ items, leagueChip, onPlayer, onPerf }) {
   );
 }
 
-function NextWave({ prospects }) {
+function NextWaveBase({ prospects }) {
   if (!prospects || !(prospects.players || []).length) return null;
   const groups = (prospects.statuses || []).map((g) => ({
     ...g, list: prospects.players.filter((x) => x.status === g.key),
@@ -2578,7 +2602,7 @@ function clutchArticleList(players, leagueChip, limit = 4) {
   return [...seen.values()].sort((a, b) => ((a.date || "") < (b.date || "") ? 1 : -1)).slice(0, limit);
 }
 
-function ClutchArticles({ list }) {
+function ClutchArticlesBase({ list }) {
   if (!list.length) return null;
   return (
     <div className="ct-arts">
@@ -2601,7 +2625,7 @@ function ClutchArticles({ list }) {
 // class 與文案要跟著一致 —— 兩邊長不一樣的話,React 掛載瞬間會看到版面跳動。
 // 唯一刻意的差別是 hide:側欄已經列過的網址這裡不再出現(靜態首頁沒有側欄,
 // 所以那邊不去重,那一組會多幾篇)。
-function HomeArticles({ groups, hide }) {
+function HomeArticlesBase({ groups, hide }) {
   const gs = (groups || [])
     .map((g) => ({ ...g, items: (g.items || []).filter((a) => !hide || !hide.has(a.url)) }))
     .filter((g) => g.items.length);
@@ -2638,7 +2662,7 @@ function HomeArticles({ groups, hide }) {
 }
 
 // B 最新動態牆:prerender 算好的 feed(升降、單場、新聞)改成依日期排的清單,取代側欄輪播
-function FeedWall({ rail, leagueChip, onPlayer, limit = 12 }) {
+function FeedWallBase({ rail, leagueChip, onPlayer, limit = 12 }) {
   const items = newsRailItems(rail, null, leagueChip, limit);
   if (!items.length) return null;
   let lastDate = null;
@@ -2677,7 +2701,7 @@ function FeedWall({ rail, leagueChip, onPlayer, limit = 12 }) {
 }
 
 // 每日戰報:只列當天有出賽的人,一人一列(原本 39 張卡片連沒出賽的也列)
-function DailyTable({ rows, favorites, onView, onViewPerf }) {
+function DailyTableBase({ rows, favorites, onView, onViewPerf }) {
   const played = rows.filter((r) => r.game);
   if (!played.length) return <p className="empty-note">這天沒有符合篩選條件的台將出賽</p>;
   return (
@@ -2764,13 +2788,13 @@ export default function App() {
       return true;
     }
   });
-  const toggleToday = () =>
+  const toggleToday = useCallback(() =>
     setTodayOpen((v) => {
       try {
         localStorage.setItem("tw_today", v ? "0" : "1");
       } catch {}
       return !v;
-    });
+    }), []);
 
   useEffect(() => {
     fetch(`${import.meta.env.BASE_URL}data/players.json`)
@@ -2803,40 +2827,40 @@ export default function App() {
     return () => window.removeEventListener("popstate", onPop);
   }, []);
 
-  const goPlayer = (slug) => {
+  const goPlayer = useCallback((slug) => {
     window.history.pushState({}, "", `${import.meta.env.BASE_URL}player/${slug}/`);
     setPerf(null);
     setAlumniView(false);
     setPlayerSlug(slug);
     window.scrollTo(0, 0);
-  };
-  const goAlumni = () => {
+  }, []);
+  const goAlumni = useCallback(() => {
     window.history.pushState({}, "", `${import.meta.env.BASE_URL}alumni/`);
     setPerf(null);
     setPlayerSlug(null);
     setAlumniView(true);
     window.scrollTo(0, 0);
-  };
-  const goPerf = (slug, date) => {
+  }, []);
+  const goPerf = useCallback((slug, date) => {
     window.history.pushState({}, "", `${import.meta.env.BASE_URL}performance/${slug}/${date}/`);
     setPlayerSlug(null);
     setPerf({ slug, date });
     window.scrollTo(0, 0);
-  };
-  const goHome = () => {
+  }, []);
+  const goHome = useCallback(() => {
     window.history.pushState({}, "", import.meta.env.BASE_URL);
     setPerf(null);
     setPlayerSlug(null);
     setAlumniView(false);
-  };
-  const goView = (v) => {
+  }, []);
+  const goView = useCallback((v) => {
     if (v === "alumni") return goAlumni();
     // /news/ 是預渲染的純靜態頁(不掛 React),沒有對應的 SPA view,直接換頁
     if (v === "news" || v === "media") { window.location.href = `${import.meta.env.BASE_URL}${v}/`; return; }
     goHome();
     setView(v);
-  };
-  const goLatest = () => goView("latest");
+  }, [goAlumni, goHome]);
+  const goLatest = useCallback(() => goView("latest"), [goView]);
 
   // alumni.json 只在真的需要時載入(索引頁,或 slug 不在現役名單 → 可能是前輩)
   const needAlumni = alumniView || (playerSlug && data && !data.players.some((x) => x.slug === playerSlug));
@@ -2886,6 +2910,22 @@ export default function App() {
         return 0;
       });
   }, [data, currentDate, leagueChip, levelChip, roleChip, favorites]);
+
+  // 下面這三個是為了讓子元件的 React.memo 真的擋得住而抽出來的:
+  // 每次 render 都重建一個新物件/新 Set 的話,props 永遠「變了」,memo 等於沒加。
+  // **位置很重要**:hook 必須在所有提前 return 之前。2026-12-07 第一版把它們留在
+  // 原地(早退之後),上線前就炸了 React error #310(hooks 數量前後不一致)——
+  // 所以 data 可能還是 null,要用 ?. 擋。
+  const slugById = useMemo(() => {
+    const m = {};
+    (data?.players || []).forEach((p) => { m[p.id] = p.slug; });
+    return m;
+  }, [data]);
+  // 側欄的深度專文清單:首頁下方的主站專文區塊要拿它去重
+  const ctArts = useMemo(
+    () => (data ? clutchArticleList(data.players, leagueChip) : []),
+    [data, leagueChip]);
+  const ctHidden = useMemo(() => new Set(ctArts.map((x) => x.url)), [ctArts]);
 
   if (error)
     return <div className="wrap"><p className="empty-note">資料載入失敗,請稍後再試。</p></div>;
@@ -2954,8 +2994,6 @@ export default function App() {
   const homers = namesWhere((g) => g.type === "hitting" && g.hr > 0);
   const wins = namesWhere((g) => g.win);
   const saves = namesWhere((g) => g.save);
-  const slugById = {};
-  data.players.forEach((p) => { slugById[p.id] = p.slug; });
   const nameLinks = (arr) =>
     arr.map((p, i) => (
       <React.Fragment key={p.id}>
@@ -3002,8 +3040,6 @@ export default function App() {
     </div>
   );
 
-  // 側欄的深度專文清單:首頁下方的主站專文區塊要拿它去重
-  const ctArts = clutchArticleList(data.players, leagueChip);
 
   return (
     <div className="site">
@@ -3131,7 +3167,7 @@ export default function App() {
           </div>
           {/* 主站專文放在首頁最下面:首頁的主角是本站的數據,導流區塊不該擠在資料前面。
               靜態版是 prerender.mjs 的 homeArticlesBlock(),兩邊文案要一致。 */}
-          <HomeArticles groups={siteArts} hide={new Set(ctArts.map((a) => a.url))} />
+          <HomeArticles groups={siteArts} hide={ctHidden} />
         </>
       )}
       {view === "stats" && (
