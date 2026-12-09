@@ -1597,3 +1597,42 @@ a.topnav-btn { text-decoration: none; display: inline-block; }
   .ha-intro a, .ha-more a, .ha-g li a:hover,
   .prerender-home .ha-intro a, .prerender-home .ha-more a { color: #7fb2f0; }
 }
+
+
+/* 手機版的部分收合(只影響 React 畫的那一份;預渲染靜態首頁不收,爬蟲照樣拿到全部連結)。
+   收的是「全列的名單」,不是資訊本身:層級條狀圖與人數永遠看得到,名字才收起來。 */
+.ladder-lvbtn {
+  background: none; border: 0; padding: 0; font: inherit; color: inherit;
+  display: inline-flex; align-items: center; gap: 4px; cursor: pointer; text-align: left;
+}
+/* 箭頭不能太小 —— 第一版 10px、ink-3,在手機上看起來只是一個點,
+   讀者不會知道那一排可以點開。 */
+.ladder-chev { font-size: 12px; color: var(--ink-2); margin-left: 2px; }
+.ladder-lvbtn:hover .ladder-chev, .ladder-lvbtn:focus-visible .ladder-chev { color: var(--green); }
+.ladder-lvbtn:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 4px; }
+.nw-g-btn:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 4px; }
+.ladder-fold .ladder-names { width: 100%; }
+.nw-g-btn {
+  background: none; border: 0; padding: 0; font: inherit; color: inherit;
+  width: 100%; display: flex; justify-content: space-between; align-items: center;
+  cursor: pointer; margin: 0 0 6px; font-weight: 800; font-size: 14px;
+}
+.nw-g-btn > span { display: inline-flex; align-items: center; gap: 5px; font-family: var(--mono); color: var(--ink-3); }
+.nw-chev { font-style: normal; font-size: 12px; color: var(--ink-2); }
+/* 收合時這一組就只剩一行,不需要原本的方塊高度 */
+@media (max-width: 759px) {
+  .nw-group:has(.nw-list[hidden]) { padding-top: 8px; padding-bottom: 8px; }
+  .nw-g-btn { margin-bottom: 0; }
+}
+.ha-expand {
+  display: block; width: 100%; margin-top: 10px; padding: 9px 12px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+  font: inherit; font-size: 13.5px; color: var(--ink-2); cursor: pointer;
+}
+.ha-expand:hover { border-color: var(--green); color: var(--green); }
+
+/* [hidden] 的陷阱:瀏覽器預設是 [hidden]{display:none},但只要作者 CSS 對同一個元素
+   寫了任何 display(.ladder-names 是 flex、.nw-list 是 list 容器),那條預設就被蓋掉,
+   元素照樣佔位 —— 2026-12-08 第一版收合「鈕有了、開合狀態也對,但高度一點沒少」
+   就是這個原因。這裡明確補回來。 */
+.ladder-names[hidden], .nw-list[hidden], .ha-g[hidden] { display: none !important; }

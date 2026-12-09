@@ -2428,6 +2428,30 @@ function LatestPreview({ players, leagueChip, levelFilter, setLevelFilter, onVie
 // 讀者最常搜「旅美球員」「大聯盟台灣選手」——要的是「現在有哪些台將、各在哪一層」,
 // 而且一年有半年休季,所以主角區放一年四季都成立的現況,不放會空掉的「本週最佳」。
 const lvTxt = (p, lv) => `${playerLeague(p)}・${LEVEL_LABEL[lv] || lv}`;
+
+// ---- 手機版的部分收合 ------------------------------------------------------
+// 2026-12-08:手機版首頁量起來 7891px = 9.3 個手機屏,而且 2.7 屏是純名單
+// (階梯 43 人 + 觀察名單 19 人),讀者要滑過它們才碰得到每日戰報。
+// **只收 React 這一份,不動 prerender 的靜態首頁** —— 爬蟲看到的仍是完整的
+// 43 個球員連結與 117 個歷代連結(那是站內最強的內部連結,見 prerender 的註解),
+// 收合只發生在「人用瀏覽器看」的那一份。
+// 桌機不收:那邊本來就排得下,收了反而多一次點擊。
+const NARROW = "(max-width: 759px)";
+function useNarrow() {
+  const [narrow, setNarrow] = useState(
+    () => typeof window !== "undefined" && window.matchMedia
+      ? window.matchMedia(NARROW).matches : false);
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
+    const mq = window.matchMedia(NARROW);
+    const on = (e) => setNarrow(e.matches);
+    mq.addEventListener("change", on);
+    setNarrow(mq.matches);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  return narrow;
+}
+
 const LADDER = [
   { key: "MLB", label: "大聯盟", lg: "旅美" },
   { key: "AAA", label: "3A", lg: "旅美" },
@@ -2442,7 +2466,14 @@ const LADDER = [
 ];
 const LADDER_CLASS = { npb1: "ichigun", npb2: "nigun", kbo1: "ichigun", kbo2: "nigun" };
 
+// 手機上預設展開的層級:大聯盟與日/韓職一軍。
+// 這條線不是隨便畫的 —— 條狀圖與人數本來就是這個區塊的重點,而 3A 以下、二軍那
+// 三十幾個名字對多數讀者是通訊錄而不是資訊,要找人有 /players/ 索引頁。
+const LADDER_OPEN = new Set(["MLB", "npb1", "kbo1"]);
+
 function RosterLadderBase({ players, leagueChip, latestDate, seasonOver, moves, onView }) {
+  const narrow = useNarrow();
+  const [opened, setOpened] = useState(() => new Set());
   const pool = leagueChip === "全部" ? players : players.filter((p) => playerLeague(p) === leagueChip);
   const byTier = {};
   pool.forEach((p) => (byTier[tierKey(p)] = byTier[tierKey(p)] || []).push(p));
@@ -2463,12 +2494,23 @@ function RosterLadderBase({ players, leagueChip, latestDate, seasonOver, moves, 
       <ol className="ladder-list">
         {rows.map((t) => {
           const ps = [...byTier[t.key]].sort((a, b) => (a.status === "傷兵") - (b.status === "傷兵"));
+          const foldable = narrow && !LADDER_OPEN.has(t.key);
+          const show = !foldable || opened.has(t.key);
+          const toggle = () => setOpened((prev) => {
+            const n = new Set(prev);
+            n.has(t.key) ? n.delete(t.key) : n.add(t.key);
+            return n;
+          });
           return (
-            <li key={t.key} className={`ladder-row level-${LADDER_CLASS[t.key] || levelClass(t.key)}`}>
-              <span className="ladder-lv">{t.label}</span>
+            <li key={t.key} className={`ladder-row level-${LADDER_CLASS[t.key] || levelClass(t.key)}${foldable ? " ladder-fold" : ""}`}>
+              {foldable ? (
+                <button type="button" className="ladder-lv ladder-lvbtn" onClick={toggle} aria-expanded={show}>
+                  {t.label}<span className="ladder-chev" aria-hidden="true">{show ? "▾" : "▸"}</span>
+                </button>
+              ) : <span className="ladder-lv">{t.label}</span>}
               <span className="ladder-bar" aria-hidden="true"><i style={{ width: `${(ps.length / max) * 100}%` }} /></span>
               <span className="ladder-n">{ps.length}</span>
-              <span className="ladder-names">
+              <span className="ladder-names" hidden={!show}>
                 {ps.map((p) => {
                   const today = !seasonOver && (p.game_logs || [])[0]?.date === latestDate;
                   return (
@@ -2555,10 +2597,16 @@ function SpotlightBase({ items, leagueChip, onPlayer, onPerf }) {
 }
 
 function NextWaveBase({ prospects }) {
-  if (!prospects || !(prospects.players || []).length) return null;
-  const groups = (prospects.statuses || []).map((g) => ({
+  // hooks 一律放在提前 return 之前。2026-12-08 這裡犯了第二次同樣的錯(第一次在 App
+  // 的 slugById/ctArts):把 useNarrow/useState 寫在 `if (!prospects) return null` 後面,
+  // React 丟 error #310、整頁空白。這個檔案裡只要看到 early return,就要先確認它上面
+  // 沒有任何 hook 被它跳過。
+  const narrow = useNarrow();
+  const [open, setOpen] = useState(() => new Set());
+  const groups = (prospects && prospects.players ? (prospects.statuses || []) : []).map((g) => ({
     ...g, list: prospects.players.filter((x) => x.status === g.key),
   })).filter((g) => g.list.length);
+  if (!groups.length) return null;
   // 首頁空間窄,標題用短版。**新增狀態時這裡要跟著加** —— 漏了會 fallback 到
   // 完整 label,排版會被撐開(fa 的完整 label 是「已行使旅外權利」)。
   const SHORT = { signed: "已簽約", fa: "已申請旅外", talking: "洽談中", scouted: "旅外潛力新星" };
@@ -2571,8 +2619,14 @@ function NextWaveBase({ prospects }) {
       <div className="nw-groups">
         {groups.map((g) => (
           <div className={`nw-group nw-${g.key}`} key={g.key}>
-            <p className="nw-g-t">{SHORT[g.key] || g.label}<span>{g.list.length}</span></p>
-            <ul className="nw-list">
+            {narrow ? (
+              <button type="button" className="nw-g-t nw-g-btn" aria-expanded={open.has(g.key)}
+                onClick={() => setOpen((p) => { const n = new Set(p); n.has(g.key) ? n.delete(g.key) : n.add(g.key); return n; })}>
+                {SHORT[g.key] || g.label}
+                <span>{g.list.length}<i className="nw-chev" aria-hidden="true">{open.has(g.key) ? "▾" : "▸"}</i></span>
+              </button>
+            ) : <p className="nw-g-t">{SHORT[g.key] || g.label}<span>{g.list.length}</span></p>}
+            <ul className="nw-list" hidden={narrow && !open.has(g.key)}>
               {g.list.map((x) => (
                 <li key={x.name}>
                   <b>{x.name}</b>
@@ -2626,6 +2680,8 @@ function ClutchArticlesBase({ list }) {
 // 唯一刻意的差別是 hide:側欄已經列過的網址這裡不再出現(靜態首頁沒有側欄,
 // 所以那邊不去重,那一組會多幾篇)。
 function HomeArticlesBase({ groups, hide }) {
+  const narrow = useNarrow();
+  const [openAll, setOpenAll] = useState(false);
   const gs = (groups || [])
     .map((g) => ({ ...g, items: (g.items || []).filter((a) => !hide || !hide.has(a.url)) }))
     .filter((g) => g.items.length);
@@ -2638,8 +2694,11 @@ function HomeArticlesBase({ groups, hide }) {
         <a href="https://clutchgtime.com/" target="_blank" rel="noopener">clutchgtime.com</a>。
       </p>
       <div className="ha-grid">
-        {gs.map((g) => (
-          <div className="ha-g" key={g.key || g.label}>
+        {/* 手機收合用 hidden,不用 slice —— slice 會把後面幾組整個從 DOM 拿掉,
+            而 Google 是用算繪後的 DOM 看頁面(而且是手機版爬蟲),等於把導向主站的
+            外連在手機上砍掉四分之三。hidden 只是不顯示,連結還在。 */}
+        {gs.map((g, gi) => (
+          <div className="ha-g" key={g.key || g.label} hidden={narrow && !openAll && gi > 0}>
             <h3>{g.label}</h3>
             <ul>
               {g.items.map((a) => (
@@ -2657,6 +2716,11 @@ function HomeArticlesBase({ groups, hide }) {
           </div>
         ))}
       </div>
+      {narrow && !openAll && gs.length > 1 && (
+        <button type="button" className="ha-expand" onClick={() => setOpenAll(true)}>
+          展開其餘 {gs.length - 1} 類專文 ▾
+        </button>
+      )}
     </section>
   );
 }
