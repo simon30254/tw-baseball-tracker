@@ -1,6 +1,6 @@
 {
  "_說明": "由 scripts/fetch_home_articles.py 自動產生,分組設定在 scripts/home_articles.json。不要手改這個檔。",
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "groups": [
   {
    "key": "tw",
@@ -50,6 +50,11 @@
    "label": "亞洲球星在大聯盟",
    "items": [
     {
+     "title": "達比修有是誰？「球種百科」日本強投的多變球路、日美生涯數據、合約與退休動向一次看",
+     "url": "https://clutchgtime.com/darvish-yu/",
+     "date": "2026-12-09"
+    },
+    {
      "title": "鈴木誠也生涯成績總整理：MLB 官方歷年數據、日職紀錄與自由球員動向一次看（2022–2026）",
      "url": "https://clutchgtime.com/suzuki-seiya-mlb/",
      "date": "2026-11-25"
@@ -62,11 +67,6 @@
     {
      "title": "達比修有生涯成績總整理：MLB 官方歷年數據、日美通算與里程碑一次看（2012–2026）",
      "url": "https://clutchgtime.com/darvish-mlb/",
-     "date": "2026-11-25"
-    },
-    {
-     "title": "山本由伸生涯成績總整理：MLB 官方歷年數據、日職紀錄與獎項一次看（2024–2026）",
-     "url": "https://clutchgtime.com/yamamoto-yoshinobu-mlb/",
      "date": "2026-11-25"
     }
    ],
