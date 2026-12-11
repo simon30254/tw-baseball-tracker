@@ -1903,11 +1903,11 @@ const FOOTER_COLS = [
   ["數據", [["", "每日戰報"], ["news/", "最新消息"], ["weekly/", "每週戰報"], ["media/", "各家報導"],
             ["latest/", "最新表現"], ["leaders/", "生涯紀錄排行榜"]]],
 ];
-// 姊妹站「日職資料庫」。**要跟 scripts/prerender.mjs 的 NPB_SITE 一起改** ——
+// 姊妹站「日本職棒情報站」。**要跟 scripts/prerender.mjs 的 NPB_SITE 一起改** ——
 // 兩邊都是空字串時全站不輸出這條連結(那個網域目前還沒上線)。
-const NPB_SITE = "";
+const NPB_SITE = "https://npb.clutchgtime.com";
 const FOOTER_EXT = [
-  ...(NPB_SITE ? [[`${NPB_SITE}/`, "日職資料庫:NPB 12 球團成績"]] : []),
+  ...(NPB_SITE ? [[`${NPB_SITE}/`, "日本職棒情報站:NPB 12 球團成績"]] : []),
   ["https://clutchgtime.com/taiwan-mlb-players/", "台灣旅美球員全整理"],
   ["https://clutchgtime.com/npb-taiwan-players/", "台灣旅日球員全整理"],
   ["https://clutchgtime.com/kbo-to-mlb-stars/", "韓職 KBO 焦點"],
