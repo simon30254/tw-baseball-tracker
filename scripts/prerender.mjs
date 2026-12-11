@@ -59,6 +59,29 @@ try {
 // 只有這兩個層級放球場導覽。**放在檔首** —— 這個檔是從上往下執行的,const 不會
 // 提升,而 venueCallout 的呼叫點在前段的球員頁渲染裡(這個坑踩過四次了)。
 const VENUE_LEVELS = new Set(["MLB", "一軍"]);
+
+// ---- 姊妹站「日職資料庫」(npb.clutchgtime.com,repo npb-tracker)----------------
+// 那邊是 NPB 12 球團 1083 位選手的成績,本站只追 14 位旅日台將,兩邊互補。
+// **空字串 = 全站一條交叉連結都不輸出。** 2026-12-11 建站時那個網域還是 NXDOMAIN
+// (Cloudflare Pages 還沒接),而把死連結放進 644 頁比晚幾天連過去糟得多。
+// 網域活了之後:把下面這行填成 "https://npb.clutchgtime.com",**同時**改 src/App.jsx
+// 的 NPB_SITE(頁尾兩份實作要一致,見 footerHtml 的註解),再 build 一次就全部長出來。
+// 本機要預覽可以 NPB_SITE=https://npb.clutchgtime.com node scripts/prerender.mjs。
+const NPB_SITE = (process.env.NPB_SITE || "").replace(/\/+$/, "");
+// 本站的日職球隊短名 → 日職資料庫的球隊代碼(就是 npb.jp 自己的網址代碼)
+const NPB_TEAM_CODE = {
+  阪神: "t", 巨人: "g", DeNA: "db", 廣島: "c", 養樂多: "s", 中日: "d",
+  軟銀: "h", 日本火腿: "f", 歐力士: "b", 樂天: "e", 西武: "l", 羅德: "m",
+};
+
+/** 旅日球員頁 → 那一隊在日職資料庫的全隊成績。寫法與 venueCallout 一致。 */
+function npbSiteCallout(p) {
+  if (!NPB_SITE || p.league !== "npb") return "";
+  const code = NPB_TEAM_CODE[p.org];
+  if (!code) return "";
+  return `<p class="faq-more"><a href="${NPB_SITE}/team/${code}/">` +
+    `📊 ${esc(p.org)}全隊成績與選手名單 —— 一軍、二軍逐人數據(日職資料庫) →</a></p>`;
+}
 let venueGuides = { teams: {}, leagues: {} };
 try {
   venueGuides = JSON.parse(readFileSync(resolve(ROOT, "scripts/venue_guides.json"), "utf-8"));
@@ -1445,6 +1468,9 @@ function footerHtml(updatedAt) {
       [`${BASE}milestones/`, "生涯里程碑"],
     ]) +
     col("延伸閱讀", [
+      // 姊妹站放第一個:新網域沒有任何外部連結,爬蟲要先有人連過去才找得到它,
+      // 而這個頁尾是全站唯一每一頁都出現的位置(「內鏈才會被爬」那條教訓的反面用法)。
+      ...(NPB_SITE ? [[`${NPB_SITE}/`, "日職資料庫:NPB 12 球團成績", 1]] : []),
       ["https://clutchgtime.com/taiwan-mlb-players/", "台灣旅美球員全整理", 1],
       ["https://clutchgtime.com/npb-taiwan-players/", "台灣旅日球員全整理", 1],
       ["https://clutchgtime.com/kbo-to-mlb-stars/", "韓職 KBO 焦點", 1],
@@ -1767,6 +1793,7 @@ for (const p of data.players) {
     contractCallout(p) +
     intlCallout(p) +
     venueCallout(p) +
+    npbSiteCallout(p) +
     careerYearTable(p) +
     recentGames(p) +
     timelineHtml(p, timeline) +
@@ -5977,6 +6004,9 @@ function npbStandingsPage(dIn = null, yr = null, latest = null) {
     `<h2>常見問題</h2>` + faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("") +
     `<p class="sc-note">資料來源:日本野球機構 npb.jp 官方成績(抓取時間 ${esc((d.fetched_at || "").slice(0, 10))})。打擊率、上壘率、防禦率只列達規定打席/投球局者;球員名保留 npb.jp 原文,台灣球員以中文名標示。中繼成功點(HP)= 中繼成功 + 中繼勝投。</p>` +
     `<p class="faq-more"><a href="${BASE}npb/">台灣旅日球員 →</a>　<a href="${BASE}${yp("standings", LY.st)}">MLB 戰績排名 →</a>　<a href="${BASE}${yp("mlb-leaders", LY.ml)}">MLB 排行榜 →</a></p>` +
+    // 這一頁只放兩聯盟的戰績與各榜前十;想看榜上那些人自己整季打成怎樣,在姊妹站
+    (NPB_SITE ? `<p class="faq-more"><a href="${NPB_SITE}/leaders/">📊 各項個人排行完整前十與選手個人頁(日職資料庫) →</a>` +
+      `<a class="related-more2" href="${NPB_SITE}/">12 球團 1083 位選手的一軍、二軍成績 →</a></p>` : "") +
     `</article>`;
   mkdirSync(resolve(DIST, out.path), { recursive: true });
   writeFileSync(resolve(DIST, out.path, "index.html"), renderPage(template, {
