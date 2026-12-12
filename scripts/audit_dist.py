@@ -191,8 +191,20 @@ def main():
             if not _ok:
                 continue          # 沒有算出評分的球員(樣本不足),這份報告不比
             _txt = _r.get("verdict", "") + " " + " ".join(_r.get("body") or [])
+            # **歸屬判斷**:同一句話裡的「控球 55」可能是本站算的,也可能是 BA 或
+            # Pipeline 給的 —— 報告現在常常把兩套尺並排比較(那正是這個站的賣點),
+            # 一律當成本站評分會報一堆假警報。規則:往前找最近一次出現的「本站」或
+            # 某家機構名,誰近算誰的;機構的就跳過(那本來就該跟 grades.json 不一樣)。
+            # 代價是:本站評分如果寫在機構名後面,就查不到。所以散文請維持
+            # 「本站依…算出來的是 X」這種明講主詞的寫法 —— 這條規則抓的就是那種句子。
+            _ORGS = ("Baseball America", "MLB Pipeline", "FanGraphs", "Prospects Live",
+                     "Baseball Prospectus", "Just Baseball", "BA ")
             for _m in re.finditer(r"(%s)\s*(?:評分)?\s*(\d{2})\s*分?" % "|".join(TOOLS), _txt):
                 _tool, _val = _m.group(1), int(_m.group(2))
+                _before = _txt[:_m.start()]
+                _mine, _ext = _before.rfind("本站"), max(_before.rfind(o) for o in _ORGS)
+                if _ext > _mine:
+                    continue      # 這個數字是外部機構給的,不該拿 grades.json 對
                 if 20 <= _val <= 80 and _val % 5 == 0 and (_tool, _val) not in _ok:
                     add("球探報告的評分與 grades.json 對不上(資料修好了但散文沒跟著改)",
                         f"/scouting/{_r['id']}/ 寫「{_tool} {_val}」,實際 "
