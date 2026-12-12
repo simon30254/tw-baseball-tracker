@@ -44,6 +44,15 @@ MIN_PA, MIN_OUTS = 300, 150          # 常模:300 打席 / 50 局
 # 幾場復健賽就拿到「力量 80、整體 80」—— 那種數字會讓整個評分失去可信度。
 GRADE_PA, GRADE_OUTS = 100, 60       # 評分門檻:100 打席 / 20 局
 
+# **新人聯盟要用自己的門檻。** 2026-12-12 查出來的事實:新人聯盟 2026 年打滿
+# 300 打席的球員是 **0 人**、投滿 150 出局數的只有 18 人(norms() 要 30 人才
+# 肯算),所以這個層級從來沒有算出過常模 —— 旅美最年輕的那一批(林鉑濬、
+# 廖宥霖、李晨薰…)的頁面上因此一直沒有 20-80 那張表,而那不是「樣本不足」,
+# 是門檻套錯了:新人聯盟一季只打 55 場上下,固定班底本來就只有 200 出頭打席。
+# 門檻按球季長度等比下修(資料佐證:200 打席 144 人、40 局 101 人,都夠算分布):
+LEVEL_MIN = {"Rookie": (200, 120)}       # 常模:200 打席 / 40 局
+LEVEL_GRADE = {"Rookie": (80, 45)}       # 評分門檻:80 打席 / 15 局
+
 
 def get(url):
     try:
@@ -102,8 +111,9 @@ def pit_tools(s):
             "被長打": -(hr or 0) * 9 / ip, "整體": -whip}
 
 
-def norms(sid, group):
+def norms(sid, group, level=None):
     """抓該層級全部球員,用最低出賽量篩出常模。"""
+    min_pa, min_outs = LEVEL_MIN.get(level, (MIN_PA, MIN_OUTS))
     d = get(f"{API}/stats?stats=season&group={group}&season={SEASON}&sportId={sid}&limit=2000&playerPool=all")
     if not d or not d.get("stats"):
         return None
@@ -111,11 +121,11 @@ def norms(sid, group):
     for x in d["stats"][0].get("splits") or []:
         s = x.get("stat") or {}
         if group == "hitting":
-            if (pick(s, "plateAppearances", "pa") or 0) < MIN_PA:
+            if (pick(s, "plateAppearances", "pa") or 0) < min_pa:
                 continue
             t = bat_tools(s)
         else:
-            if outs(s.get("inningsPitched") or s.get("ip")) < MIN_OUTS:
+            if outs(s.get("inningsPitched") or s.get("ip")) < min_outs:
                 continue
             t = pit_tools(s)
         if t:
@@ -144,20 +154,21 @@ def main():
             if not sid:
                 continue
             # 樣本不足就不給評分 —— 寧可少一個層級,也不要給一個看起來很厲害的假數字
+            g_pa, g_outs = LEVEL_GRADE.get(lv, (GRADE_PA, GRADE_OUTS))
             if group == "hitting":
                 sample = pick(s, "plateAppearances", "pa") or 0
-                if sample < GRADE_PA:
+                if sample < g_pa:
                     continue
             else:
                 sample = outs(s.get("inningsPitched") or s.get("ip"))
-                if sample < GRADE_OUTS:
+                if sample < g_outs:
                     continue
             tools = pit_tools(s) if group == "pitching" else bat_tools(s)
             if not tools:
                 continue
             key = (sid, group)
             if key not in cache:
-                cache[key] = norms(sid, group)
+                cache[key] = norms(sid, group, lv)
                 time.sleep(0.3)
             nm = cache[key]
             if not nm:
