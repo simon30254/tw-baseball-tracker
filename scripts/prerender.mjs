@@ -4549,13 +4549,23 @@ function scoutingPages() {
         ? `<p class="faq-more"><a href="${BASE}scouting/${p.slug}-external/">` +
           `各家怎麼看${esc(p.name)}:外部球探報告與排名彙整 →</a></p>`
         : "") +
+      // 旅日球員:姊妹站有同一個人、不同角度的一份(那邊看 NPB 脈絡 —— 逐年、
+      // 一二軍升降、同隊競爭;這邊看旅外脈絡 —— 合約、路徑、跟其他旅外球員比)。
+      // 兩邊互連,讀者才知道還有另一半;不連的話就只是各寫各的。
+      (rv.npb_report
+        ? `<p class="faq-more"><a href="${NPB_SITE}/scouting/${esc(rv.npb_report)}/">` +
+          `從日職角度看同一位球員:逐年成績與隊內處境(日本職棒情報站)→</a></p>`
+        : "") +
       `<p class="faq-more"><a href="${BASE}player/${p.slug}/">回 ${esc(p.name)} 的完整數據與逐場紀錄 →</a></p>` +
       `</article>`;
 
     const desc = rv.verdict.slice(0, 155);
     mkdirSync(resolve(DIST, "scouting", rv.id), { recursive: true });
     writeFileSync(resolve(DIST, "scouting", rv.id, "index.html"), renderPage(template, {
-      title: `${p.name} ${rv.season} 球探報告｜${rv.title}｜旅外球員情報站`,
+      // 標題吃 short(沒寫就用 title)。報告的標本來就長 —— 它要在頁面上把話講完 ——
+      // 但 <title> 有截斷點,中文大約 30 出頭個字,塞進一句四十字的標只會被切掉後半。
+      // 舊報告沒有 short,維持原樣;新的一律寫一個短的。
+      title: `${p.name} ${rv.season} 球探報告｜${rv.short || rv.title}｜旅外球員情報站`,
       description: desc,
       canonical: `${SITE}scouting/${rv.id}/`,
       bodyHtml: siteWrap(body),
