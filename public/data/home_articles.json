@@ -1,6 +1,6 @@
 {
  "_說明": "由 scripts/fetch_home_articles.py 自動產生,分組設定在 scripts/home_articles.json。不要手改這個檔。",
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "groups": [
   {
    "key": "tw",
@@ -134,6 +134,39 @@
    "label": "赴美・赴日・赴韓看球",
    "items": [
     {
+     "title": "芬威球場（Fenway Park）看球攻略2027｜波士頓紅襪購票、地鐵交通、包包規定與綠色怪物",
+     "url": "https://clutchgtime.com/fenway-park-guide/",
+     "date": "2026-12-12"
+    },
+    {
+     "title": "羅傑斯中心（Rogers Centre）看球攻略2027｜多倫多藍鳥購票、交通、eTA 與包包規定",
+     "url": "https://clutchgtime.com/rogers-centre-guide/",
+     "date": "2026-12-12"
+    },
+    {
+     "title": "金鶯球場（Camden Yards）看球攻略2027｜巴爾的摩金鶯購票、輕軌交通、透明包規定",
+     "url": "https://clutchgtime.com/camden-yards-guide/",
+     "date": "2026-12-12"
+    },
+    {
+     "title": "公民銀行球場（Citizens Bank Park）看球攻略2027｜費城人購票、地鐵交通、包包規定",
+     "url": "https://clutchgtime.com/citizens-bank-park-guide/",
+     "date": "2026-12-12"
+    }
+   ],
+   "more": "https://clutchgtime.com/category/sports-travel/",
+   "more_label": "運動旅遊・看球攻略"
+  },
+  {
+   "key": "leagues",
+   "label": "日職・韓職・中職",
+   "items": [
+    {
+     "title": "中職 60 人名單是什麼？2026 季後保留名單、戰力外 92 人一次看懂",
+     "url": "https://clutchgtime.com/cpbl-60/",
+     "date": "2026-12-11"
+    },
+    {
      "title": "昌原 NC Park 看球攻略2027｜從釜山怎麼去、馬山站交通與購票",
      "url": "https://clutchgtime.com/changwon-nc-park-guide/",
      "date": "2026-11-28"
@@ -147,39 +180,6 @@
      "title": "大邱三星獅子公園看球攻略2027｜地鐵直達、東大邱站怎麼去、購票與住宿",
      "url": "https://clutchgtime.com/daegu-samsung-lions-park-guide/",
      "date": "2026-11-28"
-    },
-    {
-     "title": "水原 KT 巫師球場看球攻略2027｜首爾搭巴士直達、交通與購票",
-     "url": "https://clutchgtime.com/suwon-kt-wiz-park-guide/",
-     "date": "2026-11-28"
-    }
-   ],
-   "more": "https://clutchgtime.com/category/sports-travel/",
-   "more_label": "運動旅遊・看球攻略"
-  },
-  {
-   "key": "leagues",
-   "label": "日職・韓職・中職",
-   "items": [
-    {
-     "title": "仁川 SSG 登陸者球場看球攻略2027｜交通、購票、烤肉區與清羅巨蛋搬遷",
-     "url": "https://clutchgtime.com/incheon-ssg-landers-field-guide/",
-     "date": "2026-11-28"
-    },
-    {
-     "title": "棒球彈性係數是什麼？中職用球規範、歷年數據與「球不彈」爭議一次看懂",
-     "url": "https://clutchgtime.com/cor-cpbl/",
-     "date": "2026-11-17"
-    },
-    {
-     "title": "平良海馬是誰？173 公分西武王牌的球速秘密、生涯成績與旅美入札一次看",
-     "url": "https://clutchgtime.com/taira-kaima/",
-     "date": "2026-11-12"
-    },
-    {
-     "title": "PitchCom 是什麼？投捕電子暗號怎麼運作、MLB 到中職日職導入一次看懂",
-     "url": "https://clutchgtime.com/pitchcom/",
-     "date": "2026-11-11"
     }
    ],
    "more": "https://clutchgtime.com/category/npb/",
