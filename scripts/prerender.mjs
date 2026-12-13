@@ -692,7 +692,12 @@ function introText(p, { forMeta = false } = {}) {
         ? `。${season} 球季在${lv}出賽 ${st.g} 場、${st.w}勝${st.l}敗、防禦率 ${st.era}。`
         : `。${season} 球季在${lv}出賽 ${st.g} 場、打擊率 ${st.avg}、${st.hr} 轟。`;
   } else {
-    s += `。${season} 球季尚無出賽紀錄。`;
+    // 摘要就是搜尋結果裡那兩行。「尚無出賽紀錄」等於告訴點進來之前的人這裡沒東西,
+    // 而旅日這批人多半不是沒打球,是打在 npb.jp 不統計的地方(三軍、冬季聯盟)。
+    // 黃錦豪那一頁每月幾千次曝光,查的就是「他今年去哪了」—— 括號這句才是答案。
+    s += p.league === "npb"
+      ? `。${season} 球季一、二軍無出賽紀錄(三軍與冬季聯盟不在 npb.jp 的統計裡)。`
+      : `。${season} 球季無出賽紀錄。`;
   }
   const gl = (p.game_logs || [])[0];
   // 量測組只換這一句。為什麼是這一句:下面那段註解自己就寫過「原本摘要結尾只有一個
@@ -762,7 +767,19 @@ function statTable(levels, isP, post = null) {
 
 function seasonTable(p) {
   const levels = Object.entries(p.season_stats || {});
-  if (!levels.length) return `<p>本季尚無累積數據。</p>`;
+  // 「本季尚無累積數據。」只講了一半,而這一半會誤導。黃錦豪 2026 年有出賽 ——
+  // 在巨人三軍與冬季聯盟 —— 只是那些比賽不在 npb.jp 的公式戦統計裡;
+  // 旅美那邊同理,複健賽與春訓不會進 MLB 官方統計。
+  // 這一頁每個月有幾千次曝光,讀者來查的正是「他今年去哪了」,
+  // 回一句「尚無累積數據」等於把人推回搜尋結果。
+  if (!levels.length) {
+    const why = p.league === "npb"
+      ? `本站的日職成績取自 npb.jp 的一軍與二軍公式戰統計,<b>三軍、教育聯盟與各國冬季聯盟不在那份統計裡</b> —— 他這一季就算有出賽,這張表也會是空的。有的話下面的「近況」會寫。`
+      : p.league === "kbo"
+        ? `本站的韓職成績取自官方統計,二軍與熱身賽不在內。`
+        : `本站的旅美成績取自 MLB 官方統計(MLB Stats API),<b>複健賽、春訓與教學聯盟不在內</b>。`;
+    return `<p>${season} 球季在本站的資料來源裡沒有出賽紀錄。</p><p class="table-note">${why}</p>`;
+  }
   return statTable(levels, p.role === "pitcher", postseasonStat(p));
 }
 
@@ -4668,6 +4685,12 @@ function scoutingIndex() {
     `<ul class="sc-is">${rows}</ul>` +
     (prospects && prospects.active
       ? `<p class="faq-more"><a href="${BASE}prospects/">下一個旅外台將:旅外觀察名單 →</a></p>`
+      : "") +
+    // 旅日那一批在姊妹站有另一份,看的是 NPB 脈絡(逐年、一二軍升降、同隊競爭)。
+    // 兩個索引頁互指,比只有球員頁層級的互連好找 —— 讀者多半是從索引頁開始翻的。
+    (scouting.some((x) => x.npb_report)
+      ? `<p class="faq-more"><a href="${NPB_SITE}/scouting/">` +
+        `旅日球員的另一份報告:逐年成績與隊內處境(日本職棒情報站)→</a></p>`
       : "") +
     `</article>`;
   mkdirSync(resolve(DIST, "scouting"), { recursive: true });
