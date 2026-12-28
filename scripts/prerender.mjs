@@ -1390,7 +1390,50 @@ function adWanted(slug) {
   }
 }
 
+// ---- 直售贊助 Banner(scripts/sponsor.json)----
+// 列在 pages 的頁面:AdSense 版位改放贊助 Banner,而且不輸出 adsbygoogle(博弈廣告不能與 AdSense 同頁)。
+// 走期用 build 當天的台灣日期判斷,每日排程重建,過期隔天就自動回到 AdSense。
+let spConf = { enabled: false, pages: [] };
+try {
+  spConf = JSON.parse(readFileSync(resolve(ROOT, "scripts/sponsor.json"), "utf-8"));
+} catch {
+  /* 沒有設定檔就沒有贊助 Banner */
+}
+const spToday = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+const spOn = !!(spConf.enabled && spConf.url && spConf.img_mobile &&
+  (!spConf.start || spToday >= spConf.start) && (!spConf.end || spToday <= spConf.end));
+const spPages = new Set(spConf.pages || []);
+function spWanted(slug) {
+  return spOn && !!slug && spPages.has(slug);
+}
+function spSlotHtml(tag) {
+  const [mu, mw, mh] = spConf.img_mobile;
+  const d = spConf.img_desktop;
+  const src = d ? `<source media="(min-width:800px)" srcset="${d[0]}" width="${d[1]}" height="${d[2]}">` : "";
+  return (
+    `<div class="spbox" data-s="${tag}" role="complementary" aria-label="贊助">` +
+    `<span class="spbox-label">${esc(spConf.label || "贊助")}</span>` +
+    `<a class="spbox-link" href="${spConf.url}" rel="sponsored nofollow noopener" target="_blank">` +
+    `<picture>${src}<img src="${mu}" width="${mw}" height="${mh}" alt="${esc(spConf.alt || "")}" loading="lazy" decoding="async"></picture>` +
+    `</a></div>`
+  );
+}
+// 曝光(i)、可見 50% 滿 1 秒(v)、點擊(c)送主站 bn-hit,格式與主站外掛相同。
+function spLoaderScript(bodyHtml) {
+  if (!String(bodyHtml).includes('class="spbox"')) return "";
+  // 只在正式網域計數:本機 preview、GitHub Pages 預設網址不會灌進主站報表。
+  return `<script>(function(){if(location.hostname!=='players.clutchgtime.com')return;var bs=[].slice.call(document.querySelectorAll('.spbox[data-s]'));if(!bs.length)return;` +
+    `var A='https://clutchgtime.com/wp-json/ct/v1/bn-hit';` +
+    `function send(e,s){var b=JSON.stringify({e:e,s:s});try{if(navigator.sendBeacon&&navigator.sendBeacon(A,new Blob([b],{type:'text/plain'})))return;}catch(x){}` +
+    `try{fetch(A,{method:'POST',body:b,mode:'no-cors',keepalive:true});}catch(x){}}` +
+    `send('i',bs.map(function(b){return b.getAttribute('data-s');}));` +
+    `bs.forEach(function(b){var s=b.getAttribute('data-s');var a=b.querySelector('a');if(a)a.addEventListener('click',function(){send('c',[s]);});` +
+    `if(!('IntersectionObserver' in window))return;var t,io=new IntersectionObserver(function(es){es.forEach(function(e){` +
+    `if(e.isIntersecting){t=setTimeout(function(){send('v',[s]);io.disconnect();},1000);}else{clearTimeout(t);}});},{threshold:0.5});io.observe(b);});})();</script>`;
+}
+
 function adSlotHtml(slug, slot = adsConf.slot) {
+  if (spWanted(slug) && slot) return spSlotHtml(slot === adsConf.slot_mid ? "post_mid.players" : "post_end.players");
   if (!adWanted(slug) || !slot) return "";
   adSlugs.push(slug);
   // 不給 data-ad-format="auto" —— 那是把高度交給 Google 決定,無法控制版面占比。
@@ -1534,7 +1577,7 @@ function renderPage(html, { title, description, canonical, bodyHtml, headExtra =
   out = out.replace("</head>", `    ${meta}\n  </head>`);
   out = out.replace('<div id="root"></div>', `<div id="root">${bodyHtml}${footerHtml(data.updated_at)}</div>`);
   if (noJs) out = out.replace(/<script type="module"[^>]*><\/script>\s*/g, "");
-  out = out.replace("</body>", `  ${adLoaderScript(bodyHtml)}\n  </body>`);
+  out = out.replace("</body>", `  ${adLoaderScript(bodyHtml)}${spLoaderScript(bodyHtml)}\n  </body>`);
   return out;
 }
 

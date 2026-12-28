@@ -745,6 +745,23 @@ ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
 /* 不支援 :has() 的瀏覽器至少不要留下巨大空白 */
 @supports not selector(:has(*)) { .adbox { min-height: 0; } }
 
+/* ---- 直售贊助 Banner(scripts/sponsor.json)----
+   跟球員卡片同一套外框:白底、細框線、12px 圓角;標示字沿用 .adbox-label。
+   圖片本身是 2x 素材,寬度夾在容器內,手機 300x250、桌機 728x90 都置中。 */
+.spbox {
+  margin: 20px 0 8px; padding: 10px 12px 12px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.spbox-label { font-size: 11px; color: var(--ink-3); letter-spacing: 0.08em; }
+.spbox-link {
+  display: block; width: fit-content; max-width: 100%; margin: 0 auto;
+  line-height: 0; border-radius: 8px; overflow: hidden;
+  transition: opacity 0.15s ease;
+}
+.spbox-link:hover { opacity: 0.92; }
+.spbox-link img { display: block; max-width: 100%; height: auto; }
+
 /* ---- 網站頁尾 ---- */
 /* 每頁都有,是全站唯一能穩定傳遞內部權重的位置,所以放索引頁連結。
    手機單欄、平板以上三欄。 */

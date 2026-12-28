@@ -1,0 +1,33 @@
+{
+  "_說明": "直售贊助 Banner(Rainbet,2026-12-28 起第二期)。列在 pages 的球員頁,原本的 AdSense 版位(數據表後、常見問題後)會改放這個 Banner,而且整頁不載入 adsbygoogle.js —— 博弈廣告不能跟 AdSense 同頁。build 當天(台灣時間)不在 start–end 之間就自動恢復 AdSense,不用手動關。",
+  "_統計": "曝光/可見/點擊送到主站 https://clutchgtime.com/wp-json/ct/v1/bn-hit,標記 post_mid.players / post_end.players,主站 bn-stats 裡跟主站版位分開看。主站 campaign 關閉時端點不記數。",
+  "enabled": true,
+  "start": "2026-12-28",
+  "end": "2027-01-27",
+  "label": "贊助・18+",
+  "url": "https://playrainbet.com/t8xsyhqdk",
+  "alt": "Rainbet 熱門賽事 每月 US$100,000 運動賽事優惠",
+  "img_mobile": [
+    "https://clutchgtime.com/wp-content/uploads/2026/11/rainbet-general-sports-300x250-2x.gif",
+    300,
+    250
+  ],
+  "img_desktop": [
+    "https://clutchgtime.com/wp-content/uploads/2026/11/rainbet-general-sports-728x90-2x.gif",
+    728,
+    90
+  ],
+  "pages": [
+    "fu-te-ni",
+    "chi-hsiao",
+    "chen-wei-lin",
+    "hao-yu-lee",
+    "ching-hsien-ko",
+    "an-ko-lin",
+    "chin-hao-huang",
+    "yu-lin-liao",
+    "yu-min-lin",
+    "lan-hong-su"
+  ],
+  "_pages": "2026-12-28 依 GSC 近 30 天(11/27–12/26)點擊數取前 10 個球員頁。索引頁(首頁、/mlb/、/contracts/ 等)本來就沒有 AdSense 版位,不列入。"
+}
