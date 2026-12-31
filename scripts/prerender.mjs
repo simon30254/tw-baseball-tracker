@@ -399,13 +399,32 @@ const roleZh = (p) => (p.role === "pitcher" ? "投手" : "野手");
 
 // meta description 的裁切。**不要直接 slice** —— 摘要末尾是近況句(「…較球季的
 // 5.16 低,共 22 次三振。」),硬切會停在數字前面,搜尋結果裡看起來是壞的
-// (2026-10-19 實測 6 頁都切在句子中間)。改成切在最後一個句號,寧可短一點也要完整。
-function clampDesc(s, max = 150) {
+// (2026-10-19 實測 6 頁都切在句子中間)。改成切在句號,寧可長度不整齊也要完整。
+//
+// **只往前切會為了省幾個字丟掉一整句。** 2026-12-31 實測:這個 build 裡有 34 次裁切,
+// 其中 11 頁是 151~165 字,為了壓回 150 丟掉整句 42~46 字的近況;9 個排行榜頁是 178 字
+// 丟掉 39 字的表格說明。張弘稜那頁最極端:**151 字,為了省 1 個字丟掉 45 字**。
+// 所以先往後看一小段(預設上限的四分之一):那裡有句號就讓它超出,保住一整句;
+// 超出太多才退回往前切。Google 的摘要本來就是按像素寬度截斷、不是按字數,
+// 一份完整但偏長的句子,比一份被攔腰砍掉的好。
+// 超出的上限是 170:scripts/audit_dist.py 的 DESC_MAX,超過那裡就算不合格。
+// 這裡讓 clampDesc 自己守住同一條線,不要靠稽核事後抓。
+const DESC_CEIL = 170;
+function clampDesc(s, max = 150, slack = Math.max(0, Math.min(Math.round(max * 0.25), DESC_CEIL - max))) {
   const t = String(s || "");
   if (t.length <= max) return t;
+  const END = ["。", "！", "？", "!", "?"];
+  const ahead = t.slice(max, max + slack);
+  const j = Math.min(...END.map((ch) => { const k = ahead.indexOf(ch); return k < 0 ? Infinity : k; }));
+  if (Number.isFinite(j)) return t.slice(0, max + j + 1);
   const cut = t.slice(0, max);
-  const i = Math.max(cut.lastIndexOf("。"), cut.lastIndexOf("！"), cut.lastIndexOf("?"));
-  return i > max * 0.5 ? cut.slice(0, i + 1) : cut;
+  const i = Math.max(...END.map((ch) => cut.lastIndexOf(ch)));
+  if (i > max * 0.5) return cut.slice(0, i + 1);
+  // 整段都沒有句號(新聞頁的導言常常是一個很長的句子,用頓號與分號串起來)。
+  // 硬切會停在數字或半個詞上,看起來像壞掉;切在次一級的停頓並補刪節號,
+  // 至少讀得出來「還有後文」而不是「這個站產不出完整的句子」。
+  const soft = Math.max(...["、", ";", ";", ",", ",", "(", "("].map((ch) => cut.lastIndexOf(ch)));
+  return (soft > max * 0.5 ? cut.slice(0, soft) : cut.replace(/[\s((]+$/, "")) + "…";
 }
 
 
@@ -1895,7 +1914,7 @@ for (const { p, g } of allPerf) {
   const bt = badgeText(g);
   const canonical = `${SITE}performance/${p.slug}/${g.date}/`;
   const title = `${p.name} ${fmtDateZh(g.date)} ${g.post ? "季後賽" : ""}${bt}｜${perfLineTxt(g)}｜旅外球員情報站`;
-  const description = `${p.name}（${romanName(p)}）${season} 球季 ${fmtDateZh(g.date)} 對 ${g.opponent || "對手"} 的表現:${perfLineTxt(g)}。含數據、消息來源與精華影片。`.slice(0, 155);
+  const description = clampDesc(`${p.name}（${romanName(p)}）${season} 球季 ${fmtDateZh(g.date)} 對 ${g.opponent || "對手"} 的表現:${perfLineTxt(g)}。含數據、消息來源與精華影片。`, 155);
   // 2026-10-18 起**全部 noindex、不進 sitemap**,頁面仍產生供站內導覽(/latest/ 是
   // 導覽項,拿掉會壞)。改這個的理由是實測數字:
   //   近 15 天單場頁共 141 曝光 / 2 點擊,占全站曝光 0.3%(球員頁占 89%)
@@ -2762,7 +2781,7 @@ function leagueIndexPage({ path, title, h1, lead, levelKey, activeLevelKey, acti
   writeFileSync(
     (mkdirSync(resolve(DIST, path), { recursive: true }), resolve(DIST, path, "index.html")),
     renderPage(template, {
-      title, description: lead.slice(0, 155), canonical: `${SITE}${path}/`,
+      title, description: clampDesc(lead, 155), canonical: `${SITE}${path}/`,
       bodyHtml: siteWrap(body),
       noJs: true,
       headExtra:
@@ -2968,7 +2987,7 @@ function asiadPage() {
   const title = `${asiad.name}中華隊旅外球員名單｜${inRoster.length} 位旅外＋本季成績｜旅外球員情報站`;
   mkdirSync(resolve(DIST, path), { recursive: true });
   writeFileSync(resolve(DIST, path, "index.html"), renderPage(template, {
-    title, description: lead.slice(0, 155), canonical: `${SITE}${path}/`,
+    title, description: clampDesc(lead, 155), canonical: `${SITE}${path}/`,
     bodyHtml: siteWrap(body), noJs: true,
     headExtra:
       ldScript({
@@ -3623,7 +3642,7 @@ function eventPages() {
       `<a class="related-more2" href="${BASE}media/">看各家報導總覽 →</a></p>` +
       `</article>`;
 
-    const desc = ((ev.body || [])[0] || ev.title).slice(0, 150);
+    const desc = clampDesc((ev.body || [])[0] || ev.title, 150);
     // 只寫了一句的事件先不進索引 —— 站上的表現頁早就是這個規矩(164 頁 noindex),
     // 薄頁進索引只會稀釋本來就不夠用的檢索預算(GSC:308 頁只有 37 頁有曝光)。
     // 門檻 75 字是照實際分佈抓的:單段的存根是 36、64 字,寫成兩段的從 79 起跳。
@@ -4295,7 +4314,7 @@ function seasonLogPages() {
           title: rv
             ? `${p.name} ${year} 球季總結｜${rv.headline}｜旅外球員情報站`
             : `${p.name} ${year} 逐場紀錄｜${core || `${nGames} 場出賽`}｜旅外球員情報站`,
-          description: lead.slice(0, 155),
+          description: clampDesc(lead, 155),
           canonical,
           bodyHtml: siteWrap(body),
           // 總結頁有自己的分享圖(make_season_og.py);沿用球員頁那張的話,
@@ -4447,7 +4466,7 @@ function externalPages() {
     mkdirSync(resolve(DIST, "scouting", `${p.slug}-external`), { recursive: true });
     writeFileSync(resolve(DIST, "scouting", `${p.slug}-external`, "index.html"), renderPage(template, {
       title: `${h1}｜旅外球員情報站`,
-      description: desc.slice(0, 155),
+      description: clampDesc(desc, 155),
       canonical: `${SITE}scouting/${p.slug}-external/`,
       bodyHtml: siteWrap(body),
       image: `og/${p.slug}.png`,
@@ -4619,7 +4638,7 @@ function scoutingPages() {
       `<p class="faq-more"><a href="${BASE}player/${p.slug}/">回 ${esc(p.name)} 的完整數據與逐場紀錄 →</a></p>` +
       `</article>`;
 
-    const desc = rv.verdict.slice(0, 155);
+    const desc = clampDesc(rv.verdict, 155);
     mkdirSync(resolve(DIST, "scouting", rv.id), { recursive: true });
     writeFileSync(resolve(DIST, "scouting", rv.id, "index.html"), renderPage(template, {
       // 標題吃 short(沒寫就用 title)。報告的標本來就長 —— 它要在頁面上把話講完 ——
@@ -4739,7 +4758,7 @@ function scoutingIndex() {
   mkdirSync(resolve(DIST, "scouting"), { recursive: true });
   writeFileSync(resolve(DIST, "scouting", "index.html"), renderPage(template, {
     title: `台灣旅外球員球探報告｜${slugs.length} 位球員的評分與各家評價｜旅外球員情報站`,
-    description: lead.slice(0, 155),
+    description: clampDesc(lead, 155),
     canonical: `${SITE}scouting/`,
     bodyHtml: siteWrap(body),
     noJs: true,
@@ -5586,7 +5605,7 @@ function contractPages() {
     mkdirSync(resolve(DIST, "player", slug, "contract"), { recursive: true });
     writeFileSync(resolve(DIST, "player", slug, "contract", "index.html"), renderPage(template, {
       title: `${n}薪水與合約｜${d0.team || ""}${kwTxt}｜旅外球員情報站`,
-      description: lead.slice(0, 155),
+      description: clampDesc(lead, 155),
       canonical: `${SITE}player/${slug}/contract/`,
       bodyHtml: siteWrap(body),
       noJs: true,
@@ -5643,7 +5662,19 @@ function contractPages() {
   mkdirSync(resolve(DIST, "contracts"), { recursive: true });
   writeFileSync(resolve(DIST, "contracts", "index.html"), renderPage(template, {
     title: `台灣旅外球員薪水與合約總覽｜年薪、簽約金、轉隊費｜旅外球員情報站`,
-    description: `台灣旅外球員加盟美日韓職棒的合約整理:${hub.map((h) => h.n).join("、")}的年薪、簽約金、轉隊費(入札金),每項附出處。`.slice(0, 155),
+    // 名單有 30 幾位,全部串進去會在摘要裡被攔腰切在某個人的名字中間
+    // (實測切在「林」)。列到塞得下為止,其餘用「等 N 位」帶過。
+    description: (() => {
+      const names = hub.map((h) => h.n);
+      const take = [];
+      for (const n of names) {
+        if (take.join("、").length + n.length > 60) break;
+        take.push(n);
+      }
+      const rest = names.length - take.length;
+      return clampDesc(`台灣旅外球員加盟美日韓職棒的合約整理:${take.join("、")}${
+        rest > 0 ? `等 ${names.length} 位` : ""}的年薪、簽約金、轉隊費(入札金),每項附出處。`, 155);
+    })(),
     canonical: `${SITE}contracts/`,
     bodyHtml: siteWrap(body),
     noJs: true,
@@ -5723,7 +5754,7 @@ function postseasonPage() {
   mkdirSync(resolve(DIST, "postseason"), { recursive: true });
   writeFileSync(resolve(DIST, "postseason", "index.html"), renderPage(template, {
     title: `${season} 台將季後賽表現｜${total.length ? `${total.length} 位台將出賽・` : ""}大聯盟・日職 CS・韓職・小聯盟｜旅外球員情報站`,
-    description: lead.slice(0, 155),
+    description: clampDesc(lead, 155),
     canonical: `${SITE}postseason/`,
     bodyHtml: siteWrap(body),
     noJs: true,
@@ -5808,7 +5839,7 @@ function velocityPage() {
   mkdirSync(resolve(DIST, "velocity"), { recursive: true });
   writeFileSync(resolve(DIST, "velocity", "index.html"), renderPage(template, {
     title: `台灣投手最快球速排行｜${t0.p.name} ${t0.k} 公里・旅外火球男 ${top.length} 人｜旅外球員情報站`,
-    description: lead.slice(0, 155),
+    description: clampDesc(lead, 155),
     canonical: `${SITE}velocity/`,
     bodyHtml: siteWrap(body),
     noJs: true,
@@ -5932,7 +5963,7 @@ function standingsPage(teamUrls, stIn = null, yr = null, latest = null) {
   mkdirSync(resolve(DIST, out.path), { recursive: true });
   writeFileSync(resolve(DIST, out.path, "index.html"), renderPage(template, {
     title: `${s} MLB 戰績排名｜美聯・國聯分區排名、外卡排名與陣中台將｜旅外球員情報站`,
-    description: lead.slice(0, 155),
+    description: clampDesc(lead, 155),
     canonical: out.canonical,
     bodyHtml: siteWrap(body),
     noJs: true,
@@ -6502,7 +6533,7 @@ function prospectsPage() {
   mkdirSync(resolve(DIST, "prospects"), { recursive: true });
   writeFileSync(resolve(DIST, "prospects", "index.html"), renderPage(template, {
     title: `下一個旅外台將｜旅外觀察名單 ${prospects.players.length} 位｜旅外球員情報站`,
-    description: lead.slice(0, 155),
+    description: clampDesc(lead, 155),
     canonical: `${SITE}prospects/`,
     bodyHtml: siteWrap(body),
     noJs: true,
@@ -6612,7 +6643,7 @@ function milestonesPage() {
   mkdirSync(resolve(DIST, "milestones"), { recursive: true });
   writeFileSync(resolve(DIST, "milestones", "index.html"), renderPage(template, {
     title: `台灣旅外球員的下一個里程碑｜${near.length} 項即將達成｜旅外球員情報站`,
-    description: lead.slice(0, 155),
+    description: clampDesc(lead, 155),
     canonical: `${SITE}milestones/`,
     bodyHtml: siteWrap(body),
     noJs: true,
