@@ -1,13 +1,13 @@
 {
  "_說明": "由 scripts/fetch_home_articles.py 自動產生,分組設定在 scripts/home_articles.json。不要手改這個檔。",
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "groups": [
   {
    "key": "tw",
    "label": "台灣旅外球員",
    "items": [
     {
-     "title": "2026台灣旅美球員名單｜現役大聯盟與小聯盟台灣選手一覽",
+     "title": "2027台灣旅美球員名單｜現役大聯盟與小聯盟台灣選手一覽",
      "url": "https://clutchgtime.com/taiwan-mlb-players/",
      "date": "2026-03-22"
     },

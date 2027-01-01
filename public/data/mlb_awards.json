@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-31T02:19:32+00:00",
+ "fetched_at": "2027-01-01T02:35:42+00:00",
  "current_teams": {
   "133": "Athletics",
   "134": "Pittsburgh Pirates",
@@ -5838,6 +5838,11 @@
      ]
     ]
    }
+  },
+  {
+   "season": 2027,
+   "ws": null,
+   "awards": {}
   }
  ]
 }
